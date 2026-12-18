@@ -3,7 +3,8 @@ globalSummertime= {
 \key d \major 
 }
 
-\include "rhythmark.ly"
+\include "../../+includes/rhythmark.ly"
+\include "../../+includes/scoop.ly"
 
 \include "Summertime_Solo.ly"
 \include "Summertime_Piano.ly"

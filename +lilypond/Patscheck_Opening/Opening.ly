@@ -3,6 +3,8 @@ globalOpening= {
 \key f \major
 }
 
+\include "../../+includes/scoop.ly"
+
 \include "Opening_Eins.ly"
 \include "Opening_Zwei.ly"
 \include "Opening_Drei.ly"

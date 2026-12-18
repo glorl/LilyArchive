@@ -1,7 +1,8 @@
 globalEllington= {
 }
 
-\include "rhythmark.ly"
+\include "../../+includes/rhythmark.ly"
+\include "../../+includes/scoop.ly"
 
 \include "Ellington_Eins.ly"
 \include "Ellington_Zwei.ly"

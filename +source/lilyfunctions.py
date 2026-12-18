@@ -1,4 +1,5 @@
 import glob, re
+from pathlib import Path
 
 def parse_lilypond_assignments(file_path):
 # return all lilypond commands from a given folder
@@ -13,6 +14,7 @@ def parse_lilypond_assignments(file_path):
         with open(lilyfile, 'r', encoding='utf-8') as f:
             content = f.read()
 
+        assignment_line = re.compile(r"(?m)^[ \t]*[A-Za-z_][A-Za-z0-9_]*[ \t]*=")
         i = 0
         length = len(content)
 
@@ -36,6 +38,14 @@ def parse_lilypond_assignments(file_path):
 
                     # Sammle alles bis zur öffnenden Klammer {
                     start_block = i
+                    next_assignment = assignment_line.search(content, start_block)
+                    next_brace = content.find('{', start_block)
+                    if next_assignment and (
+                        next_brace == -1 or next_assignment.start() < next_brace
+                    ):
+                        i = next_assignment.start()
+                        continue
+
                     while i < length and content[i] != '{':
                         i += 1
 
@@ -57,6 +67,14 @@ def parse_lilypond_assignments(file_path):
                 i += 1
 
     return assignments
+
+
+def lilypond_include_directives(include_dir):
+    include_files = sorted(Path(include_dir).glob("*.ly"))
+    return "".join(
+        f'    \\include "{include_file.resolve()}"\n'
+        for include_file in include_files
+    )
 
 
 def replace_pattern(arg_rep,arg_string):

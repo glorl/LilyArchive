@@ -60,6 +60,10 @@ nicht zuverlässig. Vermeide deshalb, ihn als allgemeine LilyPond-Analyse zu
 behandeln. Außerdem versucht er derzeit, jeden direkten Eintrag im
 Stückordner als UTF-8-Text zu öffnen, nicht nur `.ly`-Dateien. Verzeichnisse
 oder Binärdateien im Stückordner können die Verarbeitung deshalb abbrechen.
+Wenn vor dem nächsten `{` eine neue Zuweisung beginnt, verwirft der Parser
+den vorherigen Ausdruck ohne Block und setzt bei der neuen Zuweisung fort.
+Das ist wichtig für Befehle wie `scoop = \once ...`, die vor einer
+Notenzuweisung stehen, aber selbst keinen `{ ... }`-Block enthalten.
 
 ## Ausgabe
 

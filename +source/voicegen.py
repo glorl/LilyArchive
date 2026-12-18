@@ -1,6 +1,12 @@
 import os,json, sqlite3
 import pandas as pd
-from lilyfunctions import parse_lilypond_assignments, replace_pattern, filter_pieces, voice_count
+from lilyfunctions import (
+    filter_pieces,
+    lilypond_include_directives,
+    parse_lilypond_assignments,
+    replace_pattern,
+    voice_count,
+)
 from itertools import chain
 from dataclasses import dataclass
 
@@ -233,6 +239,7 @@ cwd = os.getcwd()
 path_lilypond   = os.path.join(cwd,'+lilypond')
 path_voices     = os.path.join(cwd,'+voices')
 path_json       = os.path.join(cwd,'+voices')
+path_includes   = os.path.join(cwd,'+includes')
 path_templates  = os.path.join(cwd,'+templates')
 
 replacements_dict_lytex = dict()
@@ -242,7 +249,7 @@ replacements_dict_lytex['pwidth']      = "#230"
 replacements_dict_lytex['horizontalshift'] = "-15mm"
 replacements_dict_lytex['printpagenumber'] = "##f"
 replacements_dict_lytex['bookheader']      = ""
-replacements_dict_lytex['includes_lyfiles']= ""
+replacements_dict_lytex['includes_lyfiles'] = lilypond_include_directives(path_includes)
 
 # open json (basic info)
 finput = open (os.path.join(path_json,'input_jazz.json'), "r")

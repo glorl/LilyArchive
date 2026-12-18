@@ -1,14 +1,3 @@
-#(define (scoop-stencil grob)
-         (ly:stencil-add
-             (ly:note-head::print grob)
-             (grob-interpret-markup grob
-                 (markup #:with-dimensions '(0 . 0) '(0 . 0)
-                    #:translate '(-0.2 . -0.5)
-                    #:path 0.25 '((moveto 0 0)
-                        (curveto -0.5 -1 -1.5 -1.5 -2 0))))))
-%                         (curveto 0 -1 -1 -1.5 -1.5 -1.5))))))
-scoop = \once \override NoteHead.stencil = #scoop-stencil 
-
 MontiEins={\new Voice \relative c''{
 \time 2/2
 \key f \major
@@ -142,7 +131,7 @@ a4) r r2
 r1
 d,8-- d'4-. b8 (a f fis a
 e a es d ~d2) 
-r4 d' \scoop d2 
+r4 d' \scoopMonti d2
 fis8 (d b bes a e f fis
 g8 fis e dis e b a g 
 fis8) e4. r2

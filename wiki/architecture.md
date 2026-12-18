@@ -44,8 +44,13 @@ räumt einen Teil der Zwischendateien in `+voices/` auf.
 
 ### Weitere Bereiche
 
-- `+includes/`: gemeinsam genutzte LilyPond-Makros, derzeit unter anderem
-  `rhythmark.ly`.
+- `+includes/`: gemeinsam genutzte LilyPond-Makros. Die Dateien sind nach
+  Funktion getrennt: `rhythmark.ly` enthält `\ternaer`, `scoop.ly` die
+  Standard-Scoop-Notation und `scoop-monti.ly` die abweichende Monti-Variante
+  `\scoopMonti`. `voicegen.py` fügt alle direkten `*.ly`-Dateien aus diesem
+  Ordner sortiert vor dem `\book` in jedes generierte Stimmenbuch ein. Die
+  Sammeldateien für manuelle Stückkompilierungen binden die jeweils benötigten
+  Makrodateien direkt ein.
 - `Scan/`: lokale Scan-/OMR-Arbeitsdateien. `Scan/*` ist in `.gitignore`
   ausgeschlossen.
 - `makesql.py`: kleine SQLite-Schemamigration; keine vollständige

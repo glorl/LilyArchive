@@ -29,10 +29,11 @@
     
 
 \begin{lilypond}
+    \include "/home/georg/Dokumente/LilyArchive/+includes/rhythmark.ly"
 
     \book{
-        \include "/home/georg/Dokumente/LilyArchive/+lilypond/Patscheck_Ellington/Patscheck_Ellington_Bass_VEins.lytex"
-        \include "/home/georg/Dokumente/LilyArchive/+lilypond/Patscheck_Ellington/Patscheck_Ellington_Bass_VZwei.lytex"
+        \include "/home/georg/Dokumente/LilyArchive/+lilypond/Abreu_TicoTico/Abreu_TicoTico_Bass_TicoTico.lytex"
+        \include "/home/georg/Dokumente/LilyArchive/+lilypond/Patscheck_GlennMillerStory/Patscheck_GlennMillerStory_Bass_GlennMillerStory.lytex"
 
     }
 

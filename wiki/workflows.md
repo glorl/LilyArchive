@@ -9,6 +9,17 @@ cd /pfad/zu/LilyArchive
 bash generate.sh
 ```
 
+Die gemeinsamen LilyPond-Dateien unter `+includes/*.ly` werden automatisch
+vor jedem generierten `\book` eingebunden. Für einen neuen Include genügt
+eine weitere `.ly`-Datei in `+includes/`; die Dateinamen-Reihenfolge ist
+alphabetisch.
+
+Die Makros liegen nach Funktion getrennt: `rhythmark.ly` enthält `\ternaer`,
+`scoop.ly` die Standard-Scoop-Notation und `scoop-monti.ly` die spezielle
+Kurvenform `\scoopMonti`. Manuelle Stück-Sammeldateien unter `+lilypond/`
+binden die jeweils benötigten Includes relativ zu ihrem Stückordner ein;
+beim Monti-Stück wird daher ausdrücklich `\scoopMonti` verwendet.
+
 Das Skript:
 
 1. aktiviert `venv/bin/activate`;
@@ -88,3 +99,19 @@ git diff --check
 
 Nur beabsichtigte Quell- und Metadatenänderungen stagen, nicht pauschal alle
 Build-Ausgaben übernehmen.
+
+## Include-Integrationstest
+
+Der [Test `tests/test_voicegen_includes.py`](../tests/test_voicegen_includes.py) erzeugt in einem temporären
+Arbeitsverzeichnis die Eins-Stimme für `Patscheck_Ellington` und
+`Patscheck_GlennMillerStory`. Er nutzt die vorhandenen Stückmetadaten und
+Stimmenkonfiguration, ergänzt dort nur testweise die beiden Ordner, prüft die
+automatischen Includes und kompiliert das erzeugte Buch mit LilyPond und
+LaTeX:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 venv/bin/python -m unittest discover -s tests -v
+```
+
+Die Testgenerierung schreibt nicht in die produktiven `+voices/`- oder
+`+lilypond/`-Ordner.

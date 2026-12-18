@@ -3,6 +3,8 @@ globalTakeFive= {
 \key g \major
 }
 
+\include "../../+includes/scoop.ly"
+
 \include "TakeFive_eins.ly"
 \include "TakeFive_zwei.ly"
 \include "TakeFive_drei.ly"

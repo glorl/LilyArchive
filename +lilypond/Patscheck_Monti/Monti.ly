@@ -3,6 +3,8 @@ globalMonti= {
 \key f \major
 }
 
+\include "../../+includes/scoop-monti.ly"
+
 \include "Monti_Eins.ly"
 \include "Monti_Zwei.ly"
 \include "Monti_Drei.ly"

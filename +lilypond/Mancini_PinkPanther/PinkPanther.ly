@@ -3,6 +3,8 @@ globalPinkPanther= {
 \key c \major
 }
 
+\include "../../+includes/scoop.ly"
+
 \include "PinkPanther_eins.ly"
 \include "PinkPanther_zwei.ly"
 \include "PinkPanther_drei.ly"

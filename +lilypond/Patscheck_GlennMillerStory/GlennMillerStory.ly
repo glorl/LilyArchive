@@ -3,6 +3,8 @@ globalGlennMillerStory= {
 \key c \major
 }
 
+\include "../../+includes/scoop.ly"
+
 \include "GlennMillerStory_Eins.ly"
 \include "GlennMillerStory_Zwei.ly"
 \include "GlennMillerStory_Drei.ly"

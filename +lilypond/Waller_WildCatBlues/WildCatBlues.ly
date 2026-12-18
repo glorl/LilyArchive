@@ -4,6 +4,8 @@ globalWildCatBlues= {
 \compressEmptyMeasures
 }
 
+\include "../../+includes/scoop.ly"
+
 
 \include "WildCatBlues_eins.ly"
 \include "WildCatBlues_zwei.ly"

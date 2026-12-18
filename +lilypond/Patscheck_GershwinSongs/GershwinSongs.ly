@@ -3,6 +3,8 @@ globalGershwinSongs= {
 \key g \major
 }
 
+\include "../../+includes/scoop.ly"
+
 \include "GershwinSongs_eins.ly"
 \include "GershwinSongs_zwei.ly"
 \include "GershwinSongs_drei.ly"
