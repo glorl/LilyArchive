@@ -1,0 +1,700 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.1.14)  23 NOV 2026 22:26
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**Eins.tex
+(./Eins.tex
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+(/usr/share/texlive/texmf-dist/tex/latex/base/book.cls
+Document Class: book 2023/05/17 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/bk10.clo
+File: bk10.clo 2023/05/17 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count187
+\c@chapter=\count188
+\c@section=\count189
+\c@subsection=\count190
+\c@subsubsection=\count191
+\c@paragraph=\count192
+\c@subparagraph=\count193
+\c@figure=\count194
+\c@table=\count195
+\abovecaptionskip=\skip48
+\belowcaptionskip=\skip49
+\bibindent=\dimen140
+)
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2020/01/02 v5.9 Page Geometry
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2022/02/03 v1.0f TeX engine tests
+))
+\Gm@cnth=\count196
+\Gm@cntv=\count197
+\c@Gm@tempcnt=\count198
+\Gm@bindingoffset=\dimen141
+\Gm@wd@mp=\dimen142
+\Gm@odd@mp=\dimen143
+\Gm@even@mp=\dimen144
+\Gm@layoutwidth=\dimen145
+\Gm@layoutheight=\dimen146
+\Gm@layouthoffset=\dimen147
+\Gm@layoutvoffset=\dimen148
+\Gm@dimlist=\toks18
+)
+(/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2023/11/15 v3.01 LaTeX color extensions (UK)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2022/09/22 v1.2b Graphics/color driver for pdftex
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1350.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1354.
+Package xcolor Info: Model `RGB' extended on input line 1366.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1368.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1371.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1372.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1373.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/titlesec/titlesec.sty
+Package: titlesec 2023/10/27 v2.16 Sectioning titles
+\ttl@box=\box51
+\beforetitleunit=\skip50
+\aftertitleunit=\skip51
+\ttl@plus=\dimen149
+\ttl@minus=\dimen150
+\ttl@toksa=\toks19
+\titlewidth=\dimen151
+\titlewidthlast=\dimen152
+\titlewidthfirst=\dimen153
+)
+(/usr/share/texlive/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
+Package: fancyhdr 2022/11/09 v4.1 Extensive control of page headers and footers
+
+\f@nch@headwidth=\skip52
+\f@nch@O@elh=\skip53
+\f@nch@O@erh=\skip54
+\f@nch@O@olh=\skip55
+\f@nch@O@orh=\skip56
+\f@nch@O@elf=\skip57
+\f@nch@O@erf=\skip58
+\f@nch@O@olf=\skip59
+\f@nch@O@orf=\skip60
+)
+(/usr/share/texlive/texmf-dist/tex/latex/titling/titling.sty
+Package: titling 2009/09/04 v2.1d maketitle typesetting
+\thanksmarkwidth=\skip61
+\thanksmargin=\skip62
+\droptitle=\skip63
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tocloft/tocloft.sty
+Package: tocloft 2017/08/31 v2.3i parameterised ToC, etc., typesetting
+Package tocloft Info: The document has chapter divisions on input line 51.
+\cftparskip=\skip64
+\cftbeforetoctitleskip=\skip65
+\cftaftertoctitleskip=\skip66
+\cftbeforepartskip=\skip67
+\cftpartnumwidth=\skip68
+\cftpartindent=\skip69
+\cftbeforechapskip=\skip70
+\cftchapindent=\skip71
+\cftchapnumwidth=\skip72
+\cftbeforesecskip=\skip73
+\cftsecindent=\skip74
+\cftsecnumwidth=\skip75
+\cftbeforesubsecskip=\skip76
+\cftsubsecindent=\skip77
+\cftsubsecnumwidth=\skip78
+\cftbeforesubsubsecskip=\skip79
+\cftsubsubsecindent=\skip80
+\cftsubsubsecnumwidth=\skip81
+\cftbeforeparaskip=\skip82
+\cftparaindent=\skip83
+\cftparanumwidth=\skip84
+\cftbeforesubparaskip=\skip85
+\cftsubparaindent=\skip86
+\cftsubparanumwidth=\skip87
+\cftbeforeloftitleskip=\skip88
+\cftafterloftitleskip=\skip89
+\cftbeforefigskip=\skip90
+\cftfigindent=\skip91
+\cftfignumwidth=\skip92
+\c@lofdepth=\count199
+\c@lotdepth=\count266
+\cftbeforelottitleskip=\skip93
+\cftafterlottitleskip=\skip94
+\cftbeforetabskip=\skip95
+\cfttabindent=\skip96
+\cfttabnumwidth=\skip97
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2022/03/10 v1.4e Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2021/08/11 v1.11 sin cos tan (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 107.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count267
+\l__pdf_internal_box=\box52
+)
+No file Eins.aux.
+\openout1 = `Eins.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 29.
+LaTeX Font Info:    ... okay on input line 29.
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: custom
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(99.01659pt, 462.07066pt, 99.01659pt)
+* v-part:(T,H,B)=(103.11383pt, 601.48856pt, 154.67075pt)
+* \paperwidth=660.10384pt
+* \paperheight=859.27313pt
+* \textwidth=587.2626pt
+* \textheight=820.57468pt
+* \oddsidemargin=26.7466pt
+* \evensidemargin=26.7466pt
+* \topmargin=0.77635pt
+* \headheight=12.0pt
+* \headsep=18.06749pt
+* \topskip=10.0pt
+* \footskip=25.29494pt
+* \marginparwidth=69.0pt
+* \marginparsep=7.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=-66.0pt
+* \voffset=-62.59596pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count268
+\scratchdimen=\dimen154
+\scratchbox=\box53
+\nofMPsegments=\count269
+\nofMParguments=\count270
+\everyMPshowfont=\toks20
+\MPscratchCnt=\count271
+\MPscratchDim=\dimen155
+\MPnumerator=\count272
+\makeMPintoPDFobject=\count273
+\everyMPtoPDFconversion=\toks21
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+(./c6/lily-d127b703-systems.tex
+</home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-1.pdf, id=1, 583.17
+876pt x 748.7975pt>
+File: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-1.pdf Graphic 
+file (type pdf)
+<use /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-1.pdf>
+Package pdftex.def Info: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127
+b703-1.pdf  used on input line 1.
+(pdftex.def)             Requested size: 583.17734pt x 748.79567pt.
+</home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-2.pdf, id=2, 586.19
+pt x 755.82375pt>
+File: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-2.pdf Graphic 
+file (type pdf)
+<use /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-2.pdf>
+Package pdftex.def Info: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127
+b703-2.pdf  used on input line 7.
+(pdftex.def)             Requested size: 586.18857pt x 755.8219pt.
+</home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-3.pdf, id=3, 586.19
+pt x 755.82375pt>
+File: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-3.pdf Graphic 
+file (type pdf)
+<use /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-3.pdf>
+Package pdftex.def Info: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127
+b703-3.pdf  used on input line 13.
+(pdftex.def)             Requested size: 586.18857pt x 755.8219pt.
+</home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-4.pdf, id=4, 586.19
+pt x 706.64pt>
+File: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-4.pdf Graphic 
+file (type pdf)
+<use /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-4.pdf>
+Package pdftex.def Info: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127
+b703-4.pdf  used on input line 19.
+(pdftex.def)             Requested size: 586.18857pt x 706.63828pt.
+</home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-5.pdf, id=5, 586.19
+pt x 725.71124pt>
+File: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-5.pdf Graphic 
+file (type pdf)
+<use /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-5.pdf>
+Package pdftex.def Info: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127
+b703-5.pdf  used on input line 25.
+(pdftex.def)             Requested size: 586.18857pt x 725.70947pt.
+</home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-6.pdf, id=6, 586.19
+pt x 717.68124pt>
+File: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-6.pdf Graphic 
+file (type pdf)
+<use /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-6.pdf>
+Package pdftex.def Info: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127
+b703-6.pdf  used on input line 31.
+(pdftex.def)             Requested size: 586.18857pt x 717.67949pt.
+</home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-7.pdf, id=7, 586.19
+pt x 725.71124pt>
+File: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-7.pdf Graphic 
+file (type pdf)
+<use /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-7.pdf>
+Package pdftex.def Info: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127
+b703-7.pdf  used on input line 37.
+(pdftex.def)             Requested size: 586.18857pt x 725.70947pt.
+</home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-8.pdf, id=8, 586.19
+pt x 709.65125pt>
+File: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-8.pdf Graphic 
+file (type pdf)
+<use /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-8.pdf>
+Package pdftex.def Info: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127
+b703-8.pdf  used on input line 43.
+(pdftex.def)             Requested size: 586.18857pt x 709.6495pt.
+</home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-9.pdf, id=9, 591.20
+876pt x 710.655pt>
+File: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-9.pdf Graphic 
+file (type pdf)
+<use /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-9.pdf>
+Package pdftex.def Info: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127
+b703-9.pdf  used on input line 49.
+(pdftex.def)             Requested size: 591.2073pt x 710.65326pt.
+</home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-10.pdf, id=10, 591.
+20876pt x 732.7375pt>
+File: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-10.pdf Graphic
+ file (type pdf)
+<use /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-10.pdf>
+Package pdftex.def Info: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127
+b703-10.pdf  used on input line 55.
+(pdftex.def)             Requested size: 591.2073pt x 732.73572pt.
+</home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-11.pdf, id=11, 591.
+20876pt x 755.82375pt>
+File: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-11.pdf Graphic
+ file (type pdf)
+<use /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-11.pdf>
+Package pdftex.def Info: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127
+b703-11.pdf  used on input line 61.
+(pdftex.def)             Requested size: 591.2073pt x 755.8219pt.
+</home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-12.pdf, id=12, 591.
+20876pt x 737.75626pt>
+File: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-12.pdf Graphic
+ file (type pdf)
+<use /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-12.pdf>
+Package pdftex.def Info: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127
+b703-12.pdf  used on input line 67.
+(pdftex.def)             Requested size: 591.2073pt x 737.75446pt.
+</home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-13.pdf, id=13, 591.
+20876pt x 716.6775pt>
+File: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-13.pdf Graphic
+ file (type pdf)
+<use /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-13.pdf>
+Package pdftex.def Info: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127
+b703-13.pdf  used on input line 73.
+(pdftex.def)             Requested size: 591.2073pt x 716.67577pt.
+</home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-14.pdf, id=14, 591.
+20876pt x 755.82375pt>
+File: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-14.pdf Graphic
+ file (type pdf)
+<use /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-14.pdf>
+Package pdftex.def Info: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127
+b703-14.pdf  used on input line 79.
+(pdftex.def)             Requested size: 591.2073pt x 755.8219pt.
+</home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-15.pdf, id=15, 591.
+20876pt x 755.82375pt>
+File: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-15.pdf Graphic
+ file (type pdf)
+<use /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-15.pdf>
+Package pdftex.def Info: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127
+b703-15.pdf  used on input line 85.
+(pdftex.def)             Requested size: 591.2073pt x 755.8219pt.
+</home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-16.pdf, id=16, 591.
+20876pt x 565.11125pt>
+File: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-16.pdf Graphic
+ file (type pdf)
+<use /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-16.pdf>
+Package pdftex.def Info: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127
+b703-16.pdf  used on input line 91.
+(pdftex.def)             Requested size: 591.2073pt x 565.10986pt.
+</home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-17.pdf, id=17, 586.
+19pt x 755.82375pt>
+File: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-17.pdf Graphic
+ file (type pdf)
+<use /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-17.pdf>
+Package pdftex.def Info: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127
+b703-17.pdf  used on input line 97.
+(pdftex.def)             Requested size: 586.18857pt x 755.8219pt.
+</home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-18.pdf, id=18, 591.
+20876pt x 755.82375pt>
+File: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-18.pdf Graphic
+ file (type pdf)
+<use /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-18.pdf>
+Package pdftex.def Info: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127
+b703-18.pdf  used on input line 103.
+(pdftex.def)             Requested size: 591.2073pt x 755.8219pt.
+</home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-19.pdf, id=19, 591.
+20876pt x 755.82375pt>
+File: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-19.pdf Graphic
+ file (type pdf)
+<use /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-19.pdf>
+Package pdftex.def Info: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127
+b703-19.pdf  used on input line 109.
+(pdftex.def)             Requested size: 591.2073pt x 755.8219pt.
+</home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-20.pdf, id=20, 591.
+20876pt x 526.96875pt>
+File: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-20.pdf Graphic
+ file (type pdf)
+<use /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-20.pdf>
+Package pdftex.def Info: /home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127
+b703-20.pdf  used on input line 115.
+(pdftex.def)             Requested size: 591.2073pt x 526.96745pt.
+)
+Underfull \hbox (badness 10000) in paragraph at lines 34--46
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 34--46
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 34--46
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 34--46
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 34--46
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 34--46
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 34--46
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 34--46
+[]
+ []
+
+
+Overfull \hbox (3.9447pt too wide) in paragraph at lines 34--46
+[]
+ []
+
+
+Overfull \hbox (3.9447pt too wide) in paragraph at lines 34--46
+[]
+ []
+
+
+Overfull \hbox (3.9447pt too wide) in paragraph at lines 34--46
+[]
+ []
+
+
+Overfull \hbox (3.9447pt too wide) in paragraph at lines 34--46
+[]
+ []
+
+
+Overfull \hbox (3.9447pt too wide) in paragraph at lines 34--46
+[]
+ []
+
+
+Overfull \hbox (3.9447pt too wide) in paragraph at lines 34--46
+[]
+ []
+
+
+Overfull \hbox (3.9447pt too wide) in paragraph at lines 34--46
+[]
+ []
+
+
+Overfull \hbox (3.9447pt too wide) in paragraph at lines 34--46
+[]
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 34--46
+[]
+ []
+
+
+Overfull \hbox (3.9447pt too wide) in paragraph at lines 34--46
+[]
+ []
+
+
+Overfull \hbox (3.9447pt too wide) in paragraph at lines 34--46
+[]
+ []
+
+
+Overfull \hbox (3.9447pt too wide) in paragraph at lines 34--46
+[] 
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.0pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-2.0pt}.
+
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}
+
+ </home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-1.pdf>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.0pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-2.0pt}.
+
+[2 </home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-2.pdf>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.0pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-2.0pt}.
+
+[3 </home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-3.pdf>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.0pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-2.0pt}.
+
+[4 </home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-4.pdf>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.0pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-2.0pt}.
+
+[5 </home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-5.pdf>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.0pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-2.0pt}.
+
+[6 </home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-6.pdf>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.0pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-2.0pt}.
+
+[7 </home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-7.pdf>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.0pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-2.0pt}.
+
+[8 </home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-8.pdf>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.0pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-2.0pt}.
+
+[9 </home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-9.pdf>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.0pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-2.0pt}.
+
+[10 </home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-10.pdf>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.0pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-2.0pt}.
+
+[11 </home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-11.pdf>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.0pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-2.0pt}.
+
+[12 </home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-12.pdf>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.0pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-2.0pt}.
+
+[13 </home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-13.pdf>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.0pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-2.0pt}.
+
+[14 </home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-14.pdf>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.0pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-2.0pt}.
+
+[15 </home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-15.pdf>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.0pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-2.0pt}.
+
+[16 </home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-16.pdf>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.0pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-2.0pt}.
+
+[17 </home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-17.pdf>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.0pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-2.0pt}.
+
+[18 </home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-18.pdf>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.0pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-2.0pt}.
+
+[19 </home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-19.pdf>]
+
+Package fancyhdr Warning: \headheight is too small (12.0pt): 
+(fancyhdr)                Make it at least 14.0pt, for example:
+(fancyhdr)                \setlength{\headheight}{14.0pt}.
+(fancyhdr)                You might also make \topmargin smaller to compensate:
+
+(fancyhdr)                \addtolength{\topmargin}{-2.0pt}.
+
+[20 </home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-20.pdf>]
+(./Eins.aux)
+ ***********
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+ ***********
+ ) 
+Here is how much of TeX's memory you used:
+ 3289 strings out of 476129
+ 60234 string characters out of 5793186
+ 1925975 words of memory out of 5000000
+ 25315 multiletter control sequences out of 15000+600000
+ 558979 words of font info for 39 fonts, out of 8000000 for 9000
+ 14 hyphenation exceptions out of 8191
+ 57i,12n,65p,210b,289s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></us
+r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmss10.pfb>
+Output written on Eins.pdf (20 pages, 1084044 bytes).
+PDF statistics:
+ 365 PDF objects out of 1000 (max. 8388607)
+ 250 compressed objects within 3 object streams
+ 0 named destinations out of 1000 (max. 500000)
+ 101 words of extra memory for PDF output out of 10000 (max. 10000000)
+

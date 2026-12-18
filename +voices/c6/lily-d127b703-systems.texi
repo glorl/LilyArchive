@@ -1,0 +1,21 @@
+@image{/home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-1}
+@image{/home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-2}
+@image{/home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-3}
+@image{/home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-4}
+@image{/home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-5}
+@image{/home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-6}
+@image{/home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-7}
+@image{/home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-8}
+@image{/home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-9}
+@image{/home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-10}
+@image{/home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-11}
+@image{/home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-12}
+@image{/home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-13}
+@image{/home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-14}
+@image{/home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-15}
+@image{/home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-16}
+@image{/home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-17}
+@image{/home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-18}
+@image{/home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-19}
+@image{/home/georg/Dokumente/LilyArchive/+voices/c6/lily-d127b703-20}
+@c eof

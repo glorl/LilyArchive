@@ -1,0 +1,2025 @@
+%!PS-Adobe-2.0 EPSF-2.0
+%%Creator: LilyPond 2.24.3
+%%BoundingBox: -18 -544 571 -19
+%%Orientation: Portrait
+%%DocumentSuppliedResources: font C059-Bold
+%%DocumentSuppliedResources: font C059-Italic
+%%DocumentSuppliedResources: font C059-Roman
+%%DocumentSuppliedResources: font Emmentaler-13
+%%DocumentSuppliedResources: font Emmentaler-14
+%%DocumentSuppliedResources: font Emmentaler-20
+%%DocumentSuppliedResources: font NimbusSans-Regular
+%%EndComments
+%%BeginProlog
+/lilypond-datadir where {pop} {userdict /lilypond-datadir (/usr/share/lilypond/2.24.3) put } ifelse
+%%BeginFont: C059-Bold
+(/usr/share/fonts/opentype/urw-base35/C059-Bold.otf) (r) file .loadfont
+%%EndFont
+
+%%BeginFont: C059-Italic
+(/usr/share/fonts/opentype/urw-base35/C059-Italic.otf) (r) file .loadfont
+%%EndFont
+
+%%BeginFont: C059-Roman
+(/usr/share/fonts/opentype/urw-base35/C059-Roman.otf) (r) file .loadfont
+%%EndFont
+
+%%BeginFont: Emmentaler-13
+lilypond-datadir (/fonts/otf/emmentaler-13.otf) concatstrings (r) file .loadfont
+%%EndFont
+
+%%BeginFont: Emmentaler-13
+lilypond-datadir (/fonts/otf/emmentaler-13.otf) concatstrings (r) file .loadfont
+%%EndFont
+
+%%BeginFont: Emmentaler-14
+lilypond-datadir (/fonts/otf/emmentaler-14.otf) concatstrings (r) file .loadfont
+%%EndFont
+
+%%BeginFont: Emmentaler-20
+lilypond-datadir (/fonts/otf/emmentaler-20.otf) concatstrings (r) file .loadfont
+%%EndFont
+
+%%BeginFont: Emmentaler-20
+lilypond-datadir (/fonts/otf/emmentaler-20.otf) concatstrings (r) file .loadfont
+%%EndFont
+
+%%BeginFont: NimbusSans-Regular
+(/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf) (r) file .loadfont
+%%EndFont
+
+/magfontemmentaler-13mXVo { /Emmentaler-13 4.4281 output-scale div selectfont } bind def
+/magfontemmentaler-14mXVo { /Emmentaler-14 4.9704 output-scale div selectfont } bind def
+/magfontemmentaler-20mXVo { /Emmentaler-20 7.0292 output-scale div selectfont } bind def
+/lily-output-units 2.834645669291339 def %% millimeter
+/staff-line-thickness 0.09999999999999999 def
+/line-width 115.12377952755905 def
+/paper-size (a4) def
+/staff-height 4.0 def
+/output-scale 1.7572990175729903 def
+/page-height 169.00937007874015 def
+/page-width 119.5015748031496 def
+%%BeginResource: procset (music-drawing-routines.ps) 1 0
+%!PS-Adobe-2.0
+%
+% Functions for direct and embedded PostScript
+%
+% This file is part of LilyPond, the GNU music typesetter.
+%
+% Copyright (C) 1998--2022 Han-Wen Nienhuys <hanwen@xs4all.nl>,
+%               2013--2019 David Kastrup <dak@gnu.org>
+%
+% LilyPond is free software: you can redistribute it and/or modify
+% it under the terms of the GNU General Public License as published by
+% the Free Software Foundation, either version 3 of the License, or
+% (at your option) any later version.
+%
+% LilyPond is distributed in the hope that it will be useful,
+% but WITHOUT ANY WARRANTY; without even the implied warranty of
+% MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+% GNU General Public License for more details.
+%
+% You should have received a copy of the GNU General Public License
+% along with LilyPond.  If not, see <http://www.gnu.org/licenses/>.
+%
+% Careful with double % as comment prefix.
+% Any %%X comment is interpreted as DSC comments.
+
+% TODO: use dicts or prefixes to prevent namespace pollution.
+
+/pdfmark where
+{pop} {userdict /pdfmark /cleartomark load put} ifelse
+
+
+% llx lly urx ury URI
+/mark_URI
+{
+    /uri exch def
+    /ury exch def
+    /urx exch def
+    /lly exch def
+    /llx exch def
+    [
+	/Rect [ llx lly urx ury ]
+	
+	/Border [ 0 0 0 ]
+
+        /Action
+	    <<
+		/Subtype /URI
+		/URI uri
+	    >>
+        /Subtype /Link
+    /ANN
+    pdfmark
+}
+bind def
+
+% llx lly urx ury page
+/mark_page_link
+{
+    /page exch def
+    /ury exch def
+    /urx exch def
+    /lly exch def
+    /llx exch def
+    [
+        /Rect [ llx lly urx ury ]
+        /Border [ 0 0 0 ]
+        /Page page
+        /Subtype /Link
+    /ANN
+    pdfmark
+}
+bind def
+
+% from adobe tech note 5002.
+/BeginEPSF { %def
+    /b4_Inc_state save def % Save state for cleanup
+    /dict_count countdictstack def % Count objects on dict stack
+    /op_count count 1 sub def % Count objects on operand stack
+    userdict begin % Push userdict on dict stack
+    /showpage { } def % Redefine showpage, { } = null proc
+    0 setgray 0 setlinecap % Prepare graphics state
+    1 setlinewidth 0 setlinejoin
+    10 setmiterlimit [ ] 0 setdash newpath
+    false setoverprint
+} bind def
+
+/EndEPSF { %def
+  count op_count sub {pop} repeat % Clean up stacks
+  countdictstack dict_count sub {end} repeat
+  b4_Inc_state restore
+} bind def
+
+/stroke_and_fill? {
+    {
+	gsave
+	    false setstrokeadjust
+	    stroke
+	grestore
+	fill
+    }
+    {
+	stroke
+    }
+    ifelse
+} bind def
+
+/vector_add { % x1 y1 x2 y2 vector_add x1+x2 y1+y2
+	exch
+	4 1 roll
+	add
+	3 1 roll
+	add
+	exch
+} bind def
+
+/draw_round_box % width height x y blot
+{
+    dup 0 lt { pop 0 } if setlinewidth
+    matrix currentmatrix 5 1 roll
+    currentpoint translate newpath translate
+    2 copy dup 0 gt { pop 0 } if exch dup 0 gt { pop 0 } if exch translate
+    abs exch abs exch
+    currentlinewidth 0 eq
+    { % straight corners
+	2 copy 2 mul gt
+	{ % horizontal
+	    0 1 index 2 div moveto
+	    setlinewidth
+	    0 rlineto
+	    0 setlinecap
+	    stroke
+	}
+	{
+	    2 copy exch 2 mul gt
+	    { % vertical
+		1 index 2 div 0 moveto
+		exch setlinewidth
+		0 exch rlineto
+		0 setlinecap
+		stroke
+	    }
+	    {
+		0 0 4 2 roll rectfill
+	    }
+	    ifelse
+	}
+	ifelse
+    }
+    { % rounded corners
+	2 copy 0 eq exch 0 eq or
+	{ % line shape
+	    0 0 moveto
+	    rlineto
+	    1 setlinecap
+	    stroke
+	    0 setlinecap
+	}
+	{ % full shape
+	    currentstrokeadjust {
+		currentlinewidth 2 div
+		0 0 2 index 180 270 arc
+		2 index 0 2 index 270 360 arc
+		3 copy 0 90 arc
+		0 2 index 3 -1 roll 90 180 arc
+		closepath
+		2 copy 2 mul gt
+		{ % horizontal
+		    2 copy add currentlinewidth add 10 add % large enough
+		    0 1 index neg moveto
+		    2 index 1 index neg lineto
+		    2 index 1 index lineto
+		    0 exch lineto closepath
+		    gsave clip newpath
+		    0 1 index 2 div moveto
+		    currentlinewidth add setlinewidth
+		    0 rlineto
+		    2 setlinecap
+		    stroke
+		    grestore
+		}
+		{
+		    2 copy exch 2 mul gt
+		    { % vertical
+			2 copy add currentlinewidth add 10 add % large enough
+			dup neg 0 moveto
+			dup 0 lineto
+			dup 2 index lineto
+			neg 1 index lineto closepath
+			gsave clip newpath
+			1 index 2 div 0 moveto
+			exch currentlinewidth add setlinewidth
+			0 exch rlineto
+			2 setlinecap
+			stroke
+			grestore
+		    }
+		    {
+			pop pop
+			fill
+		    }
+		    ifelse
+		}
+		ifelse
+		newpath
+	    }
+	    {
+		1 setlinejoin
+		0 0 4 2 roll 4 copy rectstroke rectfill
+	    }
+	    ifelse
+	}
+	ifelse
+    }
+    ifelse
+    setmatrix
+} bind def
+
+/draw_polygon % fill? x(n) y(n) x(n-1) y(n-1) ... x(0) y(0) n blot
+{
+	setlinewidth %set to blot
+
+	0 setlinecap
+	1 setlinejoin
+
+	3 1 roll
+	/polygon_x
+	currentpoint
+	/polygon_y exch def
+	def
+	rmoveto % x(0) y(0)
+	{ polygon_x polygon_y vector_add lineto } repeat % n times
+	closepath
+	stroke_and_fill?
+} bind def
+
+/draw_circle % filled? radius thickness draw_circle
+{
+	setlinewidth	% f? r
+	currentpoint	% f? r x0 y0
+	3 2 roll	% f? x0 y0 r
+	dup 0 rmoveto
+	0 360 arc closepath
+	stroke_and_fill?
+} bind def
+
+/draw_ellipse % filled? x-radius y-radius thickness draw_ellipse
+{
+  setlinewidth % f? x-r y-r
+  /savematrix matrix currentmatrix def
+  scale % f?
+  currentpoint
+  1 0 rmoveto
+  1 0 360  arc closepath
+  savematrix setmatrix
+  stroke_and_fill?
+} bind def
+
+/draw_partial_ellipse % filled connect x-radius y-radius startangle endangle thickness draw_partial_ellipse
+% Note that filled is not boolean to permit for different graylevels (ie for trill keys)
+{
+  gsave
+  currentpoint translate
+  /thickness exch def
+  /endangle exch def
+  /startangle exch def
+  /y_radius exch def
+  /x_radius exch def
+  /endrad x_radius y_radius mul
+    x_radius x_radius mul
+    endangle cos endangle cos mul mul
+    y_radius y_radius mul
+    endangle sin endangle sin mul mul add sqrt div def
+  /endangle endangle sin endrad mul y_radius div
+    endangle cos endrad mul x_radius div atan def
+  /startrad x_radius y_radius mul
+    x_radius x_radius mul
+      startangle cos startangle cos mul mul
+    y_radius y_radius mul
+      startangle sin startangle sin mul mul add sqrt div def
+  /startangle startangle sin startrad mul y_radius div
+    startangle cos startrad mul x_radius div atan def
+  /connect exch def
+  /filled exch def
+  /savematrix matrix currentmatrix def
+  thickness setlinewidth
+  x_radius y_radius scale
+  startangle cos startangle sin moveto
+  0 0 1 startangle
+    startangle endangle eq { endangle 360 add } { endangle } ifelse
+    arc
+  connect {
+    startangle cos startangle sin moveto endangle cos endangle sin lineto }
+    if
+  savematrix setmatrix filled stroke_and_fill?
+  grestore
+} bind def
+
+/draw_line % dx dy x1 y1 thickness draw_line
+{
+	setlinewidth % dx dy x1 y1
+	1 setlinecap
+	rmoveto % dx dy
+	rlineto
+	stroke
+} bind def
+
+/draw_dashed_line % dx dy thickness dashpattern offset draw_dashed_line
+{
+	1 setlinecap
+	setdash % dx dy thickness
+	setlinewidth %dx dy
+	rlineto
+	stroke
+	[] 0 setdash % reset dash pattern
+} bind def
+
+/print_glyphs % w dx dy glyph print_glyphs
+{
+	{
+		currentpoint %w dx dy glyph x0 y0
+		5 2 roll %w x0 y0 dx dy glyph
+		3 1 roll %w x0 y0 glyph dx dy
+		rmoveto %w x0 y0 glyph
+		glyphshow %w x0 y0
+		moveto %w
+		0 rmoveto
+	}repeat
+}bind def
+%end music-drawing-routines.ps
+
+%%EndResource
+%%BeginResource: procset (lilyponddefs.ps) 1 0
+%!PS-Adobe-2.0: lilyponddefs.ps
+%
+% Functions for direct PostScript output
+%
+% This file is part of LilyPond, the GNU music typesetter.
+%
+% Copyright (C) 1998-2004 Jan Nieuwenhuizen <janneke@gnu.org>,
+%               1999-2006 Han-Wen Nienhuys <hanwen@xs4all.nl>,
+%               2005 Werner Lemberg <wl@gnu.org>
+%
+% LilyPond is free software: you can redistribute it and/or modify
+% it under the terms of the GNU General Public License as published by
+% the Free Software Foundation, either version 3 of the License, or
+% (at your option) any later version.
+%
+% LilyPond is distributed in the hope that it will be useful,
+% but WITHOUT ANY WARRANTY; without even the implied warranty of
+% MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+% GNU General Public License for more details.
+%
+% You should have received a copy of the GNU General Public License
+% along with LilyPond.  If not, see <http://www.gnu.org/licenses/>.
+%
+
+% /setgray { 1 add } bind def
+
+/set-ps-scale-to-lily-scale {
+	lily-output-units output-scale mul dup scale
+} bind def
+
+
+/init-paper {
+	gsave
+	clippath pathbbox newpath
+	/paper-height exch def
+	/paper-width exch def pop pop pop
+	% FIXME
+	/top-margin 2 def
+	paper-width line-width sub 2 div /left-margin exch def
+	grestore
+} bind def
+
+/init-lilypond-parameters {
+	staff-line-thickness setlinewidth
+	staff-height init-paper
+} bind def
+
+
+% end lilyponddefs.ps
+
+%%EndResource
+%%EndProlog
+%%BeginSetup
+init-lilypond-parameters
+%%EndSetup
+
+/mark_page_link { pop pop pop pop pop } bind def
+gsave set-ps-scale-to-lily-scale
+ -0.6564 -12.1389 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -11.1389 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -10.1389 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -9.1389 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -8.1389 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ 18.2157 -10.1389 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 40.1332 -10.1389 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 39.6432 -10.1389 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 99.0578 -10.1389 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 79.6633 -10.1389 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 114.2774 -10.1389 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 63.0895 -10.1389 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ -0.6564 -7.1389 moveto
+1.7563 0.0000 100.7587 0.0000 0.2000 draw_round_box
+ -0.6564 -7.1389 moveto
+1.7563 0.0000 96.5220 0.0000 0.2000 draw_round_box
+ -0.6564 -7.1389 moveto
+1.7563 0.0000 93.3772 0.0000 0.2000 draw_round_box
+ -0.6564 -6.1389 moveto
+1.7563 0.0000 90.2325 0.0000 0.2000 draw_round_box
+ -0.6564 -7.1389 moveto
+1.7563 0.0000 90.2325 0.0000 0.2000 draw_round_box
+ -0.6564 -7.1389 moveto
+1.7563 0.0000 87.3776 0.0000 0.2000 draw_round_box
+ -0.6564 -7.1389 moveto
+1.7563 0.0000 67.4810 0.0000 0.2000 draw_round_box
+ -0.6564 -7.1389 moveto
+1.7563 0.0000 64.8761 0.0000 0.2000 draw_round_box
+ -0.6564 -6.1389 moveto
+1.7563 0.0000 61.1292 0.0000 0.2000 draw_round_box
+ -0.6564 -7.1389 moveto
+1.7563 0.0000 61.1292 0.0000 0.2000 draw_round_box
+ -0.6564 -7.1389 moveto
+1.7563 0.0000 58.5243 0.0000 0.2000 draw_round_box
+ -0.6564 -7.1389 moveto
+1.7563 0.0000 55.9194 0.0000 0.2000 draw_round_box
+ -0.6564 -7.1389 moveto
+1.7563 0.0000 29.4349 0.0000 0.2000 draw_round_box
+ 80.7910 -10.1389 moveto
+magfontemmentaler-20mXVo /rests.2 glyphshow
+ 74.6804 -10.1389 moveto
+0.0500 3.1610 -0.0250 -1.9600 0.0800 draw_round_box
+ 74.6154 -8.6389 moveto
+magfontemmentaler-20mXVo /noteheads.s1 glyphshow
+ 72.0755 -10.1389 moveto
+0.0500 2.4154 -0.0250 -1.1416 0.0800 draw_round_box
+ 72.0105 -8.6389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 82.8924 -7.6389 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 84.4074 -10.1389 moveto
+0.0500 2.4194 -0.0250 -0.1455 0.0800 draw_round_box
+ 84.3424 -7.6389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 64.5108 -10.1389 moveto
+0.0500 3.4323 -0.0250 -0.1584 0.0800 draw_round_box
+ 64.4458 -6.6389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 60.7639 -10.1389 moveto
+0.0500 3.7354 -0.0250 0.0384 0.0800 draw_round_box
+ 60.6989 -6.1389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 58.1590 -10.1389 moveto
+0.0500 3.2977 -0.0250 -0.0239 0.0800 draw_round_box
+ 58.0940 -6.6389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 84.3424 -10.3289 moveto
+true 2.6949 0.3900 2.6949 -0.0100 0.0400 -0.2000 0.0400 0.2000 3 0.0800 draw_polygon
+ 69.4706 -10.1389 moveto
+0.0500 2.5769 -0.0250 -0.8030 0.0800 draw_round_box
+ 69.4056 -8.1389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 67.1157 -10.1389 moveto
+0.0500 3.2709 -0.0250 -0.4970 0.0800 draw_round_box
+ 67.0507 -7.1389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 106.7189 -13.4739 moveto
+magfontemmentaler-20mXVo /flags.d3 glyphshow
+ 109.2588 -10.1389 moveto
+0.0500 3.1610 -0.0250 -2.4600 0.0800 draw_round_box
+ 109.1938 -9.1389 moveto
+magfontemmentaler-20mXVo /noteheads.s1 glyphshow
+ 106.6539 -10.1389 moveto
+0.0500 3.1089 -0.0250 -3.3350 0.0800 draw_round_box
+ 106.5889 -10.1389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 102.9983 -10.1389 moveto
+0.0500 3.2339 -0.0250 -1.4600 0.0800 draw_round_box
+ 103.5854 -7.1939 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 102.9333 -8.1389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 41.3646 -10.1389 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+0.63448930 1.19500400 moveto 3.38753264 5.24706315 30.84871543 6.36081029 33.92085692 2.54500400 curveto 33.92085692 2.54500400 lineto 30.85357829 6.24090886 3.39239550 5.12716172 0.63448930 1.19500400 curveto closepath gsave stroke grestore fill grestore
+ 92.5339 -14.1404 moveto
+ 92.5339 -14.1404 moveto
+/C059-Italic 3.06835938 output-scale div selectfont
+0.9560 0.0000 0.0000 /three
+1 print_glyphs
+ 89.8022 -13.5389 moveto
+0.0000 0.7000 6.6195 0.0000 0.1600 draw_line
+ 89.8022 -13.5389 moveto
+0.0000 0.7000 -0.2000 0.0000 0.1600 draw_line
+ 89.8022 -13.5389 moveto
+-2.3317 0.0000 6.6195 0.0000 0.1600 draw_line
+ 89.8022 -13.5389 moveto
+2.5317 0.0000 -0.2000 0.0000 0.1600 draw_line
+ 84.3424 -10.1389 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+0.62496420 3.54500400 moveto 2.77100894 5.35053312 14.25665829 6.06901411 16.61098126 4.54500400 curveto 16.61098126 4.54500400 lineto 14.26415021 5.94924821 2.77850086 5.23076722 0.62496420 3.54500400 curveto closepath gsave stroke grestore fill grestore
+ 64.4458 -10.3289 moveto
+true 7.6547 -0.8000 7.6547 -1.2000 0.0400 -0.2000 0.0400 0.2000 3 0.0800 draw_polygon
+ 72.0105 -10.1389 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+1.50421200 2.00000000 moveto 1.75790125 2.34029229 2.15120629 2.34029229 2.40489554 2.00000000 curveto 2.40489554 2.00000000 lineto 2.15120629 2.22029229 1.75790125 2.22029229 1.50421200 2.00000000 curveto closepath gsave stroke grestore fill grestore
+ 52.8842 -10.3289 moveto
+true 7.9047 0.3900 7.9047 -0.0100 0.0400 -0.2000 0.0400 0.2000 3 0.0800 draw_polygon
+ 41.3646 -12.9489 moveto
+true 8.1547 1.2000 8.1547 0.8000 0.0400 -0.2000 0.0400 0.2000 3 0.0800 draw_polygon
+ 29.0046 -11.3289 moveto
+true 8.3247 -0.6100 8.3247 -1.0100 0.0400 -0.2000 0.0400 0.2000 3 0.0800 draw_polygon
+ 26.3997 -10.1389 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+0.70583459 3.54500400 moveto 2.75078716 4.80645121 9.87235462 3.91950676 11.54542674 2.19500400 curveto 11.54542674 2.19500400 lineto 9.85752398 3.80042674 2.73595653 4.68737118 0.70583459 3.54500400 curveto closepath gsave stroke grestore fill grestore
+ 96.1566 -10.1389 moveto
+0.0500 3.2339 -0.0250 -0.4600 0.0800 draw_round_box
+ 96.0916 -7.1389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 93.0119 -10.1389 moveto
+0.0500 3.2339 -0.0250 0.0400 0.0800 draw_round_box
+ 92.9469 -6.6389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 89.8672 -10.1389 moveto
+0.0500 3.7339 -0.0250 0.0400 0.0800 draw_round_box
+ 89.8022 -6.1389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 87.0123 -10.1389 moveto
+0.0500 2.7384 -0.0250 0.0355 0.0800 draw_round_box
+ 86.9473 -7.1389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 100.4584 -10.5989 moveto
+magfontemmentaler-20mXVo /flags.d3 glyphshow
+ 100.3934 -10.1389 moveto
+0.0500 3.2339 -0.0250 -0.4600 0.0800 draw_round_box
+ 100.9805 -6.3139 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 100.3284 -7.1389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 26.4647 -10.1389 moveto
+0.0500 3.2339 -0.0250 -0.9600 0.0800 draw_round_box
+ 26.3997 -5.4669 moveto
+ 26.3997 -5.4669 moveto
+/C059-Roman 3.86523438 output-scale div selectfont
+1.0926 0.0000 0.0000 /o
+0.6829 0.0000 0.0000 /l
+1.0926 0.0000 0.0000 /o
+1.3999 0.0000 0.0000 /S
+4 print_glyphs
+ 26.3997 -7.6389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 23.2490 -10.1389 moveto
+magfontemmentaler-20mXVo /rests.3 glyphshow
+ 20.5826 -10.1389 moveto
+0.0500 3.2339 -0.0250 -0.2739 0.0800 draw_round_box
+ 31.4245 -10.1389 moveto
+0.0500 2.6582 -0.0250 -1.3843 0.0800 draw_round_box
+ 31.3595 -8.6389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 29.0696 -10.1389 moveto
+0.0500 3.9302 -0.0250 -1.1563 0.0800 draw_round_box
+ 29.0046 -7.1389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 24.9497 -7.6389 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 26.5297 -11.0989 moveto
+magfontemmentaler-20mXVo /flags.d3 glyphshow
+ -3.5244 -7.0627 moveto
+ -3.5244 -7.0627 moveto
+/C059-Roman 3.06835938 output-scale div selectfont
+0.9560 0.0000 0.0000 /two
+0.9560 0.0000 0.0000 /zero
+0.9560 0.0000 0.0000 /two
+3 print_glyphs
+ 5.7957 -11.6389 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 5.1436 -10.6389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 6.3828 -10.1389 moveto
+0.0500 3.2339 -0.0250 -0.2739 0.0800 draw_round_box
+ 0.1436 -11.1389 moveto
+magfontemmentaler-20mXVo /clefs.G glyphshow
+ 19.9955 -11.6389 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 19.3434 -10.6389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 14.0171 -10.1389 moveto
+0.0500 3.1610 -0.0250 -1.7010 0.0800 draw_round_box
+ 12.7048 -12.1389 moveto
+magfontemmentaler-20mXVo /noteheads.s1 glyphshow
+ 10.2884 -10.1389 moveto
+0.0500 3.2339 -0.0250 -0.2739 0.0800 draw_round_box
+ 9.7013 -11.6389 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 9.0492 -10.6389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 41.4296 -10.1389 moveto
+0.0500 2.5360 -0.0250 -2.7621 0.0800 draw_round_box
+ 52.8842 -7.6389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 34.6344 -8.6389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 43.9695 -9.6389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 44.0345 -10.1389 moveto
+0.0500 2.7181 -0.0250 -2.4442 0.0800 draw_round_box
+ 46.8244 -8.1389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 49.4943 -10.1389 moveto
+0.0500 3.0518 -0.0250 -1.7779 0.0800 draw_round_box
+ 46.8894 -10.1389 moveto
+0.0500 3.8697 -0.0250 -2.0958 0.0800 draw_round_box
+ 49.4293 -8.6389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 37.3043 -10.1389 moveto
+0.0500 2.7276 -0.0250 -1.9537 0.0800 draw_round_box
+ 37.2393 -9.1389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 55.4891 -7.1389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 55.5541 -10.1389 moveto
+0.0500 2.8600 -0.0250 -0.0861 0.0800 draw_round_box
+ 52.9492 -10.1389 moveto
+0.0500 2.4223 -0.0250 -0.1484 0.0800 draw_round_box
+ 33.4844 -8.6389 moveto
+magfontemmentaler-20mXVo /accidentals.flat glyphshow
+ 34.6994 -10.1389 moveto
+0.0500 2.9754 -0.0250 -1.7015 0.0800 draw_round_box
+ 51.4342 -7.6389 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 41.3646 -10.1389 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 62.3739 -25.7459 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 114.2774 -25.7459 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 23.6984 -25.7459 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 41.0280 -25.7459 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 94.5010 -25.7459 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 72.8593 -25.7459 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ -0.6564 -27.7459 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -26.7459 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -25.7459 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -24.7459 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -23.7459 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -22.7459 moveto
+1.7563 0.0000 92.3968 0.0000 0.2000 draw_round_box
+ -0.6564 -22.7459 moveto
+1.7563 0.0000 88.6318 0.0000 0.2000 draw_round_box
+ -0.6564 -21.7459 moveto
+1.7563 0.0000 86.0972 0.0000 0.2000 draw_round_box
+ -0.6564 -22.7459 moveto
+1.7563 0.0000 86.0972 0.0000 0.2000 draw_round_box
+ -0.6564 -22.7459 moveto
+1.7563 0.0000 79.9281 0.0000 0.2000 draw_round_box
+ -0.6564 -22.7459 moveto
+1.7563 0.0000 27.8789 0.0000 0.2000 draw_round_box
+ -0.6564 -21.7459 moveto
+1.7563 0.0000 25.3444 0.0000 0.2000 draw_round_box
+ -0.6564 -22.7459 moveto
+1.7563 0.0000 25.3444 0.0000 0.2000 draw_round_box
+ -0.6564 -22.7459 moveto
+1.7563 0.0000 17.9006 0.0000 0.2000 draw_round_box
+ 79.5628 -25.7459 moveto
+0.0500 3.7339 -0.0250 -0.9600 0.0800 draw_round_box
+ 79.4978 -22.7459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 76.7782 -25.7459 moveto
+0.0500 2.2339 -0.0250 -0.9600 0.0800 draw_round_box
+ 76.7132 -24.2459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 85.7319 -25.7459 moveto
+0.0500 3.7339 -0.0250 0.0400 0.0800 draw_round_box
+ 88.2665 -25.7459 moveto
+0.0500 3.2339 -0.0250 0.0400 0.0800 draw_round_box
+ 88.8536 -21.3009 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 88.2015 -22.2459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 85.7969 -25.7059 moveto
+magfontemmentaler-20mXVo /flags.d3 glyphshow
+ 85.6669 -21.7459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 81.4324 -23.2459 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 82.9474 -25.7459 moveto
+0.0500 3.2339 -0.0250 -0.9600 0.0800 draw_round_box
+ 82.8824 -23.2459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 63.6605 -24.2459 moveto
+magfontemmentaler-20mXVo /noteheads.s1 glyphshow
+ 63.7255 -25.7459 moveto
+0.0500 3.1610 -0.0250 -1.9600 0.0800 draw_round_box
+ 65.4878 -24.2459 moveto
+magfontemmentaler-20mXVo /dots.dot glyphshow
+ 60.1543 -25.7459 moveto
+0.0500 3.5520 -0.0250 -1.7781 0.0800 draw_round_box
+ 60.0893 -23.7459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 104.3758 -28.5559 moveto
+true 7.6937 1.0100 7.6937 0.6100 0.0400 -0.2000 0.0400 0.2000 3 0.0800 draw_polygon
+ 74.2436 -25.7459 moveto
+0.0500 2.7339 -0.0250 -0.9600 0.0800 draw_round_box
+ 74.1786 -23.7459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 69.4486 -25.7459 moveto
+magfontemmentaler-20mXVo /rests.2 glyphshow
+ 112.0445 -25.7459 moveto
+0.0500 3.2407 -0.0250 -1.9668 0.0800 draw_round_box
+ 111.9795 -24.2459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 109.5100 -25.7459 moveto
+0.0500 3.0062 -0.0250 -2.2323 0.0800 draw_round_box
+ 109.4450 -24.7459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 106.9754 -25.7459 moveto
+0.0500 2.7716 -0.0250 -2.4977 0.0800 draw_round_box
+ 106.9104 -25.2459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 14.1751 -29.1459 moveto
+0.0000 0.7000 7.0224 0.0000 0.1600 draw_line
+ 14.1751 -29.1459 moveto
+0.0000 0.7000 -0.2000 0.0000 0.1600 draw_line
+ 14.1751 -29.1459 moveto
+-2.5332 0.0000 7.0224 0.0000 0.1600 draw_line
+ 14.1751 -29.1459 moveto
+2.7332 0.0000 -0.2000 0.0000 0.1600 draw_line
+ 99.5567 -27.5559 moveto
+true 2.6246 0.0100 2.6246 -0.3900 0.0400 -0.2000 0.0400 0.2000 3 0.0800 draw_polygon
+ 74.1786 -26.7459 moveto
+true 8.7937 0.2000 8.7937 -0.2000 0.0400 -0.2000 0.0400 0.2000 3 0.0800 draw_polygon
+ 74.1786 -25.7459 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+0.57754388 3.04500400 moveto 2.22400781 4.89044152 9.89258595 6.22546713 12.06583004 5.04500400 curveto 12.06583004 5.04500400 lineto 9.91316724 6.10724526 2.24458910 4.77221965 0.57754388 3.04500400 curveto closepath gsave stroke grestore fill grestore
+ 52.2356 -28.5559 moveto
+true 7.9437 1.2000 7.9437 0.8000 0.0400 -0.2000 0.0400 0.2000 3 0.0800 draw_polygon
+ 42.3473 -27.5559 moveto
+true 7.4437 -0.8000 7.4437 -1.2000 0.0400 -0.2000 0.0400 0.2000 3 0.0800 draw_polygon
+ 49.7010 -25.7459 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+1.50421200 0.27927683 moveto 1.74043307 0.60013524 2.09835047 0.60013524 2.33457154 0.27927683 curveto 2.33457154 0.27927683 lineto 2.09835047 0.48013524 1.74043307 0.48013524 1.50421200 0.27927683 curveto closepath gsave stroke grestore fill grestore
+ 38.4934 -25.7459 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+0.64606943 3.19500400 moveto 3.30178249 5.03821064 23.14347521 5.31375386 25.84934781 3.54500400 curveto 25.84934781 3.54500400 lineto 23.14514150 5.19376543 3.30344878 4.91822221 0.64606943 3.19500400 curveto closepath gsave stroke grestore fill grestore
+ 17.1082 -29.7474 moveto
+ 17.1082 -29.7474 moveto
+/C059-Italic 3.06835938 output-scale div selectfont
+0.9560 0.0000 0.0000 /three
+1 print_glyphs
+ 7.7237 -29.9354 moveto
+ 7.7237 -29.9354 moveto
+/C059-Italic 3.06835938 output-scale div selectfont
+0.9560 0.0000 0.0000 /three
+1 print_glyphs
+ 5.1436 -29.4339 moveto
+0.0000 0.7000 6.3161 0.2065 0.1600 draw_line
+ 5.1436 -29.4339 moveto
+0.0000 0.7000 -0.1999 -0.0065 0.1600 draw_line
+ 5.1436 -29.4339 moveto
+-2.1806 -0.0713 6.3161 0.2065 0.1600 draw_line
+ 5.1436 -29.4339 moveto
+2.3805 0.0778 -0.1999 -0.0065 0.1600 draw_line
+ 95.8567 -25.7459 moveto
+0.0500 3.2339 -0.0250 -1.4600 0.0800 draw_round_box
+ 95.7917 -23.7459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 92.0964 -26.2059 moveto
+magfontemmentaler-20mXVo /flags.d3 glyphshow
+ 92.0314 -25.7459 moveto
+0.0500 3.2339 -0.0250 -0.4600 0.0800 draw_round_box
+ 92.6185 -21.9209 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 91.9664 -22.7459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 102.1563 -25.7459 moveto
+0.0500 2.7293 -0.0250 -1.9554 0.0800 draw_round_box
+ 104.4408 -25.7459 moveto
+0.0500 2.5371 -0.0250 -2.7632 0.0800 draw_round_box
+ 104.3758 -25.7459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 102.0913 -24.7459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 99.6217 -25.7459 moveto
+0.0500 3.0485 -0.0250 -1.7746 0.0800 draw_round_box
+ 99.5567 -24.2459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 24.9140 -21.2459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 25.0440 -25.7059 moveto
+magfontemmentaler-20mXVo /flags.d3 glyphshow
+ 24.9790 -25.7459 moveto
+0.0500 4.2339 -0.0250 0.0400 0.0800 draw_round_box
+ 25.5662 -20.4209 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 19.4174 -23.2459 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 20.9324 -25.7459 moveto
+0.0500 3.2339 -0.0250 -0.9600 0.0800 draw_round_box
+ 20.8674 -23.2459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 29.7635 -23.2459 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 31.2785 -25.7459 moveto
+0.0500 3.2339 -0.0250 -0.9600 0.0800 draw_round_box
+ 31.8657 -22.3009 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 31.2135 -23.2459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 27.5136 -25.7459 moveto
+0.0500 3.2339 -0.0250 0.0400 0.0800 draw_round_box
+ 28.1007 -21.3009 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 27.4486 -22.2459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 5.1436 -25.7459 moveto
+magfontemmentaler-20mXVo /rests.2 glyphshow
+ -3.5244 -22.6697 moveto
+ -3.5244 -22.6697 moveto
+/C059-Roman 3.06835938 output-scale div selectfont
+0.9560 0.0000 0.0000 /eight
+0.9560 0.0000 0.0000 /zero
+0.9560 0.0000 0.0000 /two
+3 print_glyphs
+ 0.1436 -26.7459 moveto
+magfontemmentaler-20mXVo /clefs.G glyphshow
+ 95.7917 -25.7459 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+0.66428996 3.04500400 moveto 3.07035673 4.68388496 16.17526101 4.31621096 18.48565362 2.54500400 curveto 18.48565362 2.54500400 lineto 16.17189559 4.19625816 3.06699131 4.56393216 0.66428996 3.04500400 curveto closepath gsave stroke grestore fill grestore
+ 17.5353 -25.7459 moveto
+0.0500 3.2339 -0.0250 -0.4600 0.0800 draw_round_box
+ 17.4703 -22.7459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 14.2401 -25.7459 moveto
+0.0500 3.2339 -0.0250 -1.9600 0.0800 draw_round_box
+ 14.1751 -24.2459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 57.3697 -25.7459 moveto
+0.0500 2.9008 -0.0250 -2.1269 0.0800 draw_round_box
+ 11.1948 -25.7459 moveto
+0.0500 3.2339 -0.0250 -1.4600 0.0800 draw_round_box
+ 11.1298 -23.7459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 7.8996 -25.7459 moveto
+0.0500 3.2339 -0.0250 -2.4600 0.0800 draw_round_box
+ 7.8346 -24.7459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 49.7010 -25.7459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 47.2314 -25.7459 moveto
+0.0500 2.6965 -0.0250 -2.4226 0.0800 draw_round_box
+ 47.1664 -25.2459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 49.7660 -25.7459 moveto
+0.0500 2.5352 -0.0250 -2.7613 0.0800 draw_round_box
+ 44.6319 -24.7459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 57.3047 -24.7459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 54.8352 -25.7459 moveto
+0.0500 2.7183 -0.0250 -2.4444 0.0800 draw_round_box
+ 54.7702 -25.2459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 44.6969 -25.7459 moveto
+0.0500 2.8579 -0.0250 -2.0840 0.0800 draw_round_box
+ 52.3006 -25.7459 moveto
+0.0500 2.5358 -0.0250 -2.7619 0.0800 draw_round_box
+ 52.2356 -25.7459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 38.5584 -25.7459 moveto
+0.0500 3.2339 -0.0250 -2.4600 0.0800 draw_round_box
+ 39.1455 -23.2459 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 38.6234 -28.2059 moveto
+magfontemmentaler-20mXVo /flags.d3 glyphshow
+ 38.4934 -24.7459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 42.3473 -23.7459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 35.0435 -25.7459 moveto
+0.0500 3.2339 -0.0250 -1.4600 0.0800 draw_round_box
+ 42.4123 -25.7459 moveto
+0.0500 3.5526 -0.0250 -1.7787 0.0800 draw_round_box
+ 35.6306 -22.8009 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 34.9785 -23.7459 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ -0.6564 -43.3528 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -42.3528 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -41.3528 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -40.3528 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -39.3528 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -44.3528 moveto
+1.7563 0.0000 101.1418 0.0000 0.2000 draw_round_box
+ -0.6564 -45.3528 moveto
+1.7563 0.0000 101.1418 0.0000 0.2000 draw_round_box
+ -0.6564 -38.3528 moveto
+1.7563 0.0000 61.8989 0.0000 0.2000 draw_round_box
+ -0.6564 -38.3528 moveto
+1.7563 0.0000 53.8953 0.0000 0.2000 draw_round_box
+ -0.6564 -38.3528 moveto
+1.7563 0.0000 51.2594 0.0000 0.2000 draw_round_box
+ -0.6564 -37.3528 moveto
+1.7563 0.0000 48.6235 0.0000 0.2000 draw_round_box
+ -0.6564 -38.3528 moveto
+1.7563 0.0000 48.6235 0.0000 0.2000 draw_round_box
+ -0.6564 -37.3528 moveto
+1.7563 0.0000 44.6559 0.0000 0.2000 draw_round_box
+ -0.6564 -38.3528 moveto
+1.7563 0.0000 44.6559 0.0000 0.2000 draw_round_box
+ -0.6564 -38.3528 moveto
+1.7563 0.0000 31.5287 0.0000 0.2000 draw_round_box
+ -0.6564 -38.3528 moveto
+1.8660 0.0000 26.1380 0.0000 0.2000 draw_round_box
+ -0.6564 -38.3528 moveto
+1.7563 0.0000 22.2668 0.0000 0.2000 draw_round_box
+ -0.6564 -38.3528 moveto
+1.7563 0.0000 14.8133 0.0000 0.2000 draw_round_box
+ 80.6205 -41.3528 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 114.2774 -41.3528 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 113.7874 -41.3528 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 38.6793 -41.3528 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 57.2539 -41.3528 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 24.4723 -41.3528 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 99.5721 -41.3528 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 78.2149 -41.3528 moveto
+0.0500 2.4210 -0.0250 -2.1471 0.0800 draw_round_box
+ 78.1499 -40.8528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 75.5790 -41.3528 moveto
+0.0500 2.8029 -0.0250 -2.0290 0.0800 draw_round_box
+ 75.5140 -40.3528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 71.8321 -39.8528 moveto
+magfontemmentaler-20mXVo /accidentals.natural glyphshow
+ 86.2537 -41.8528 moveto
+magfontemmentaler-20mXVo /dots.dot glyphshow
+ 84.4995 -41.8528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 81.8636 -41.3528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 81.9936 -44.6878 moveto
+magfontemmentaler-20mXVo /flags.d3 glyphshow
+ 81.9286 -41.3528 moveto
+0.0500 3.1089 -0.0250 -3.3350 0.0800 draw_round_box
+ 61.5336 -41.3528 moveto
+0.0500 3.9239 -0.0250 -1.1500 0.0800 draw_round_box
+ 63.9195 -41.3528 moveto
+0.0500 2.4239 -0.0250 -1.1500 0.0800 draw_round_box
+ 63.8545 -39.8528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 61.4686 -38.3528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 90.4202 -39.1628 moveto
+true 3.5759 -0.9900 3.5759 -1.3900 0.0400 -0.2000 0.0400 0.2000 3 0.0800 draw_polygon
+ 69.7963 -40.3528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 72.9431 -41.3528 moveto
+0.0500 3.1848 -0.0250 -1.9110 0.0800 draw_round_box
+ 72.8781 -39.8528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 69.8613 -41.3528 moveto
+0.0500 2.5468 -0.0250 -1.7729 0.0800 draw_round_box
+ 66.0104 -39.8528 moveto
+magfontemmentaler-20mXVo /accidentals.flat glyphshow
+ 67.2254 -41.3528 moveto
+0.0500 2.4239 -0.0250 -1.1500 0.0800 draw_round_box
+ 67.1604 -39.8528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 108.2924 -41.3528 moveto
+magfontemmentaler-20mXVo /rests.1 glyphshow
+ 104.6790 -41.3528 moveto
+magfontemmentaler-20mXVo /rests.2 glyphshow
+ 92.7319 -41.3528 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+0.73312624 -3.54500400 moveto 1.55839737 -4.07786107 2.79620556 -3.84306218 3.36901639 -3.04500400 curveto 3.36901639 -3.04500400 lineto 2.77384164 -3.72516453 1.53603346 -3.95996343 0.73312624 -3.54500400 curveto closepath gsave stroke grestore fill grestore
+ 84.4995 -41.3528 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+0.85210600 -1.21640887 moveto 1.67636607 -2.01261284 4.37439600 -2.01261284 5.19865607 -1.21640887 curveto 5.19865607 -1.21640887 lineto 4.37439600 -1.89261284 1.67636607 -1.89261284 0.85210600 -1.21640887 curveto closepath gsave stroke grestore fill grestore
+ 69.7963 -43.1628 moveto
+true 8.4437 -0.1800 8.4437 -0.5800 0.0400 -0.2000 0.0400 0.2000 3 0.0800 draw_polygon
+ 81.8636 -41.3528 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+0.57949810 2.19500400 moveto 1.91132517 3.78388879 6.76823536 4.60662431 8.54904431 3.54500400 curveto 8.54904431 3.54500400 lineto 6.78827723 4.48830980 1.93136704 3.66557428 0.57949810 2.19500400 curveto closepath gsave stroke grestore fill grestore
+ 58.5827 -42.5428 moveto
+true 8.6677 0.2000 8.6677 -0.2000 0.0400 -0.2000 0.0400 0.2000 3 0.0800 draw_polygon
+ 58.5827 -41.3528 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+0.69631091 3.54500400 moveto 3.31360168 5.02394235 17.99958619 3.52286364 20.26355193 1.54500400 curveto 20.26355193 1.54500400 lineto 17.98738436 3.40348560 3.30139985 4.90456432 0.69631091 3.54500400 curveto closepath gsave stroke grestore fill grestore
+ 48.1932 -41.3528 moveto
+true 2.7259 0.0100 2.7259 -0.3900 0.0400 -0.2000 0.0400 0.2000 3 0.0800 draw_polygon
+ 44.2256 -41.3528 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+0.85210600 4.75000000 moveto 1.58259862 5.49682500 3.68918167 5.49682500 4.41967429 4.75000000 curveto 4.41967429 4.75000000 lineto 3.68918167 5.37682500 1.58259862 5.37682500 0.85210600 4.75000000 curveto closepath gsave stroke grestore fill grestore
+ 44.2256 -41.3528 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+0.67559803 5.04500400 moveto 2.45910880 6.36991390 8.28483156 6.05464694 9.91494661 4.54500400 curveto 9.91494661 4.54500400 lineto 8.27834708 5.93482227 2.45262432 6.25008923 0.67559803 5.04500400 curveto closepath gsave stroke grestore fill grestore
+ -0.6564 -41.3528 moveto
+2.1545 1.8488 42.3481 1.8256 0.1000 draw_line
+ 25.7260 -41.3528 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+1.57734600 4.00000000 moveto 2.31139843 4.74885336 4.43832800 4.74885336 5.17238044 4.00000000 curveto 5.17238044 4.00000000 lineto 4.43832800 4.62885336 2.31139843 4.62885336 1.57734600 4.00000000 curveto closepath gsave stroke grestore fill grestore
+ 91.2819 -43.8528 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 93.9711 -41.3528 moveto
+0.0500 3.2553 -0.0250 -2.2739 0.0800 draw_round_box
+ 92.7319 -43.8528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 95.3678 -43.3528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 90.4852 -41.3528 moveto
+0.0500 2.4025 -0.0250 -0.2739 0.0800 draw_round_box
+ 89.2460 -41.8528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 101.9507 -41.3528 moveto
+0.0500 3.7339 -0.0250 -3.7739 0.0800 draw_round_box
+ 85.7387 -41.3528 moveto
+0.0500 3.2339 -0.0250 -0.2739 0.0800 draw_round_box
+ 101.3636 -46.2978 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 100.7114 -45.3528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 96.6070 -41.3528 moveto
+0.0500 3.2339 -0.0250 -1.7739 0.0800 draw_round_box
+ 18.5210 -37.9078 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 22.4885 -37.5278 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 21.8364 -38.3528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 16.4189 -38.8528 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 17.9339 -41.3528 moveto
+0.0500 3.2339 -0.0250 -0.9600 0.0800 draw_round_box
+ 21.9014 -41.3528 moveto
+0.0500 3.2339 -0.0250 -0.4600 0.0800 draw_round_box
+ 17.8689 -38.8528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 14.5130 -41.8128 moveto
+magfontemmentaler-20mXVo /flags.d3 glyphshow
+ 14.4480 -41.3528 moveto
+0.0500 3.2339 -0.0250 -0.4600 0.0800 draw_round_box
+ 15.0351 -37.5278 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 14.3830 -38.3528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 25.7910 -41.3528 moveto
+0.0500 3.1610 -0.0250 0.0400 0.0800 draw_round_box
+ 25.7260 -37.8528 moveto
+magfontemmentaler-20mXVo /noteheads.s1 glyphshow
+ 21.9664 -41.8128 moveto
+magfontemmentaler-20mXVo /flags.d3 glyphshow
+ 0.1436 -42.3528 moveto
+magfontemmentaler-20mXVo /clefs.G glyphshow
+ -3.5244 -38.3028 moveto
+ -3.5244 -38.3028 moveto
+/C059-Roman 3.06835938 output-scale div selectfont
+0.9560 0.0000 0.0000 /four
+0.9560 0.0000 0.0000 /one
+0.9560 0.0000 0.0000 /two
+3 print_glyphs
+ 5.1436 -39.3528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ -0.6564 -41.3528 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+3.86501800 3.04500400 moveto 4.55550250 3.70343432 5.76162150 3.70343432 6.45210600 3.04500400 curveto 6.45210600 3.04500400 lineto 5.76162150 3.58343432 4.55550250 3.58343432 3.86501800 3.04500400 curveto closepath gsave stroke grestore fill grestore
+ 11.8771 -42.8128 moveto
+magfontemmentaler-20mXVo /flags.d3 glyphshow
+ 11.8121 -41.3528 moveto
+0.0500 3.2339 -0.0250 -1.4600 0.0800 draw_round_box
+ 12.3992 -38.5278 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 11.7471 -39.3528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 7.8445 -41.3528 moveto
+0.0500 3.2339 -0.0250 -1.9600 0.0800 draw_round_box
+ 8.4316 -38.8528 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 7.7795 -39.8528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 5.2736 -42.8128 moveto
+magfontemmentaler-20mXVo /flags.d3 glyphshow
+ 5.2086 -41.3528 moveto
+0.0500 3.2339 -0.0250 -1.4600 0.0800 draw_round_box
+ 50.8291 -37.8528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 48.2582 -41.3528 moveto
+0.0500 3.7384 -0.0250 0.0355 0.0800 draw_round_box
+ 48.1932 -37.3528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 50.8941 -41.3528 moveto
+0.0500 3.4194 -0.0250 -0.1455 0.0800 draw_round_box
+ 44.2256 -37.3528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 58.6477 -41.3528 moveto
+0.0500 2.4239 -0.0250 -1.1500 0.0800 draw_round_box
+ 58.5827 -39.8528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 44.2906 -41.3528 moveto
+0.0500 3.7339 -0.0250 0.0400 0.0800 draw_round_box
+ 53.5299 -41.3528 moveto
+0.0500 3.2339 -0.0250 -0.4600 0.0800 draw_round_box
+ 53.4649 -38.3528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 40.0730 -41.3528 moveto
+0.0500 3.2339 -0.0250 -1.9600 0.0800 draw_round_box
+ 40.0080 -39.8528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 35.0659 -41.3528 moveto
+magfontemmentaler-20mXVo /rests.2 glyphshow
+ 31.1634 -41.3528 moveto
+0.0500 3.2339 -0.0250 0.0400 0.0800 draw_round_box
+ 31.0984 -37.8528 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ -0.6564 -58.9598 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -57.9598 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -56.9598 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -55.9598 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -54.9598 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ 114.2774 -56.9598 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 37.6117 -56.9598 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 21.3263 -56.9598 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 72.1667 -56.9598 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 12.1773 -56.9598 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 63.0176 -56.9598 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 53.8685 -56.9598 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 88.5664 -56.9598 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 105.1283 -56.9598 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 77.2830 -55.4598 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 77.3480 -56.9598 moveto
+0.0500 3.2339 -0.0250 -1.9600 0.0800 draw_round_box
+ 81.1230 -54.9598 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 81.7751 -54.1348 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 81.1880 -56.9598 moveto
+0.0500 3.2339 -0.0250 -1.4600 0.0800 draw_round_box
+ 89.9362 -56.9598 moveto
+0.0500 3.2339 -0.0250 -1.4600 0.0800 draw_round_box
+ 90.5233 -54.1348 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 89.8712 -54.9598 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 85.0280 -56.9598 moveto
+0.0500 3.2339 -0.0250 -1.9600 0.0800 draw_round_box
+ 85.6151 -54.4598 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 84.9630 -55.4598 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 65.1331 -55.9598 moveto
+magfontemmentaler-20mXVo /noteheads.s0 glyphshow
+ 73.4430 -55.9598 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 73.5080 -56.9598 moveto
+0.0500 3.2339 -0.0250 -2.4600 0.0800 draw_round_box
+ 65.1331 -56.9598 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+1.18100100 1.75000000 moveto 2.28121097 2.65273651 7.66178395 2.65273651 8.76199392 1.75000000 curveto 8.76199392 1.75000000 lineto 7.66178395 2.53273651 2.28121097 2.53273651 1.18100100 1.75000000 curveto closepath gsave stroke grestore fill grestore
+ 55.9840 -56.9598 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+1.18100100 1.75000000 moveto 2.35151929 2.67304439 8.75957669 2.67304439 9.93009498 1.75000000 curveto 9.93009498 1.75000000 lineto 8.75957669 2.55304439 2.35151929 2.55304439 1.18100100 1.75000000 curveto closepath gsave stroke grestore fill grestore
+ 55.9840 -56.9598 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+0.98100100 2.69500400 moveto 4.11683719 4.61150235 42.84169002 4.61150235 45.97752621 2.69500400 curveto 45.97752621 2.69500400 lineto 42.84169002 4.49150235 4.11683719 4.49150235 0.98100100 2.69500400 curveto closepath gsave stroke grestore fill grestore
+ 14.2927 -56.9598 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+2.16200200 2.00000000 moveto 3.14364341 2.86290417 7.15681795 2.86290417 8.13845935 2.00000000 curveto 8.13845935 2.00000000 lineto 7.15681795 2.74290417 3.14364341 2.74290417 2.16200200 2.00000000 curveto closepath gsave stroke grestore fill grestore
+ 5.1436 -56.9598 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+2.16200200 2.00000000 moveto 3.20720781 2.88520740 7.90388817 2.88520740 8.94909398 2.00000000 curveto 8.94909398 2.00000000 lineto 7.90388817 2.76520740 3.20720781 2.76520740 2.16200200 2.00000000 curveto closepath gsave stroke grestore fill grestore
+ 5.1436 -56.9598 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+0.98612331 3.54500400 moveto 4.13215369 5.43592754 42.55391408 5.13497704 45.66993776 3.19500400 curveto 45.66993776 3.19500400 lineto 42.55297418 5.01498072 4.13121378 5.31593122 0.98612331 3.54500400 curveto closepath gsave stroke grestore fill grestore
+ 93.7112 -55.4598 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 97.6162 -56.9598 moveto
+0.0500 3.2339 -0.0250 -1.9600 0.0800 draw_round_box
+ 98.2033 -54.4598 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 97.5512 -55.4598 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 93.7762 -56.9598 moveto
+0.0500 3.2339 -0.0250 -1.9600 0.0800 draw_round_box
+ 94.3633 -54.4598 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 96.4012 -55.4598 moveto
+magfontemmentaler-20mXVo /accidentals.flat glyphshow
+ 101.0873 -57.9598 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 101.7394 -59.4598 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 102.3265 -56.9598 moveto
+0.0500 3.2339 -0.0250 -0.7739 0.0800 draw_round_box
+ 99.6373 -57.9598 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 107.2438 -55.9598 moveto
+magfontemmentaler-20mXVo /noteheads.s0 glyphshow
+ 22.6312 -55.4598 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 22.6962 -56.9598 moveto
+0.0500 3.2339 -0.0250 -1.9600 0.0800 draw_round_box
+ 26.5362 -56.9598 moveto
+0.0500 3.2339 -0.0250 -1.4600 0.0800 draw_round_box
+ 30.3762 -56.9598 moveto
+0.0500 3.2339 -0.0250 -1.9600 0.0800 draw_round_box
+ 30.9633 -54.4598 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 30.3112 -55.4598 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 27.1233 -54.1348 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 26.4712 -54.9598 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 107.2438 -56.9598 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+2.16200200 1.21105894 moveto 3.02141835 2.02377158 5.97421261 2.02377158 6.83362895 1.21105894 curveto 6.83362895 1.21105894 lineto 5.97421261 1.90377158 3.02141835 1.90377158 2.16200200 1.21105894 curveto closepath gsave stroke grestore fill grestore
+ -3.5244 -53.8836 moveto
+ -3.5244 -53.8836 moveto
+/C059-Roman 3.06835938 output-scale div selectfont
+0.9560 0.0000 0.0000 /zero
+0.9560 0.0000 0.0000 /two
+0.9560 0.0000 0.0000 /two
+3 print_glyphs
+ 0.1436 -57.9598 moveto
+magfontemmentaler-20mXVo /clefs.G glyphshow
+ 107.2438 -56.9598 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+0.98100100 2.19500400 moveto 2.29303698 3.36436418 5.72159297 3.36436418 7.03362895 2.19500400 curveto 7.03362895 2.19500400 lineto 5.72159297 3.24436418 2.29303698 3.24436418 0.98100100 2.19500400 curveto closepath gsave stroke grestore fill grestore
+ 14.2927 -55.4598 moveto
+magfontemmentaler-20mXVo /noteheads.s0 glyphshow
+ 5.4930 -61.5059 moveto
+ 5.4930 -61.5059 moveto
+/Emmentaler-20 7.02929688 output-scale div selectfont
+1.2633 0.0000 0.0000 /f
+1 print_glyphs
+ 5.1436 -55.4598 moveto
+magfontemmentaler-20mXVo /noteheads.s0 glyphshow
+ 42.7280 -55.4598 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 43.3801 -54.4598 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 42.7930 -56.9598 moveto
+0.0500 3.2339 -0.0250 -1.9600 0.0800 draw_round_box
+ 50.2230 -56.9598 moveto
+0.0500 3.0672 -0.0250 -3.2933 0.0800 draw_round_box
+ 50.8102 -55.4598 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 46.5680 -54.4598 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 47.2201 -53.6348 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 46.6330 -56.9598 moveto
+0.0500 3.2339 -0.0250 -0.9600 0.0800 draw_round_box
+ 50.1580 -56.9598 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 45.1180 -54.4598 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 38.8880 -55.9598 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 33.9663 -56.9598 moveto
+0.0500 3.0672 -0.0250 -3.2933 0.0800 draw_round_box
+ 38.9530 -56.9598 moveto
+0.0500 3.2339 -0.0250 -2.4600 0.0800 draw_round_box
+ 34.5534 -55.4598 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 55.9840 -55.9598 moveto
+magfontemmentaler-20mXVo /noteheads.s0 glyphshow
+ 33.9013 -56.9598 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ -0.6564 -74.5667 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -73.5667 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -72.5667 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -71.5667 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -70.5667 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ 114.2774 -72.5667 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 104.6550 -72.5667 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 95.0326 -72.5667 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 94.5426 -72.5667 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 77.2815 -72.5667 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 67.6591 -72.5667 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 58.0367 -72.5667 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 48.4143 -72.5667 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 29.9514 -72.5667 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 12.6100 -72.5667 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 84.0224 -72.0667 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 79.7499 -72.5667 moveto
+0.0500 3.1610 -0.0250 -0.2010 0.0800 draw_round_box
+ 89.4480 -72.5667 moveto
+0.0500 3.1077 -0.0250 -2.8338 0.0800 draw_round_box
+ 89.3830 -72.0667 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 78.4375 -73.0667 moveto
+magfontemmentaler-20mXVo /noteheads.s1 glyphshow
+ 86.7677 -72.5667 moveto
+0.0500 2.6701 -0.0250 -2.8962 0.0800 draw_round_box
+ 86.7027 -72.5667 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 84.0874 -72.5667 moveto
+0.0500 3.2324 -0.0250 -2.9585 0.0800 draw_round_box
+ 69.8151 -73.0667 moveto
+magfontemmentaler-20mXVo /noteheads.s0 glyphshow
+ 92.0633 -71.5667 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 5.1436 -72.5667 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+1.18100100 1.75000000 moveto 2.31108763 2.66163719 8.10520736 2.66163719 9.23529399 1.75000000 curveto 9.23529399 1.75000000 lineto 8.10520736 2.54163719 2.31108763 2.54163719 1.18100100 1.75000000 curveto closepath gsave stroke grestore fill grestore
+ 50.5703 -72.5667 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+1.18100100 -1.64364298 moveto 2.37697538 -2.57351688 9.20742068 -2.57351688 10.40339505 -1.64364298 curveto 10.40339505 -1.64364298 lineto 9.20742068 -2.45351688 2.37697538 -2.45351688 1.18100100 -1.64364298 curveto closepath gsave stroke grestore fill grestore
+ 60.1927 -72.5667 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+1.18100100 -1.64364298 moveto 2.37697538 -2.57351688 9.20742068 -2.57351688 10.40339505 -1.64364298 curveto 10.40339505 -1.64364298 lineto 9.20742068 -2.45351688 2.37697538 -2.45351688 1.18100100 -1.64364298 curveto closepath gsave stroke grestore fill grestore
+ 69.8151 -72.5667 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+1.18100100 -1.22500000 moveto 2.30343964 -2.13439816 7.98862841 -2.13439816 9.11106705 -1.22500000 curveto 9.11106705 -1.22500000 lineto 7.98862841 -2.01439816 2.30343964 -2.01439816 1.18100100 -1.22500000 curveto closepath gsave stroke grestore fill grestore
+ 84.0224 -76.8485 moveto
+9.3451 -0.6666 0.0000 -0.0000 0.1000 draw_line
+ 84.0224 -76.8485 moveto
+9.3451 0.6666 0.0000 0.0000 0.1000 draw_line
+ 84.0224 -72.5667 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+0.61707754 1.54500400 moveto 2.08034354 3.01066783 6.97829544 3.40660197 8.65798238 2.19500400 curveto 8.65798238 2.19500400 lineto 6.98796430 3.28699213 2.09001240 2.89105799 0.61707754 1.54500400 curveto closepath gsave stroke grestore fill grestore
+ 84.0224 -75.5667 moveto
+true 8.1309 0.3900 8.1309 -0.0100 0.0400 -0.2000 0.0400 0.2000 3 0.0800 draw_polygon
+ 97.1886 -72.5667 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+2.16200200 2.00000000 moveto 3.24078069 2.89608902 8.34361536 2.89608902 9.42239405 2.00000000 curveto 9.42239405 2.00000000 lineto 8.34361536 2.77608902 3.24078069 2.77608902 2.16200200 2.00000000 curveto closepath gsave stroke grestore fill grestore
+ 92.1283 -72.5667 moveto
+0.0500 3.5454 -0.0250 -2.7715 0.0800 draw_round_box
+ 97.1886 -71.0667 moveto
+magfontemmentaler-20mXVo /noteheads.s0 glyphshow
+ 97.5380 -77.1128 moveto
+ 97.5380 -77.1128 moveto
+/Emmentaler-20 7.02929688 output-scale div selectfont
+1.2633 0.0000 0.0000 /f
+1 print_glyphs
+ 106.8110 -71.0667 moveto
+magfontemmentaler-20mXVo /noteheads.s0 glyphshow
+ 17.9832 -71.0667 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 18.0482 -72.5667 moveto
+0.0500 3.2339 -0.0250 -1.9600 0.0800 draw_round_box
+ 22.0396 -71.0667 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 22.6917 -70.0667 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 22.1046 -72.5667 moveto
+0.0500 3.2339 -0.0250 -1.9600 0.0800 draw_round_box
+ 20.8896 -71.0667 moveto
+magfontemmentaler-20mXVo /accidentals.flat glyphshow
+ 26.0960 -71.5667 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 26.7481 -70.0667 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 26.1610 -72.5667 moveto
+0.0500 3.2339 -0.0250 -2.4600 0.0800 draw_round_box
+ 32.0774 -71.5667 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 32.7295 -70.0667 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 60.1927 -73.0667 moveto
+magfontemmentaler-20mXVo /noteheads.s0 glyphshow
+ 32.1424 -72.5667 moveto
+0.0500 3.2339 -0.0250 -2.4600 0.0800 draw_round_box
+ 106.8110 -72.5667 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+2.16200200 2.00000000 moveto 3.06507995 2.83185795 6.36328249 2.83185795 7.26636045 2.00000000 curveto 7.26636045 2.00000000 lineto 6.36328249 2.71185795 3.06507995 2.71185795 2.16200200 2.00000000 curveto closepath gsave stroke grestore fill grestore
+ 0.1436 -73.5667 moveto
+magfontemmentaler-20mXVo /clefs.G glyphshow
+ -3.5244 -69.4906 moveto
+ -3.5244 -69.4906 moveto
+/C059-Roman 3.06835938 output-scale div selectfont
+0.9560 0.0000 0.0000 /nine
+0.9560 0.0000 0.0000 /two
+0.9560 0.0000 0.0000 /two
+3 print_glyphs
+ 5.1436 -71.5667 moveto
+magfontemmentaler-20mXVo /noteheads.s0 glyphshow
+ -0.6564 -72.5667 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+3.86501800 2.19500400 moveto 6.95026838 4.10071418 42.60225535 4.10071418 45.68750573 2.19500400 curveto 45.68750573 2.19500400 lineto 42.60225535 3.98071418 6.95026838 3.98071418 3.86501800 2.19500400 curveto closepath gsave stroke grestore fill grestore
+ 13.9268 -71.5667 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ -0.6564 -72.5667 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+3.56501800 1.28390179 moveto 4.05924665 1.86376952 5.10577135 1.86376952 5.60000000 1.28390179 curveto 5.60000000 1.28390179 lineto 5.10577135 1.74376952 4.05924665 1.74376952 3.56501800 1.28390179 curveto closepath gsave stroke grestore fill grestore
+ 13.9918 -72.5667 moveto
+0.0500 3.2339 -0.0250 -2.4600 0.0800 draw_round_box
+ 40.1902 -72.5667 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 40.2552 -72.5667 moveto
+0.0500 3.0672 -0.0250 -3.2933 0.0800 draw_round_box
+ 39.0402 -72.5667 moveto
+magfontemmentaler-20mXVo /accidentals.flat glyphshow
+ 40.8423 -71.0667 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 44.1569 -73.5667 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 44.8090 -75.0667 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 45.3961 -72.5667 moveto
+0.0500 3.2339 -0.0250 -0.7739 0.0800 draw_round_box
+ 42.7069 -73.5667 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 50.5703 -73.0667 moveto
+magfontemmentaler-20mXVo /noteheads.s0 glyphshow
+ 30.9274 -71.5667 moveto
+magfontemmentaler-20mXVo /accidentals.flat glyphshow
+ 36.7859 -71.0667 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 36.1988 -72.5667 moveto
+0.0500 3.2339 -0.0250 -2.9600 0.0800 draw_round_box
+ 36.1338 -72.0667 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 61.5569 -88.1737 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 49.2571 -88.1737 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 37.2443 -88.1737 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 78.8776 -88.1737 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 25.2673 -88.1737 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 114.2774 -88.1737 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 12.0049 -88.1737 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 97.8422 -88.1737 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ -0.6564 -90.1737 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -89.1737 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -88.1737 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -87.1737 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -86.1737 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -91.1737 moveto
+1.7563 0.0000 80.4073 0.0000 0.2000 draw_round_box
+ -0.6564 -92.1737 moveto
+1.7563 0.0000 80.4073 0.0000 0.2000 draw_round_box
+ -0.6564 -91.1737 moveto
+1.6053 0.0000 75.5623 0.0000 0.2000 draw_round_box
+ 79.1780 -94.9748 moveto
+ 79.1780 -94.9748 moveto
+/Emmentaler-20 7.02929688 output-scale div selectfont
+1.2633 0.0000 0.0000 /f
+1.6389 0.0000 0.0000 /m
+2 print_glyphs
+ 79.9769 -92.1737 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 75.6331 -92.6187 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 73.8310 -91.6737 moveto
+magfontemmentaler-20mXVo /accidentals.flat glyphshow
+ 74.9810 -91.6737 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 72.4663 -88.1737 moveto
+0.0500 3.2339 -0.0250 -1.7739 0.0800 draw_round_box
+ 76.2202 -88.1737 moveto
+0.0500 3.2339 -0.0250 -3.2739 0.0800 draw_round_box
+ 57.6217 -88.1737 moveto
+0.0500 3.1610 -0.0250 -0.7010 0.0800 draw_round_box
+ 83.7308 -88.1737 moveto
+magfontemmentaler-20mXVo /rests.3 glyphshow
+ 80.6291 -93.1187 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 81.2162 -88.1737 moveto
+0.0500 3.7339 -0.0250 -3.7739 0.0800 draw_round_box
+ 62.6562 -88.6737 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 63.8954 -88.1737 moveto
+0.0500 3.2339 -0.0250 -0.2739 0.0800 draw_round_box
+ 63.3083 -89.6737 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 54.8594 -89.1737 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 71.2271 -90.1737 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 69.9391 -86.2137 moveto
+magfontemmentaler-20mXVo /flags.u3 glyphshow
+ 69.8741 -88.1737 moveto
+0.0500 3.2339 -0.0250 -1.2739 0.0800 draw_round_box
+ 69.2870 -90.6737 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 68.6349 -89.6737 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 71.8792 -91.1187 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 66.4101 -88.1737 moveto
+magfontemmentaler-20mXVo /rests.3 glyphshow
+ 109.0298 -89.1737 moveto
+magfontemmentaler-20mXVo /noteheads.s1 glyphshow
+ 107.7418 -85.7137 moveto
+magfontemmentaler-20mXVo /flags.u3 glyphshow
+ 107.6768 -88.1737 moveto
+0.0500 3.2339 -0.0250 -0.7739 0.0800 draw_round_box
+ 106.4376 -89.1737 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 110.3422 -88.1737 moveto
+0.0500 3.1610 -0.0250 -0.7010 0.0800 draw_round_box
+ 103.9230 -88.1737 moveto
+0.0500 3.2339 -0.0250 -1.2739 0.0800 draw_round_box
+ 103.3359 -90.6737 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 102.6838 -89.6737 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 106.4376 -88.1737 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+0.85210600 -2.00000000 moveto 1.38096240 -2.60865119 2.55206646 -2.60865119 3.08092285 -2.00000000 curveto 3.08092285 -2.00000000 lineto 2.55206646 -2.48865119 1.38096240 -2.48865119 0.85210600 -2.00000000 curveto closepath gsave stroke grestore fill grestore
+ 68.6349 -94.3748 moveto
+9.4328 0.6666 0.0000 -0.6666 0.1000 draw_line
+ 68.6349 -94.3748 moveto
+9.4328 -0.6666 0.0000 0.6666 0.1000 draw_line
+ 5.1436 -88.1737 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+2.16200200 2.00000000 moveto 3.12762640 2.85690432 6.98428608 2.85690432 7.94991048 2.00000000 curveto 7.94991048 2.00000000 lineto 6.98428608 2.73690432 3.12762640 2.73690432 2.16200200 2.00000000 curveto closepath gsave stroke grestore fill grestore
+ 90.0978 -89.1737 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 93.8517 -89.6737 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 88.6478 -89.1737 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 91.3370 -88.1737 moveto
+0.0500 3.2339 -0.0250 -0.7739 0.0800 draw_round_box
+ 90.7499 -90.6737 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 94.5038 -90.6737 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 87.2598 -86.2137 moveto
+magfontemmentaler-20mXVo /flags.u3 glyphshow
+ 87.1948 -88.1737 moveto
+0.0500 3.2339 -0.0250 -1.2739 0.0800 draw_round_box
+ 86.6077 -90.6737 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 85.9556 -89.6737 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 98.6415 -89.1737 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 101.3957 -85.7137 moveto
+magfontemmentaler-20mXVo /flags.u3 glyphshow
+ 101.3307 -88.1737 moveto
+0.0500 3.2339 -0.0250 -0.7739 0.0800 draw_round_box
+ 100.7436 -90.6737 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 100.0915 -89.1737 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 95.0909 -88.1737 moveto
+0.0500 3.2339 -0.0250 -1.2739 0.0800 draw_round_box
+ 21.1357 -84.9869 moveto
+magfontemmentaler-20mXVo /scripts.sforzato glyphshow
+ 28.0252 -84.9869 moveto
+magfontemmentaler-20mXVo /scripts.sforzato glyphshow
+ 28.0252 -85.6737 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 27.3366 -86.6737 moveto
+magfontemmentaler-20mXVo /noteheads.s1 glyphshow
+ 20.5120 -88.1737 moveto
+0.0500 3.1610 -0.0250 -1.9600 0.0800 draw_round_box
+ 21.1357 -85.6737 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 20.4470 -86.6737 moveto
+magfontemmentaler-20mXVo /noteheads.s1 glyphshow
+ 17.0474 -88.1737 moveto
+magfontemmentaler-20mXVo /rests.2 glyphshow
+ 26.1866 -86.6737 moveto
+magfontemmentaler-20mXVo /accidentals.flat glyphshow
+ 32.3883 -87.1737 moveto
+magfontemmentaler-20mXVo /noteheads.s1 glyphshow
+ 56.9980 -91.3605 moveto
+magfontemmentaler-20mXVo /scripts.sforzato glyphshow
+ 27.4016 -88.1737 moveto
+0.0500 3.1610 -0.0250 -1.9600 0.0800 draw_round_box
+ -3.5244 -85.0975 moveto
+ -3.5244 -85.0975 moveto
+/C059-Roman 3.06835938 output-scale div selectfont
+0.9560 0.0000 0.0000 /eight
+0.9560 0.0000 0.0000 /three
+0.9560 0.0000 0.0000 /two
+3 print_glyphs
+ 0.1436 -89.1737 moveto
+magfontemmentaler-20mXVo /clefs.G glyphshow
+ -0.6564 -88.1737 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+3.56501800 2.00000000 moveto 4.05924665 2.57986773 5.10577135 2.57986773 5.60000000 2.00000000 curveto 5.60000000 2.00000000 lineto 5.10577135 2.45986773 4.05924665 2.45986773 3.56501800 2.00000000 curveto closepath gsave stroke grestore fill grestore
+ 13.3585 -88.1737 moveto
+0.0500 3.2339 -0.0250 -1.9600 0.0800 draw_round_box
+ 13.2935 -86.6737 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 5.1436 -86.6737 moveto
+magfontemmentaler-20mXVo /noteheads.s0 glyphshow
+ 44.4304 -88.1737 moveto
+0.0500 3.1610 -0.0250 -2.9600 0.0800 draw_round_box
+ 52.0151 -85.5037 moveto
+magfontemmentaler-20mXVo /scripts.sforzato glyphshow
+ 52.0151 -86.6737 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 51.3264 -88.1737 moveto
+magfontemmentaler-20mXVo /noteheads.s1 glyphshow
+ 45.0541 -85.5037 moveto
+magfontemmentaler-20mXVo /scripts.sforzato glyphshow
+ 45.0541 -86.6737 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 33.0770 -85.6737 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 56.9980 -90.6737 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 56.3094 -89.1737 moveto
+magfontemmentaler-20mXVo /noteheads.s1 glyphshow
+ 44.3654 -87.6737 moveto
+magfontemmentaler-20mXVo /noteheads.s1 glyphshow
+ 50.1764 -88.1737 moveto
+magfontemmentaler-20mXVo /accidentals.flat glyphshow
+ 51.3914 -88.1737 moveto
+0.0500 2.9943 -0.0250 -3.2933 0.0800 draw_round_box
+ 39.3136 -87.1737 moveto
+magfontemmentaler-20mXVo /noteheads.s1 glyphshow
+ 39.3786 -88.1737 moveto
+0.0500 3.1610 -0.0250 -2.4600 0.0800 draw_round_box
+ 40.0023 -85.6737 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 38.1636 -87.1737 moveto
+magfontemmentaler-20mXVo /accidentals.flat glyphshow
+ 32.4533 -88.1737 moveto
+0.0500 3.1610 -0.0250 -2.4600 0.0800 draw_round_box
+ 33.0770 -84.9869 moveto
+magfontemmentaler-20mXVo /scripts.sforzato glyphshow
+ 40.0023 -84.9869 moveto
+magfontemmentaler-20mXVo /scripts.sforzato glyphshow
+ -0.6564 -105.7807 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -104.7807 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -103.7807 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -102.7807 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ -0.6564 -101.7807 moveto
+115.0238 0 0.0500 0 0.1000 draw_line
+ 113.8674 -103.7807 moveto
+0.6000 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 113.3774 -103.7807 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 23.4519 -103.7807 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 40.6221 -103.7807 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 99.1950 -103.7807 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ -0.6564 -100.7807 moveto
+1.7563 0.0000 106.2556 0.0000 0.2000 draw_round_box
+ -0.6564 -100.7807 moveto
+1.8660 0.0000 100.8866 0.0000 0.2000 draw_round_box
+ 77.2373 -103.7807 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 60.0671 -103.7807 moveto
+0.1900 4.0000 0.0000 -2.0000 0.0000 draw_round_box
+ 78.3740 -103.7807 moveto
+magfontemmentaler-20mXVo /rests.2 glyphshow
+ 84.6016 -102.2807 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 62.3538 -104.7807 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 87.2953 -103.7807 moveto
+0.0500 2.9214 -0.0250 -1.1475 0.0800 draw_round_box
+ 87.2303 -101.7807 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 84.6666 -103.7807 moveto
+0.0500 3.0484 -0.0250 -1.7745 0.0800 draw_round_box
+ 81.9729 -102.7807 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 80.5229 -102.7807 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 82.0379 -103.7807 moveto
+0.0500 2.7294 -0.0250 -1.9555 0.0800 draw_round_box
+ 81.9934 -108.3267 moveto
+ 81.9934 -108.3267 moveto
+/Emmentaler-20 7.02929688 output-scale div selectfont
+1.2633 0.0000 0.0000 /f
+1 print_glyphs
+ 60.9038 -104.7807 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 63.6580 -101.3207 moveto
+magfontemmentaler-20mXVo /flags.u3 glyphshow
+ 63.5930 -103.7807 moveto
+0.0500 3.2339 -0.0250 -0.7739 0.0800 draw_round_box
+ 63.0059 -106.2807 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 87.2303 -104.9707 moveto
+true 9.6760 0.5800 9.6760 0.1800 0.0400 -0.2000 0.0400 0.2000 3 0.0800 draw_polygon
+ 70.2381 -103.7807 moveto
+0.0500 3.2339 -0.0250 -0.7739 0.0800 draw_round_box
+ 73.0031 -103.7807 moveto
+0.0500 3.1610 -0.0250 -0.7010 0.0800 draw_round_box
+ 71.6908 -104.7807 moveto
+magfontemmentaler-20mXVo /noteheads.s1 glyphshow
+ 70.3031 -101.3207 moveto
+magfontemmentaler-20mXVo /flags.u3 glyphshow
+ 68.9989 -104.7807 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 66.2849 -103.7807 moveto
+0.0500 3.2339 -0.0250 -1.2739 0.0800 draw_round_box
+ 65.6978 -106.2807 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 65.0457 -105.2807 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 109.7785 -103.7807 moveto
+magfontemmentaler-20mXVo /rests.2 glyphshow
+ 105.8903 -103.7807 moveto
+0.0500 3.2339 -0.0250 -0.4600 0.0800 draw_round_box
+ 106.4774 -100.0357 moveto
+magfontemmentaler-20mXVo /scripts.umarcato glyphshow
+ 105.8253 -100.7807 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 32.3837 -103.7807 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+1.50421200 -1.27090794 moveto 1.77904208 -1.63449343 2.21707970 -1.63449343 2.49190977 -1.27090794 curveto 2.49190977 -1.27090794 lineto 2.21707970 -1.51449343 1.77904208 -1.51449343 1.50421200 -1.27090794 curveto closepath gsave stroke grestore fill grestore
+ 81.9729 -105.7807 moveto
+true 2.7187 0.3900 2.7187 -0.0100 0.0400 -0.2000 0.0400 0.2000 3 0.0800 draw_polygon
+ 81.9729 -103.7807 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+0.59833875 2.19500400 moveto 2.56546754 4.09504604 13.06842099 5.40407580 15.44174762 4.04500400 curveto 15.44174762 4.04500400 lineto 13.08326230 5.28499710 2.58030885 3.97596735 0.59833875 2.19500400 curveto closepath gsave stroke grestore fill grestore
+ 84.2567 -107.7267 moveto
+14.1283 -0.6666 0.0000 -0.0000 0.1000 draw_line
+ 84.2567 -107.7267 moveto
+14.1283 0.6666 0.0000 0.0000 0.1000 draw_line
+ 68.9989 -103.7807 moveto
+gsave currentpoint translate
+1 setlinecap 1 setlinejoin 0.08000000 setlinewidth
+1.50421200 -1.27090794 moveto 1.77904208 -1.63449343 2.21707970 -1.63449343 2.49190977 -1.27090794 curveto 2.49190977 -1.27090794 lineto 2.21707970 -1.51449343 1.77904208 -1.51449343 1.50421200 -1.27090794 curveto closepath gsave stroke grestore fill grestore
+ 89.2590 -101.7807 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 96.8163 -101.2807 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 93.4027 -103.7807 moveto
+0.0500 3.1825 -0.0250 -0.9086 0.0800 draw_round_box
+ 93.3377 -101.2807 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 96.8813 -103.7807 moveto
+0.0500 3.0464 -0.0250 -0.7725 0.0800 draw_round_box
+ 90.7740 -103.7807 moveto
+0.0500 2.7853 -0.0250 -1.0114 0.0800 draw_round_box
+ 90.7090 -101.7807 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 101.1632 -100.0357 moveto
+magfontemmentaler-20mXVo /scripts.umarcato glyphshow
+ 100.5396 -103.7807 moveto
+0.0500 3.1610 -0.0250 -0.4600 0.0800 draw_round_box
+ 99.9682 -108.3267 moveto
+ 99.9682 -108.3267 moveto
+/Emmentaler-20 7.02929688 output-scale div selectfont
+1.2633 0.0000 0.0000 /f
+1.1267 0.0000 0.0000 /f
+2 print_glyphs
+ 100.4746 -100.7807 moveto
+magfontemmentaler-20mXVo /noteheads.s1 glyphshow
+ 95.3663 -101.2807 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 19.2621 -105.2807 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 26.3907 -106.2807 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 25.7386 -104.7807 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 20.5013 -103.7807 moveto
+0.0500 3.2339 -0.0250 -1.2739 0.0800 draw_round_box
+ 19.9142 -106.2807 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 13.8589 -104.7807 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 16.5481 -103.7807 moveto
+0.0500 3.2339 -0.0250 -0.7739 0.0800 draw_round_box
+ 15.9610 -106.2807 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 29.6697 -103.7807 moveto
+0.0500 3.2339 -0.0250 -1.2739 0.0800 draw_round_box
+ 29.0826 -106.2807 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 28.4305 -105.2807 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 15.3089 -104.7807 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 24.2886 -104.7807 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 27.0428 -101.3207 moveto
+magfontemmentaler-20mXVo /flags.u3 glyphshow
+ 26.9778 -103.7807 moveto
+0.0500 3.2339 -0.0250 -0.7739 0.0800 draw_round_box
+ -3.5244 -100.7045 moveto
+ -3.5244 -100.7045 moveto
+/C059-Roman 3.06835938 output-scale div selectfont
+0.9560 0.0000 0.0000 /six
+0.9560 0.0000 0.0000 /four
+0.9560 0.0000 0.0000 /two
+3 print_glyphs
+ 5.1436 -103.7807 moveto
+magfontemmentaler-20mXVo /rests.2 glyphshow
+ 0.1436 -104.7807 moveto
+magfontemmentaler-20mXVo /clefs.G glyphshow
+ 12.3712 -101.8207 moveto
+magfontemmentaler-20mXVo /flags.u3 glyphshow
+ 12.3062 -103.7807 moveto
+0.0500 3.2339 -0.0250 -1.2739 0.0800 draw_round_box
+ 11.7191 -106.2807 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 10.9851 -107.9887 moveto
+ 10.9851 -107.9887 moveto
+/Emmentaler-20 7.02929688 output-scale div selectfont
+1.4682 0.0000 0.0000 /p
+1 print_glyphs
+ 11.0670 -105.2807 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 8.7426 -103.7807 moveto
+magfontemmentaler-20mXVo /rests.3 glyphshow
+ 48.9214 -103.7807 moveto
+0.0500 3.2339 -0.0250 -1.2739 0.0800 draw_round_box
+ 48.3343 -106.2807 moveto
+magfontemmentaler-20mXVo /scripts.tenuto glyphshow
+ 46.8662 -107.9887 moveto
+ 46.8662 -107.9887 moveto
+/Emmentaler-20 7.02929688 output-scale div selectfont
+1.4682 0.0000 0.0000 /p
+1.4682 0.0000 0.0000 /p
+2 print_glyphs
+ 47.6822 -105.2807 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 48.9864 -101.8207 moveto
+magfontemmentaler-20mXVo /flags.u3 glyphshow
+ 45.3577 -103.7807 moveto
+magfontemmentaler-20mXVo /rests.3 glyphshow
+ 50.4741 -104.7807 moveto
+magfontemmentaler-20mXVo /accidentals.sharp glyphshow
+ 57.1165 -103.7807 moveto
+0.0500 3.2339 -0.0250 -1.2739 0.0800 draw_round_box
+ 56.5294 -106.2807 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 55.8773 -105.2807 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 53.1633 -103.7807 moveto
+0.0500 3.2339 -0.0250 -0.7739 0.0800 draw_round_box
+ 52.5762 -106.2807 moveto
+magfontemmentaler-20mXVo /scripts.staccato glyphshow
+ 51.9241 -104.7807 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+ 35.0756 -104.7807 moveto
+magfontemmentaler-20mXVo /noteheads.s1 glyphshow
+ 36.3879 -103.7807 moveto
+0.0500 3.1610 -0.0250 -0.7010 0.0800 draw_round_box
+ 33.6879 -101.3207 moveto
+magfontemmentaler-20mXVo /flags.u3 glyphshow
+ 33.6229 -103.7807 moveto
+0.0500 3.2339 -0.0250 -0.7739 0.0800 draw_round_box
+ 41.7588 -103.7807 moveto
+magfontemmentaler-20mXVo /rests.2 glyphshow
+ 32.3837 -104.7807 moveto
+magfontemmentaler-20mXVo /noteheads.s2 glyphshow
+stroke grestore
+%%Trailer
+%%EOF
