@@ -36,6 +36,6 @@ fi
 # done
 
 rm -r */ 2>/dev/null
-rm *.tex lock *.log *.aux *.dep snippet* tmp* *.lytex 2>/dev/null
+rm *.tex lock *.log *.aux *.dep snippet* tmp* 2>/dev/null # *.lytex
 cd ..
 rm -rf +source/__pycache__* +source/output* 2>/dev/null
