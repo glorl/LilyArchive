@@ -1,3 +1,4 @@
+import argparse
 import os,json, sqlite3
 import pandas as pd
 from lilyfunctions import (
@@ -242,6 +243,20 @@ path_json       = os.path.join(cwd,'+voices')
 path_includes   = os.path.join(cwd,'+includes')
 path_templates  = os.path.join(cwd,'+templates')
 
+argument_parser = argparse.ArgumentParser(description="Generate voice books from a JSON configuration.")
+argument_parser.add_argument(
+    "--input-json",
+    required=True,
+    help="JSON configuration file, either relative to the repository root or +voices/.",
+)
+args = argument_parser.parse_args()
+
+input_json_path = args.input_json
+if not os.path.isabs(input_json_path) and not os.path.dirname(input_json_path):
+    input_json_path = os.path.join(path_json, input_json_path)
+if not os.path.isfile(input_json_path):
+    argument_parser.error(f"input JSON file not found: {args.input_json}")
+
 replacements_dict_lytex = dict()
 # dictionary to replace expressions in both lytex files (bookpart.lytex, book.lytex )
 replacements_dict_lytex['pheight']     = "#280"
@@ -252,9 +267,8 @@ replacements_dict_lytex['bookheader']      = ""
 replacements_dict_lytex['includes_lyfiles'] = lilypond_include_directives(path_includes)
 
 # open json (basic info)
-finput = open (os.path.join(path_json,'input_jazz.json'), "r")
-data   = json.loads(finput.read())
-finput.close()
+with open(input_json_path, "r", encoding="utf-8") as finput:
+    data = json.load(finput)
 
 conn = sqlite3.connect("+voices/pieces.sqlite")
 

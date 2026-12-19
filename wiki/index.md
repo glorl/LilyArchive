@@ -23,7 +23,7 @@ außerdem einen experimentellen OMR-Weg (Bild/MusicXML zu LilyPond).
 | Stimmen-/Buchgenerierung | [`generate.sh`](../generate.sh), [`+source/voicegen.py`](../+source/voicegen.py) | Erzeugt LaTeX/LilyPond-Dateien und kompiliert konfigurierte Bücher. |
 | Generator-Vorlagen | [`+templates/`](../+templates) | Vorlagen für Bücher, Bookparts und Songbooks. |
 | Musikdaten | [`+lilypond/`](../+lilypond) | Stückordner mit LilyPond-Quellen und Metadaten. |
-| Generator-Konfiguration | [`+voices/input_jazz.json`](../+voices/input_jazz.json) | Aktive Konfiguration für `voicegen.py` und `generate.sh`. |
+| Generator-Konfiguration | [`+voices/input.json`](../+voices/input.json), [`+voices/input_jazz.json`](../+voices/input_jazz.json) | JSON-Auswahl für `generate.sh`; Standard ist `input.json`. |
 | Stückdatenbank | [`+voices/pieces.sqlite`](../+voices/pieces.sqlite) | Metadaten, die der Generator den Noten zuordnet. |
 | OMR-Konvertierung | [`+source/omr_to_lilypond.py`](../+source/omr_to_lilypond.py), [`omr.sh`](../omr.sh) | Experimenteller MusicXML-zu-LilyPond-Weg. |
 | Gemeinsame LilyPond-Helfer | [`+includes/`](../+includes) | Wiederverwendbare LilyPond-Makros. |

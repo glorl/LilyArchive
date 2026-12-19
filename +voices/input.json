@@ -1,7 +1,7 @@
 {
     "Stuecke":
     {
-        "voices": ["Bass",["Eins","Bass"]],
-        "folders": ["Bach_Passacaglia", "Bach_WachetAuf", "Haendel_Orgelkonzert", "Haendel_OmbraMaiFu"]
+        "voices": ["Bass"],
+        "folders": ["Bach_CelloSuite"]
     }
 }

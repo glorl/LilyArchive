@@ -9,6 +9,20 @@ cd /pfad/zu/LilyArchive
 bash generate.sh
 ```
 
+Standardmäßig wird `+voices/input.json` verwendet. Eine andere Konfiguration
+kann als erstes Argument gewählt werden:
+
+```bash
+bash generate.sh input_jazz.json
+# Alternativ einen Pfad angeben:
+bash generate.sh +voices/input_jazz.json
+```
+
+`generate.sh` löst die Auswahl einmal in `jsonfile` auf und übergibt denselben
+Pfad an `voicegen.py` sowie an die nachfolgenden `jq`-Aufrufe. So werden
+Stimmen-/Stückauswahl für Generierung und Kompilierung nicht aus verschiedenen
+JSON-Dateien gelesen.
+
 Die gemeinsamen LilyPond-Dateien unter `+includes/*.ly` werden automatisch
 vor jedem generierten `\book` eingebunden. Für einen neuen Include genügt
 eine weitere `.ly`-Datei in `+includes/`; die Dateinamen-Reihenfolge ist
@@ -23,8 +37,8 @@ beim Monti-Stück wird daher ausdrücklich `\scoopMonti` verwendet.
 Das Skript:
 
 1. aktiviert `venv/bin/activate`;
-2. startet `python3 +source/voicegen.py`;
-3. liest `+voices/input_jazz.json`;
+2. startet `python3 +source/voicegen.py --input-json "$jsonfile"`;
+3. liest dieselbe JSON-Datei für die Auswahl der zu kompilierenden Stimmen;
 4. kompiliert erzeugte `.lytex`-Dateien mit `lilypond-book --pdf` und
    `pdflatex`;
 5. entfernt Teile der erzeugten Zwischenablage in `+voices/`.
@@ -35,10 +49,15 @@ enthält keine `requirements.txt`, `pyproject.toml` oder vergleichbare
 Dependency-Definition. Eine vorhandene lokale virtuelle Umgebung ist daher
 nicht automatisch reproduzierbar.
 
-`python3 +source/voicegen.py` kann separat vom Repository-Root gestartet
-werden, wenn nur die `.lytex`-Dateien erzeugt werden sollen. Es verwendet
-weiterhin die fest eingestellten Eingabedateien
-`+voices/input_jazz.json` und `+voices/pieces.sqlite`.
+Wenn nur `.lytex`-Dateien erzeugt werden sollen, kann `voicegen.py` separat
+vom Repository-Root gestartet werden. Dabei ist die Konfigurationsdatei
+erforderlich:
+
+```bash
+python3 +source/voicegen.py --input-json +voices/input.json
+```
+
+Die Datenbank `+voices/pieces.sqlite` bleibt unabhängig von der JSON-Auswahl.
 
 ### Vorsicht bei Bereinigung
 

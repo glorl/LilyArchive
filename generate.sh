@@ -1,9 +1,17 @@
+jsonfile="${1:-input.json}"
+if [[ "$jsonfile" != /* && "$jsonfile" != */* ]]; then
+    jsonfile="+voices/$jsonfile"
+fi
+if [[ ! -f "$jsonfile" ]]; then
+    printf 'Eingabe-JSON nicht gefunden: %s\n' "$jsonfile" >&2
+    exit 1
+fi
+jsonfile="$(realpath "$jsonfile")"
+
 # activate virtual environment
 source venv/bin/activate
 # generate voice 
-python3 +source/voicegen.py
-
-jsonfile='input_jazz.json'
+python3 +source/voicegen.py --input-json "$jsonfile" || exit $?
 
 cd +voices/ 
 

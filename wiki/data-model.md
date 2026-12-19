@@ -2,8 +2,18 @@
 
 ## JSON-Konfiguration
 
-`+source/voicegen.py` liest fest
-[`+voices/input_jazz.json`](../+voices/input_jazz.json). Die grobe Struktur:
+`+source/voicegen.py` erhält die Konfigurationsdatei über das erforderliche
+Argument `--input-json`. `generate.sh` wählt sie über sein erstes Argument
+aus; ohne Argument ist `+voices/input.json` der Standard. Zum Beispiel:
+
+```bash
+bash generate.sh input_jazz.json
+```
+
+Der ausgewählte Pfad wird von `generate.sh` sowohl an `voicegen.py` als auch
+an `jq` weitergegeben. Ein bloßer Dateiname wird relativ zu `+voices/`
+aufgelöst; Pfade (relativ oder absolut) werden direkt verwendet. Die
+JSON-Datei enthält zum Beispiel:
 
 ```json
 {
@@ -19,9 +29,10 @@
   behandelt.
 - `folders`: Ordnernamen unter `+lilypond/`, die verarbeitet werden.
 
-`+voices/input.json` ist eine weitere, getrennte Konfiguration. Der aktuelle
-Generator wählt sie nicht automatisch aus. `generate.sh` verwendet ebenfalls
-fest `input_jazz.json`.
+[`+voices/input.json`](../+voices/input.json) und
+[`+voices/input_jazz.json`](../+voices/input_jazz.json) sind Konfigurationen,
+die auf dieselbe Weise ausgewählt werden können. `voicegen.py` enthält keinen
+fest eingestellten Dateinamen.
 
 ## SQLite-Datenbank
 

@@ -60,11 +60,20 @@ class VoiceGeneratorIncludesTest(unittest.TestCase):
                 "Patscheck_GlennMillerStory",
             ]
             (voices_dir / "input_jazz.json").write_text(
+                json.dumps({"Stuecke": {"voices": [], "folders": []}}),
+                encoding="utf-8",
+            )
+            (voices_dir / "input.json").write_text(
                 json.dumps(configuration), encoding="utf-8"
             )
 
             self.run_command(
-                [sys.executable, "+source/voicegen.py"],
+                [
+                    sys.executable,
+                    "+source/voicegen.py",
+                    "--input-json",
+                    "input.json",
+                ],
                 cwd=test_root,
             )
 

@@ -6,8 +6,10 @@ vollständig getestet sind.
 
 ## Generierung
 
-- `generate.sh` setzt eine lokale `venv/` voraus, verwendet fest
-  `input_jazz.json` und startet am besten vom Repository-Root.
+- `generate.sh` setzt eine lokale `venv/` voraus und startet am besten vom
+  Repository-Root. Es verwendet standardmäßig `input.json`; eine alternative
+  JSON-Datei lässt sich als erstes Argument übergeben, z. B.
+  `bash generate.sh input_jazz.json`.
 - Das Shellskript hat keine konsequente Fehlerbehandlung (`set -e`) und
   unterdrückt/ignoriert Fehler bei Teilen der Bereinigung. Ein fehlgeschlagener
   Teilschritt kann daher später im Ablauf unauffällig bleiben.

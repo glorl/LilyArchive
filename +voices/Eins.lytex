@@ -30,6 +30,8 @@
 
 \begin{lilypond}
     \include "/home/georg/Dokumente/LilyArchive/+includes/rhythmark.ly"
+    \include "/home/georg/Dokumente/LilyArchive/+includes/scoop-monti.ly"
+    \include "/home/georg/Dokumente/LilyArchive/+includes/scoop.ly"
 
     \book{
         \include "/home/georg/Dokumente/LilyArchive/+lilypond/Abreu_TicoTico/Abreu_TicoTico_Eins_TicoTico.lytex"

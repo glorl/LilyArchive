@@ -38,9 +38,12 @@ stückspezifisch und nicht durch einen zentralen Build vereinheitlicht.
 sowie generierte Bücher und Compiler-Ausgaben. `+templates/` enthält die
 Vorlagen, aus denen `voicegen.py` LaTeX/LilyPond-Dateien zusammensetzt.
 
-`generate.sh` arbeitet gegen `input_jazz.json` und `pieces.sqlite`. Es ruft
-zuerst `voicegen.py` auf, kompiliert anschließend konfigurierte Stimmen und
-räumt einen Teil der Zwischendateien in `+voices/` auf.
+`generate.sh` verwendet standardmäßig `input.json`; ein alternatives JSON kann
+als erstes Argument übergeben werden. Der aufgelöste Pfad wird sowohl an
+`voicegen.py` als auch an die Stimmenauswahl für die Kompilierung
+weitergereicht. Die Datenbank bleibt `pieces.sqlite`. Das Skript kompiliert
+anschließend konfigurierte Stimmen und räumt einen Teil der Zwischendateien
+in `+voices/` auf.
 
 ### Weitere Bereiche
 
@@ -61,12 +64,12 @@ räumt einen Teil der Zwischendateien in `+voices/` auf.
 ## Generierungsfluss
 
 ```text
-+voices/input_jazz.json ─┐
-+voices/pieces.sqlite ───┼─> +source/voicegen.py ─> .lytex-Dateien
-+lilypond/<Stück>/*.ly ──┘                           │
-+templates/*.lytex ──────────────────────────────────┘
-                                                      │
-                         lilypond-book + pdflatex <──┘
+generate.sh: jsonfile ──┐
++voices/<jsonfile> ──────┴─> +source/voicegen.py ─> .lytex-Dateien
++voices/pieces.sqlite ───┐                            │
++lilypond/<Stück>/*.ly ──┼────────────────────────────┤
++templates/*.lytex ──────┘                            │
+                              lilypond-book + pdflatex <┘
                                       │
                                       └─> PDF/Compiler-Artefakte in +voices/
 ```
