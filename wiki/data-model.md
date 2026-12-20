@@ -43,7 +43,7 @@ Die versionierte Datenbank `+voices/pieces.sqlite` enthält eine Tabelle
 | --- | --- |
 | `foldername` | Name des Unterordners in `+lilypond/`. |
 | `title`, `subtitle`, `composer` | Beschriftung der Stücke im Bookpart. |
-| `parts`, `parts_long` | JSON-kodierte Listen der Teile/Anzeigenamen. |
+| `parts`, `parts_long` | Teile und Anzeigenamen. Üblicherweise JSON-kodierte Listen; einfache Einzelwerte werden als ein Element behandelt. `parts` liefert den optionalen dritten Bestandteil des Zuweisungsnamens. |
 | `instrumentname` | JSON-kodierte Instrumentnamen je Stimme. |
 | `padding`, `basicdistance` | JSON-kodierte LilyPond-Abstandswerte je Stimme. |
 | `piece_type` | Typ; Standardwert ist `bookpart`. Es gibt auch Codepfade für `songsheet`. |
@@ -52,26 +52,47 @@ Mehrere Felder sind JSON-Text innerhalb der SQLite-Spalte, nicht native
 SQLite-Arrays. `makesql.py` fügt bei Bedarf nur `padding` und `basicdistance`
 hinzu. Das Skript befüllt die Datenbank nicht.
 
-Beim Verarbeiten eines Stücks sucht der Generator dessen Datenbankzeile und
-liest daraus Metadaten. Fehlende Zeilen, fehlende Stimmenschlüssel oder
-ungültige JSON-Werte führen voraussichtlich zu Laufzeitfehlern; es gibt keinen
-vollständigen Validierungsschritt vor der Generierung.
+Vor dem Parsen führt `voicegen.py` den Bereiniger für ausgewählte
+Stückordner aus. Er liest `parts` aus der passenden Datenbankzeile und benennt
+Zuweisungen nach `<Stück><Stimme><part>`. Der Stückname und die Stimme stammen
+aus Dateiname und Stimmen-Suffix; bei leerem `parts` wird kein dritter
+Bestandteil angefügt. So wird Haydns `IntroduktionEinsInstrumental` zu
+`IntroduktionEins`, während bei Händel `Instrumental` oder `Vocal` als Part
+erhalten bleibt. Ein historischer Partname, der exakt dem Stücknamen
+entspricht, wird nicht doppelt angefügt.
+
+Vollständige Fremdscore-Dateien mit `\paper`, `\layout` und `\bookpart` werden
+automatisch erkannt. Der Cleaner übernimmt daraus die in den Bookparts
+referenzierten Musikzuweisungen, leitet Partnamen aus den Variablennamen ab
+und entfernt den eingebetteten Seiten-/Book-Aufbau samt lokalen
+Formatdirektiven. Die ursprüngliche LilyPond-`language`-Angabe wird an den
+Musikblöcken erhalten, damit etwa deutsche Notennamen wie `h` gültig bleiben.
+Die globalen Dynamik- und Tempo-Markierungen liegen in `+includes/rhythmark.ly`.
+
+Vollständige Datenbankzeilen werden ohne Rückfrage verwendet. Fehlt die Zeile
+oder ein Pflichtwert, fragt der Bereiniger bei interaktiver Ausführung nur
+den fehlenden Wert ab und speichert ihn; vollständige Werte werden nicht zur
+Bestätigung vorgelegt. Pflichtwerte sind `foldername`, `title`,
+`composer`, `instrumentname`, `padding`, `basicdistance` und `piece_type`;
+`parts_long` ist nur bei nichtleeren `parts` erforderlich. `subtitle` ist
+optional. Bei leerem `parts` müssen alle Zuweisungen eindeutig zu einem
+Stückpräfix und einer Stimme passen; mehrere Stückpräfixe oder nicht passende
+Zuweisungen erzeugen einen Fehler statt einer stillen Fehlzuordnung.
+Nicht-interaktive Läufe brechen bei fehlenden Pflichtwerten ab.
 
 ## LilyPond-Quelldateien
 
-Der Parser in `lilyfunctions.py` scannt Dateien im Stückordner nach
-geschweiften Blöcken, die wie LilyPond-Zuweisungen aussehen. Beim Matching
-werden Stückteil und Stimme im Zuweisungsnamen gesucht. Eine konsistente
-Namensgebung der Zuweisungen und die in der Datenbank konfigurierten
-`parts` sind deshalb wichtig.
+Der Parser in `lilyfunctions.py` scannt ausschließlich direkte, reguläre
+`*.ly`-Dateien im Stückordner nach geschweiften Blöcken, die wie
+LilyPond-Zuweisungen aussehen. Unterordner, etwa mit Notizen, und andere
+Dateitypen werden ignoriert. Beim Matching werden Part und Stimme im
+Zuweisungsnamen gesucht. Eine konsistente Namensgebung der Zuweisungen und
+die in der Datenbank konfigurierten `parts` sind deshalb wichtig.
 
 Der Parser ist ein einfacher Textscanner und kein LilyPond-Parser. Er
 berücksichtigt LilyPond-Kommentare, Strings und die vollständige Grammatik
 nicht zuverlässig. Vermeide deshalb, ihn als allgemeine LilyPond-Analyse zu
-behandeln. Außerdem versucht er derzeit, jeden direkten Eintrag im
-Stückordner als UTF-8-Text zu öffnen, nicht nur `.ly`-Dateien. Verzeichnisse
-oder Binärdateien im Stückordner können die Verarbeitung deshalb abbrechen.
-Wenn vor dem nächsten `{` eine neue Zuweisung beginnt, verwirft der Parser
+behandeln. Wenn vor dem nächsten `{` eine neue Zuweisung beginnt, verwirft der Parser
 den vorherigen Ausdruck ohne Block und setzt bei der neuen Zuweisung fort.
 Das ist wichtig für Befehle wie `scoop = \once ...`, die vor einer
 Notenzuweisung stehen, aber selbst keinen `{ ... }`-Block enthalten.

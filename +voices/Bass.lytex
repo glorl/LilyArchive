@@ -35,6 +35,7 @@
 
     \book{
         \include "/home/georg/Dokumente/LilyArchive/+lilypond/Bach_CelloSuite/Bach_CelloSuite_Bass_CelloSuite.lytex"
+        \include "/home/georg/Dokumente/LilyArchive/+lilypond/Haydn_Introduktion/Haydn_Introduktion_Bass_Introduktion.lytex"
 
     }
 

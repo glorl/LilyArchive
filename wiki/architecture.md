@@ -42,18 +42,21 @@ Vorlagen, aus denen `voicegen.py` LaTeX/LilyPond-Dateien zusammensetzt.
 als erstes Argument übergeben werden. Der aufgelöste Pfad wird sowohl an
 `voicegen.py` als auch an die Stimmenauswahl für die Kompilierung
 weitergereicht. Die Datenbank bleibt `pieces.sqlite`. Das Skript kompiliert
-anschließend konfigurierte Stimmen und räumt einen Teil der Zwischendateien
-in `+voices/` auf.
+anschließend konfigurierte Stimmen; Compiler-Ausgaben bleiben sichtbar und
+Kompilierfehler beenden den Lauf, bevor `pdflatex` beziehungsweise die
+abschließende Bereinigung ausgeführt wird. Nach erfolgreicher Kompilierung
+räumt das Skript einen Teil der Zwischendateien in `+voices/` auf.
 
 ### Weitere Bereiche
 
 - `+includes/`: gemeinsam genutzte LilyPond-Makros. Die Dateien sind nach
-  Funktion getrennt: `rhythmark.ly` enthält `\ternaer`, `scoop.ly` die
-  Standard-Scoop-Notation und `scoop-monti.ly` die abweichende Monti-Variante
-  `\scoopMonti`. `voicegen.py` fügt alle direkten `*.ly`-Dateien aus diesem
-  Ordner sortiert vor dem `\book` in jedes generierte Stimmenbuch ein. Die
-  Sammeldateien für manuelle Stückkompilierungen binden die jeweils benötigten
-  Makrodateien direkt ein.
+  Funktion getrennt: `rhythmark.ly` enthält `\ternaer` sowie gemeinsame
+  Break-, Dynamik- und Tempo-Markierungen, `scoop.ly` die Standard-Scoop-
+  Notation und `scoop-monti.ly` die abweichende Monti-Variante `\scoopMonti`.
+  `voicegen.py` fügt alle direkten `*.ly`-Dateien aus diesem Ordner sortiert
+  vor dem `\book` in jedes generierte Stimmenbuch ein. Die Sammeldateien für
+  manuelle Stückkompilierungen binden die jeweils benötigten Makrodateien
+  direkt ein.
 - `Scan/`: lokale Scan-/OMR-Arbeitsdateien. `Scan/*` ist in `.gitignore`
   ausgeschlossen.
 - `makesql.py`: kleine SQLite-Schemamigration; keine vollständige

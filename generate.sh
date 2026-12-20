@@ -1,3 +1,5 @@
+set -o pipefail
+
 jsonfile="${1:-input.json}"
 if [[ "$jsonfile" != /* && "$jsonfile" != */* ]]; then
     jsonfile="+voices/$jsonfile"
@@ -11,14 +13,21 @@ jsonfile="$(realpath "$jsonfile")"
 # activate virtual environment
 source venv/bin/activate
 # generate voice 
-python3 +source/voicegen.py --input-json "$jsonfile" || exit $?
+if ! python3 +source/voicegen.py --input-json "$jsonfile"; then
+    printf 'Stimmenerzeugung fehlgeschlagen.\n' >&2
+    exit 1
+fi
 
 cd +voices/ 
 
 # Process bookparts (if voices are configured and not empty)
-voicelist=$(jq -r '.Stuecke.voices[]' "$jsonfile" 2>/dev/null)
-if [ ! -z "$voicelist" ]; then
-    jq -c '.Stuecke.voices[]' "$jsonfile" | while read -r i; do
+if ! jq -e '.Stuecke.voices | type == "array"' "$jsonfile" >/dev/null; then
+    printf 'Ungültige JSON-Konfiguration: Stuecke.voices muss eine Liste sein.\n' >&2
+    exit 1
+fi
+voicelist=$(jq -r '.Stuecke.voices[]' "$jsonfile")
+if [ -n "$voicelist" ]; then
+    if ! jq -c '.Stuecke.voices[]' "$jsonfile" | while IFS= read -r i; do
         if echo "$i" | jq -e 'type == "array"' > /dev/null 2>&1; then
             Voice="Partitur"
         else
@@ -26,10 +35,19 @@ if [ ! -z "$voicelist" ]; then
         fi
         if [ ! -z "$Voice" ] && [ -f "${Voice}.lytex" ]; then
             echo "Verarbeite $Voice"
-            lilypond-book --pdf "${Voice}.lytex" >/dev/null 2>&1
-            pdflatex ${Voice}.tex > /dev/null 2>&1
+            if ! lilypond-book --pdf "${Voice}.lytex"; then
+                printf 'Kompilierung mit lilypond-book fehlgeschlagen: %s.lytex\n' "$Voice" >&2
+                exit 1
+            fi
+            if ! pdflatex -interaction=nonstopmode -halt-on-error "${Voice}.tex"; then
+                printf 'Kompilierung mit pdflatex fehlgeschlagen: %s.tex\n' "$Voice" >&2
+                exit 1
+            fi
         fi
-    done
+    done; then
+        printf 'Stimmenbuch konnte nicht vollständig kompiliert werden.\n' >&2
+        exit 1
+    fi
 fi
 
 # Process songsheets (songbook files)

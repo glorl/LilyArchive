@@ -10,15 +10,18 @@ vollständig getestet sind.
   Repository-Root. Es verwendet standardmäßig `input.json`; eine alternative
   JSON-Datei lässt sich als erstes Argument übergeben, z. B.
   `bash generate.sh input_jazz.json`.
-- Das Shellskript hat keine konsequente Fehlerbehandlung (`set -e`) und
-  unterdrückt/ignoriert Fehler bei Teilen der Bereinigung. Ein fehlgeschlagener
-  Teilschritt kann daher später im Ablauf unauffällig bleiben.
+- `generate.sh` prüft die Stimmenerzeugung sowie die Rückgabewerte von
+  `lilypond-book` und `pdflatex`. Compiler-Ausgaben bleiben sichtbar und ein
+  Fehler beendet den Lauf; `pdflatex` wird nach einem fehlgeschlagenen
+  `lilypond-book` nicht gestartet. Die abschließenden relativen `rm`-Befehle
+  unterdrücken weiterhin ihre Fehlerausgaben.
 - Die Bereinigung in `generate.sh` und mehreren Stückskripten löscht relative
   Unterordner bzw. Zwischenformate. Vor einem Lauf Arbeitsverzeichnis und
   ungesicherte Ausgaben prüfen.
-- Die Bookpart-Generierung verwendet erste Zeilen aus Datenbankabfragen und
-  setzt voraus, dass für angeforderte Ordner und Stimmen passende Metadaten
-  vorhanden sind.
+- Die Bookpart-Generierung setzt passende Datenbankmetadaten voraus. Für
+  registrierte Stückordner fragt der Bereiniger fehlende Metadaten interaktiv
+  ab und speichert sie; nicht-interaktive Läufe brechen bei fehlenden
+  Einträgen ab.
 - `voicegen.py` hat einen partiellen `songsheet`-Pfad; dessen `songsheet`
   Hilfsklasse ist ein unvollständiger Entwurf. Die Songbook-Kompilierung in
   `generate.sh` ist auskommentiert.

@@ -1,7 +1,0 @@
-@image{/home/georg/Dokumente/LilyArchive/+voices/a5/lily-220c98f4-1}
-@image{/home/georg/Dokumente/LilyArchive/+voices/a5/lily-220c98f4-2}
-@image{/home/georg/Dokumente/LilyArchive/+voices/a5/lily-220c98f4-3}
-@image{/home/georg/Dokumente/LilyArchive/+voices/a5/lily-220c98f4-4}
-@image{/home/georg/Dokumente/LilyArchive/+voices/a5/lily-220c98f4-5}
-@image{/home/georg/Dokumente/LilyArchive/+voices/a5/lily-220c98f4-6}
-@c eof

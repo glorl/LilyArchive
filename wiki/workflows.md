@@ -29,6 +29,7 @@ eine weitere `.ly`-Datei in `+includes/`; die Dateinamen-Reihenfolge ist
 alphabetisch.
 
 Die Makros liegen nach Funktion getrennt: `rhythmark.ly` enthält `\ternaer`,
+`mBreak`, `pBreak` sowie wiederverwendbare Dynamik- und Tempo-Markierungen,
 `scoop.ly` die Standard-Scoop-Notation und `scoop-monti.ly` die spezielle
 Kurvenform `\scoopMonti`. Manuelle Stück-Sammeldateien unter `+lilypond/`
 binden die jeweils benötigten Includes relativ zu ihrem Stückordner ein;
@@ -40,30 +41,68 @@ Das Skript:
 2. startet `python3 +source/voicegen.py --input-json "$jsonfile"`;
 3. liest dieselbe JSON-Datei für die Auswahl der zu kompilierenden Stimmen;
 4. kompiliert erzeugte `.lytex`-Dateien mit `lilypond-book --pdf` und
-   `pdflatex`;
-5. entfernt Teile der erzeugten Zwischenablage in `+voices/`.
+   `pdflatex`; bei einem Fehler zeigt es die Compiler-Ausgabe und beendet den
+   Lauf mit Fehlerstatus. `pdflatex` wird nach einem fehlgeschlagenen
+   `lilypond-book` nicht gestartet;
+5. entfernt nach erfolgreicher Kompilierung Teile der erzeugten Zwischenablage
+   in `+voices/`.
 
-Vor dem Parsen der ausgewählten Stückordner wendet `voicegen.py` registrierte
-Bereinigungsprofile aus [+source/lilypond_cleaner.py](../+source/lilypond_cleaner.py)
-an. Die Profile arbeiten nur auf den ausgewählten Ordnern und laufen vor
-`parse_lilypond_assignments`.
+Vor dem Parsen bereinigt `voicegen.py` nur die ausgewählten Stückordner mit
+[+source/lilypond_cleaner.py](../+source/lilypond_cleaner.py). Neben
+registrierten Einzelprofilen erkennt der Cleaner automatisch vollständige
+Fremdformate mit eingebettetem `\paper`, `\layout` und `\bookpart`: Er behält
+die in den Bookparts verwendeten Musikzuweisungen, benennt sie nach
+`<Stück><Stimme><part>` und entfernt den fremden Seiten-/Book-Aufbau sowie
+lokale Formatdirektiven. Die ursprüngliche `\language`-Angabe bleibt für die
+Noten erhalten. Die Partnamen werden aus den Variablennamen abgeleitet und bei
+fehlenden Datenbankeinträgen zur Bestätigung angeboten.
 
-Das Profil `Haydn_Introduktion` normalisiert die fünf Stimmen nach dem
-Haendel-Schema. Zum Beispiel wird `Introduktion_eins.ly` zu
-`Introduktion_Eins.ly`; `IntroduktionEins = \new Voice ... { ... }` wird zu
-`IntroduktionEinsInstrumental = { \new Voice ... { ... } }`. Bereits
-vorhandene Zuweisungen mit `Instrumental` oder `Vocal` werden nicht erneut
-umbenannt. Die Sammeldatei `Introduktion.ly` muss die normalisierten
-Dateinamen ebenfalls referenzieren.
+Die Bezeichnung einer Zuweisung folgt `<Stück><Stimme><part>`. Der Stückname
+kommt aus dem Dateinamen vor dem letzten Unterstrich, die Stimme aus dem
+Dateinamen danach. Der optionale dritte Bestandteil kommt aus `parts` in
+`pieces.sqlite`; ist `parts` leer, bleibt auch der dritte Bestandteil leer.
+Damit lautet Haydns Bezeichnung `IntroduktionEins`, nicht
+`IntroduktionEinsInstrumental`. Bei Händels Ombra mai fu liefert `parts` die
+Werte `Instrumental` und `Vocal`, also zum Beispiel
+`OmbraMaiFuEinsInstrumental`.
+Ein historischer `parts`-Wert, der exakt dem Stücknamen entspricht, wird als
+redundante Wiederholung und nicht als dritter Bestandteil behandelt.
+
+Das Profil `Haydn_Introduktion` normalisiert außerdem die Schreibweise der
+Dateinamen (`Introduktion_eins.ly` → `Introduktion_Eins.ly`) und setzt eine
+äußere geschweifte Klammer um den Wert der Zuweisung. Die Sammeldatei
+`Introduktion.ly` muss die normalisierten Dateinamen ebenfalls referenzieren.
+
+Ein vollständiger Datenbankeintrag wird ohne Nachfrage übernommen. Nur wenn
+ein Eintrag oder erforderliche Angaben fehlen, fragt der Bereiniger gezielt
+die fehlenden Werte ab und speichert sie. Vorhandene vollständige Werte
+korrigiert man direkt in `pieces.sqlite`. Erforderlich sind `foldername`,
+`title`, `composer`, `instrumentname`, `padding`, `basicdistance` und
+`piece_type`; `parts_long` ist erforderlich, sobald `parts` Einträge enthält.
+`subtitle` ist optional und wird bei Fehlen nicht abgefragt. `parts` darf leer
+sein, wenn die Zuweisungen eindeutig zu einem Stück gehören. Bei einem neuen
+Eintrag werden verfügbare Part-Suffixe vorgeschlagen; Listen können
+kommasepariert eingegeben werden, `-` steht für keine Parts.
+
+Ist `parts` leer, aber der Ordner enthält mehrere Stückpräfixe oder eine
+Zuweisung passt nicht zum Datei-Stück und zur Stimme, bricht der Bereiniger
+mit einer erklärenden Fehlermeldung ab. Nicht-interaktive Läufe brechen
+ebenfalls ab, wenn Pflichtmetadaten fehlen oder keine Stimmen-Dateien erkannt
+werden.
 
 Für ein weiteres Sonderformat:
 
-1. Eine Bereinigungsfunktion in `lilypond_cleaner.py` ergänzen. Sie erhält den
-   Stückordner als `Path` und gibt die geänderten Dateipfade zurück.
-2. Die Funktion in `CLEANUP_PROFILES` unter dem exakten Ordnernamen
-   registrieren. Nicht registrierte Ordner bleiben unverändert.
-3. Einen Test mit einem temporären Stückordner ergänzen. Dabei auch
-   Wiederholbarkeit und schon standardisierte Quellen prüfen.
+1. Dateien nach dem Muster `<Stück>_<Stimme>.ly` in einen Stückordner legen
+   und den Ordner in der `input*.json` auswählen. Unterstützte Stimmen sind in
+   `VOICE_FILENAMES` festgelegt.
+2. Bei einem fehlenden Datenbankeintrag die interaktiven Metadatenfragen
+   beantworten und die vorgeschlagenen Parts bestätigen oder korrigieren.
+   Der Bereiniger schreibt die standardisierten Zuweisungen und Metadaten.
+3. Für abweichende Formate, die nicht automatisch als vollständiges
+   Fremdformat erkannt werden, eine Bereinigungsfunktion in
+   `lilypond_cleaner.py` ergänzen und in `CLEANUP_PROFILES` registrieren.
+   Dazu einen Test mit temporären Quellen, Wiederholbarkeit und bereits
+   standardisierten Dateien ergänzen.
 
 Der Parser in `lilyfunctions.py` verarbeitet ausschließlich direkte,
 reguläre `*.ly`-Dateien des Stückordners. Unterordner wie `Handschriftl/` und
@@ -89,12 +128,13 @@ Die Datenbank `+voices/pieces.sqlite` bleibt unabhängig von der JSON-Auswahl.
 
 ### Vorsicht bei Bereinigung
 
-`generate.sh` enthält relative `rm`-Befehle und ignoriert deren Fehlerausgaben.
-Es entfernt generierte Unterordner und einige Zwischenformate unter
-`+voices/`; `.lytex` wird inzwischen absichtlich nicht mehr mit der
-Dateiendungs-Löschung entfernt. Vor Änderungen an diesem Cleanup prüfen,
-welche Dateien darunter aktuell liegen. Skript nicht aus einem anderen
-Arbeitsverzeichnis starten.
+`generate.sh` enthält relative `rm`-Befehle, deren Fehlerausgaben ignoriert
+werden. Compilerfehler werden dagegen angezeigt und brechen den Lauf ab. Das
+Skript entfernt nach erfolgreicher Kompilierung generierte Unterordner und
+einige Zwischenformate unter `+voices/`; `.lytex` wird inzwischen absichtlich
+nicht mehr mit der Dateiendungs-Löschung entfernt. Vor Änderungen an diesem
+Cleanup prüfen, welche Dateien darunter aktuell liegen. Skript nicht aus einem
+anderen Arbeitsverzeichnis starten.
 
 ## Manuelle Stückkompilierung
 

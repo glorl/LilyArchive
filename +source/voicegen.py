@@ -290,7 +290,7 @@ voicelist_reduced = list(dict.fromkeys(voicelist_flat))  # bewahrt Reihenfolge
 foldernames=data['Stuecke']['folders']
 
 # Normalize known legacy source formats before reading LilyPond assignments.
-clean_lilypond_sources(foldernames, Path(path_lilypond))
+clean_lilypond_sources(foldernames, Path(path_lilypond), conn)
 
 # prepare piece objects
 my_piece_list = prepare_piece_list(conn, voicelist_reduced, foldernames, path_lilypond)

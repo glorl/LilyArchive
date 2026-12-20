@@ -1,7 +1,7 @@
 {
     "Stuecke":
     {
-        "voices": ["Bass"],
-        "folders": ["Bach_CelloSuite"]
+        "voices": ["Eins", "Zwei"],
+        "folders": ["Mussorgsky_Pictures"]
     }
 }

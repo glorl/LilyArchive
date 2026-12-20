@@ -1,4 +1,7 @@
-IntroduktionVierInstrumental = { \new Voice \relative c' {
+IntroduktionVier = { \new Voice \relative c' {
+\time 4/4
+\key f \major
+\compressEmptyMeasures
 d4--\ff d8.. d32 e8---. e8---. r4 
 a,4-- cis8.. cis32 d8---. d8---. r4 
 r8 d \p ( bes f g gis a4) 
