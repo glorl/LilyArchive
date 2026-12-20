@@ -43,6 +43,34 @@ Das Skript:
    `pdflatex`;
 5. entfernt Teile der erzeugten Zwischenablage in `+voices/`.
 
+Vor dem Parsen der ausgewählten Stückordner wendet `voicegen.py` registrierte
+Bereinigungsprofile aus [+source/lilypond_cleaner.py](../+source/lilypond_cleaner.py)
+an. Die Profile arbeiten nur auf den ausgewählten Ordnern und laufen vor
+`parse_lilypond_assignments`.
+
+Das Profil `Haydn_Introduktion` normalisiert die fünf Stimmen nach dem
+Haendel-Schema. Zum Beispiel wird `Introduktion_eins.ly` zu
+`Introduktion_Eins.ly`; `IntroduktionEins = \new Voice ... { ... }` wird zu
+`IntroduktionEinsInstrumental = { \new Voice ... { ... } }`. Bereits
+vorhandene Zuweisungen mit `Instrumental` oder `Vocal` werden nicht erneut
+umbenannt. Die Sammeldatei `Introduktion.ly` muss die normalisierten
+Dateinamen ebenfalls referenzieren.
+
+Für ein weiteres Sonderformat:
+
+1. Eine Bereinigungsfunktion in `lilypond_cleaner.py` ergänzen. Sie erhält den
+   Stückordner als `Path` und gibt die geänderten Dateipfade zurück.
+2. Die Funktion in `CLEANUP_PROFILES` unter dem exakten Ordnernamen
+   registrieren. Nicht registrierte Ordner bleiben unverändert.
+3. Einen Test mit einem temporären Stückordner ergänzen. Dabei auch
+   Wiederholbarkeit und schon standardisierte Quellen prüfen.
+
+Der Parser in `lilyfunctions.py` verarbeitet ausschließlich direkte,
+reguläre `*.ly`-Dateien des Stückordners. Unterordner wie `Handschriftl/` und
+deren Notizen werden ignoriert, nicht gelöscht oder geöffnet. Ein einfacher,
+nicht als JSON codierter `parts`-Wert aus der Datenbank wird vom Generator als
+ein einzelner Listeneintrag behandelt.
+
 Voraussetzungen, die der aktuelle Lauf verwendet: Python mit `pandas`,
 LilyPond inklusive `lilypond-book`, `pdflatex` und `jq`. Das Repository
 enthält keine `requirements.txt`, `pyproject.toml` oder vergleichbare

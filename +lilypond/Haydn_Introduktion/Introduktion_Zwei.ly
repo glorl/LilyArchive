@@ -1,4 +1,4 @@
-IntroduktionZwei = \new Voice \relative c' {
+IntroduktionZweiInstrumental = { \new Voice \relative c' {
 a4--\ff a'8.. a32 bes8---. g'8---. r4 
 a,,4-- e''8.. e32 d8---. f8---. r4 
 d,2. \p (cis8 c) 
@@ -50,4 +50,4 @@ d8-.-- \f e4 (d8 cis-.--) g'4 (f8
 e8-.--) cis'4 (d8 bes-.--) r a r 
 r8 g16. (f32) f8 g16. (f32) f8-- bes,16. (a32) a8 cis16. (f,32) 
 f8 f f f f2\fermata \bar"|."
-}
+} }

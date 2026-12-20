@@ -1,4 +1,4 @@
-IntroduktionVier = \new Voice \relative c' {
+IntroduktionVierInstrumental = { \new Voice \relative c' {
 d4--\ff d8.. d32 e8---. e8---. r4 
 a,4-- cis8.. cis32 d8---. d8---. r4 
 r8 d \p ( bes f g gis a4) 
@@ -50,4 +50,4 @@ d'8-.-- \f a4 (f'8 e-.--) cis4 (a'8
 g8-.-- ) e4 (f8 e-.--) r a, r 
 d16-. d-. d-. d-. d-. d-. d-. d-. d-. d-. g16. (f32) f8 e16. (d32) 
 d8 d d d d2\fermata \bar"|."
-}
+} }

@@ -31,6 +31,7 @@ class VoiceGeneratorIncludesTest(unittest.TestCase):
             for source_file in (
                 "+source/voicegen.py",
                 "+source/lilyfunctions.py",
+                "+source/lilypond_cleaner.py",
                 "+voices/pieces.sqlite",
             ):
                 destination = test_root / source_file

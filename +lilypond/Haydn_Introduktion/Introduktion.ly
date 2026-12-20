@@ -4,8 +4,8 @@ globalIntroduktion= {
 \compressEmptyMeasures
 }
 
-\include "Introduktion_eins.ly"
-\include "Introduktion_zwei.ly"
-\include "Introduktion_drei.ly"
-\include "Introduktion_vier.ly"
-\include "Introduktion_bass.ly"
+\include "Introduktion_Eins.ly"
+\include "Introduktion_Zwei.ly"
+\include "Introduktion_Drei.ly"
+\include "Introduktion_Vier.ly"
+\include "Introduktion_Bass.ly"

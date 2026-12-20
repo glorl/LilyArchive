@@ -1,5 +1,6 @@
 import argparse
 import os,json, sqlite3
+from pathlib import Path
 import pandas as pd
 from lilyfunctions import (
     filter_pieces,
@@ -8,13 +9,18 @@ from lilyfunctions import (
     replace_pattern,
     voice_count,
 )
+from lilypond_cleaner import clean_lilypond_sources
 from itertools import chain
 from dataclasses import dataclass
 
 def parse_json_list(value):
     if pd.isna(value) or not str(value).strip():
         return []
-    return json.loads(value)
+    try:
+        parsed = json.loads(value)
+    except json.JSONDecodeError:
+        return [str(value)]
+    return parsed if isinstance(parsed, list) else [parsed]
 
 @dataclass
 class piece:
@@ -282,6 +288,9 @@ voicelist_flat    = list(chain.from_iterable(x if isinstance(x, list) else [x] f
 voicelist_reduced = list(dict.fromkeys(voicelist_flat))  # bewahrt Reihenfolge
 
 foldernames=data['Stuecke']['folders']
+
+# Normalize known legacy source formats before reading LilyPond assignments.
+clean_lilypond_sources(foldernames, Path(path_lilypond))
 
 # prepare piece objects
 my_piece_list = prepare_piece_list(conn, voicelist_reduced, foldernames, path_lilypond)

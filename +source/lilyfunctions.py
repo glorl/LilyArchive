@@ -1,4 +1,4 @@
-import glob, re
+import re
 from pathlib import Path
 
 def parse_lilypond_assignments(file_path):
@@ -7,12 +7,11 @@ def parse_lilypond_assignments(file_path):
 # - merge all commands
 # - indent lines so that it is more clean in the bookpart.lytex
 
-    lilyfiles = glob.glob(file_path+'/*')
+    lilyfiles = sorted(path for path in Path(file_path).glob("*.ly") if path.is_file())
     assignments = {}
 
     for lilyfile in lilyfiles:
-        with open(lilyfile, 'r', encoding='utf-8') as f:
-            content = f.read()
+        content = lilyfile.read_text(encoding="utf-8")
 
         assignment_line = re.compile(r"(?m)^[ \t]*[A-Za-z_][A-Za-z0-9_]*[ \t]*=")
         i = 0

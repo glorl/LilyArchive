@@ -26,7 +26,7 @@ if [ ! -z "$voicelist" ]; then
         fi
         if [ ! -z "$Voice" ] && [ -f "${Voice}.lytex" ]; then
             echo "Verarbeite $Voice"
-            lilypond-book --pdf "${Voice}.lytex" # >/dev/null 2>&1
+            lilypond-book --pdf "${Voice}.lytex" >/dev/null 2>&1
             pdflatex ${Voice}.tex > /dev/null 2>&1
         fi
     done
