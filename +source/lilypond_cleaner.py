@@ -3,6 +3,7 @@ import re
 import sqlite3
 import sys
 from collections.abc import Callable
+from dataclasses import dataclass
 from pathlib import Path
 
 
@@ -29,6 +30,55 @@ METADATA_COLUMNS = (
     "basicdistance",
     "piece_type",
 )
+
+INCLUDE_MODULES = {
+    "breaks": "breaks.ly",
+    "dynamics": "dynamics.ly",
+    "expressive": "expressive-markups.ly",
+    "rhythm": "rhythmark.ly",
+    "scoop": "scoop.ly",
+    "scoop_monti": "scoop-monti.ly",
+    "tempo": "tempo-markups.ly",
+}
+
+SHARED_COMMAND_CATEGORIES = {
+    "scoop": "scoop",
+    "scoopMonti": "scoop_monti",
+    "ternaer": "rhythm",
+}
+
+SHARED_COMMAND_SCHEME_DEFINITIONS = {
+    "scoop": "#(define (scoop-stencil",
+    "scoopMonti": "#(define (scoop-monti-stencil",
+}
+
+DYNAMIC_TERMS = (
+    "cresc",
+    "dim",
+    "forza",
+    "ffz",
+    "ffp",
+    "smorz",
+)
+
+TEMPO_TERMS = (
+    "accel",
+    "allargando",
+    "lento",
+    "mosso",
+    "rall",
+    "rit",
+    "string",
+    "tempo",
+)
+
+
+@dataclass
+class EmbeddedScoreCleanup:
+    source_contents: dict[Path, str]
+    include_definitions: dict[str, dict[str, str]]
+    no_op_commands: set[str]
+    required_include_commands: set[str]
 
 
 def _parse_list(value: object) -> list[str]:
@@ -276,21 +326,34 @@ def _matching_brace_end(content: str, opening: int) -> int | None:
 def _top_level_assignments(content: str) -> list[tuple[str, str]]:
     assignments = list(ASSIGNMENT_PATTERN.finditer(content))
     blocks = []
-    for index, assignment in enumerate(assignments):
-        opening = content.find("{", assignment.end())
-        next_assignment = (
-            assignments[index + 1].start()
-            if index + 1 < len(assignments)
-            else len(content)
-        )
-        if opening < 0 or next_assignment < opening:
+    skip_until = 0
+    for assignment in assignments:
+        if assignment.start() < skip_until:
             continue
+        line_end = content.find("\n", assignment.end())
+        if line_end < 0:
+            line_end = len(content)
+        line_value = content[assignment.end():line_end]
+        opening = line_value.find("{")
+        if opening < 0:
+            if assignment.group(2) == "ternaer":
+                opening = content.find("{", assignment.end())
+                if opening < 0:
+                    continue
+            else:
+                if assignment.group(2) in {"scoop", "scoopMonti"}:
+                    blocks.append((assignment.group(2), line_value))
+                    skip_until = line_end
+                continue
+        else:
+            opening += assignment.end()
         end = _matching_brace_end(content, opening)
         if end is None:
             raise ValueError(
                 f"Unclosed LilyPond assignment block for {assignment.group(2)!r}"
             )
         blocks.append((assignment.group(2), content[assignment.end():end]))
+        skip_until = end
     return blocks
 
 
@@ -344,9 +407,141 @@ def _strip_local_formatting(content: str) -> str:
     return content
 
 
+def _is_empty_command_definition(value: str) -> bool:
+    opening = value.find("{")
+    if opening < 0:
+        return False
+    end = _matching_brace_end(value, opening)
+    return end is not None and not value[opening + 1:end - 1].strip()
+
+
+def _strip_no_op_commands(content: str, command_names: set[str]) -> str:
+    for name in command_names:
+        content = re.sub(rf"\\{re.escape(name)}\b", "", content)
+    return content
+
+
+def _is_reusable_command_definition(value: str) -> bool:
+    lowered = value.casefold()
+    return (
+        r"\markup" in lowered
+        or r"\break" in lowered
+        or r"\pagebreak" in lowered
+        or r"\override" in lowered
+        or "define-music-function" in lowered
+        or r"\tuplet" in lowered
+        or r"\acciaccatura" in lowered
+    )
+
+
+def _classify_command_definition(name: str, value: str) -> str:
+    if name in SHARED_COMMAND_CATEGORIES:
+        return SHARED_COMMAND_CATEGORIES[name]
+    lowered = f"{name} {value}".casefold()
+    if re.search(r"\\(?:pagebreak|break)\b", value, re.IGNORECASE):
+        return "breaks"
+    if any(
+        marker in lowered
+        for marker in ("define-music-function", r"\tuplet", r"\acciaccatura")
+    ):
+        return "rhythm"
+
+    dynamic = r"\dynamic" in lowered or any(
+        term in lowered for term in DYNAMIC_TERMS
+    )
+    tempo = any(term in lowered for term in TEMPO_TERMS)
+    if dynamic and tempo:
+        raise ValueError(
+            f"Cannot classify command {name!r}: it mixes dynamic and tempo marks"
+        )
+    if dynamic:
+        return "dynamics"
+    if tempo:
+        return "tempo"
+    if r"\markup" in lowered:
+        return "expressive"
+    raise ValueError(
+        f"Cannot classify reusable LilyPond command {name!r}; "
+        "add an explicit category rule in lilypond_cleaner.py"
+    )
+
+
+def _collect_include_definitions(
+    source_contents: dict[Path, str],
+    music_assignments: dict[str, str],
+    music_names: set[str],
+) -> tuple[dict[str, dict[str, str]], set[str], set[str]]:
+    definitions = {}
+    all_names = set()
+    no_op_commands = set()
+    music_references = set()
+
+    for content in source_contents.values():
+        for name, value in _top_level_assignments(content):
+            all_names.add(name)
+            if name in music_names:
+                continue
+            if name in {"scoop", "scoopMonti"}:
+                continue
+            if _is_empty_command_definition(value):
+                no_op_commands.add(name)
+                continue
+            if not _is_reusable_command_definition(value):
+                continue
+            category = _classify_command_definition(name, value)
+            previous = definitions.get(name)
+            if previous is not None:
+                previous_category, previous_value = previous
+                if (
+                    previous_category != category
+                    or _canonicalize_lilypond(previous_value)
+                    != _canonicalize_lilypond(value)
+                ):
+                    raise ValueError(
+                        f"Conflicting local definitions found for command {name!r}"
+                    )
+            else:
+                definitions[name] = (category, value.strip())
+
+    for value in music_assignments.values():
+        music_references.update(
+            re.findall(r"\\([A-Za-z_][A-Za-z0-9_]*)", value)
+        )
+    required_include_commands = music_references & set(SHARED_COMMAND_CATEGORIES)
+    unclassified = (
+        music_references
+        & all_names
+        - set(definitions)
+        - music_names
+        - no_op_commands
+        - required_include_commands
+    )
+    if unclassified:
+        raise ValueError(
+            "Unclassified local commands used by the music: "
+            f"{', '.join(sorted(unclassified))}. Add a category rule in "
+            "lilypond_cleaner.py before cleaning this source."
+        )
+    conflicting_definitions = no_op_commands & set(definitions)
+    if conflicting_definitions:
+        raise ValueError(
+            "Conflicting empty and reusable definitions found for command(s): "
+            f"{', '.join(sorted(conflicting_definitions))}"
+        )
+
+    grouped = {category: {} for category in INCLUDE_MODULES}
+    for name, (category, value) in definitions.items():
+        grouped[category][name] = value
+    return (
+        {category: values for category, values in grouped.items() if values},
+        no_op_commands,
+        required_include_commands,
+    )
+
+
 def _embedded_score_sources(
     folder: Path, voice_files: list[tuple[Path, str, str]]
-) -> dict[Path, str] | None:
+) -> EmbeddedScoreCleanup | None:
     source_contents = {
         source: source.read_text(encoding="utf-8")
         for source, _, _ in voice_files
@@ -379,6 +574,8 @@ def _embedded_score_sources(
         for name in re.findall(r"\\([A-Za-z_][A-Za-z0-9_]*)", block)
     }
     changes = {}
+    music_assignments = {}
+    music_names = set()
     generated_names = set()
     for source, prefix, voice in voice_files:
         assignments = _top_level_assignments(source_contents[source])
@@ -403,6 +600,7 @@ def _embedded_score_sources(
                     f"in {folder}"
                 )
             generated_names.add(normalized_name.casefold())
+            music_names.add(name)
             value = value.strip()
             if language:
                 opening = value.find("{")
@@ -415,11 +613,135 @@ def _embedded_score_sources(
                     + f'\n\\language "{language}"\n'
                     + value[opening + 1:]
                 )
+            music_assignments[normalized_name] = value
             normalized.append(f"{normalized_name} = {value}")
         changes[source] = _strip_local_formatting(
             "\n\n".join(normalized) + "\n"
         )
-    return changes
+    include_definitions, no_op_commands, required_include_commands = (
+        _collect_include_definitions(
+            source_contents, music_assignments, music_names
+        )
+    )
+    for source, content in changes.items():
+        changes[source] = _strip_no_op_commands(content, no_op_commands)
+    for definitions in include_definitions.values():
+        for name, value in definitions.items():
+            definitions[name] = _strip_no_op_commands(value, no_op_commands)
+    return EmbeddedScoreCleanup(
+        changes,
+        include_definitions,
+        no_op_commands,
+        required_include_commands,
+    )
+
+
+def _prepare_include_updates(
+    include_root: Path,
+    include_definitions: dict[str, dict[str, str]],
+) -> dict[Path, str]:
+    if not include_definitions:
+        return {}
+    if not include_root.is_dir():
+        raise FileNotFoundError(f"LilyPond include directory not found: {include_root}")
+
+    updates = {}
+    for category, definitions in include_definitions.items():
+        module_name = INCLUDE_MODULES.get(category)
+        if module_name is None:
+            raise ValueError(f"Unknown include category: {category}")
+        module = include_root / module_name
+        original = module.read_text(encoding="utf-8") if module.exists() else ""
+        existing = dict(_top_level_assignments(original))
+        additions = []
+        for name, value in sorted(definitions.items()):
+            if name in existing:
+                if _canonicalize_lilypond(existing[name]) != _canonicalize_lilypond(value):
+                    raise ValueError(
+                        f"Command {name!r} already has a different definition "
+                        f"in {module}; reconcile it before cleaning this source."
+                    )
+                continue
+            additions.append(f"{name} = {value.strip()}")
+
+        if additions:
+            separator = "\n\n" if original.strip() else ""
+            updates[module] = (
+                original.rstrip()
+                + separator
+                + "\n\n".join(additions)
+                + "\n"
+            )
+    return updates
+
+
+def _validate_shared_include_commands(
+    include_root: Path,
+    commands: set[str],
+    updates: dict[Path, str],
+) -> None:
+    for command in sorted(commands):
+        category = SHARED_COMMAND_CATEGORIES[command]
+        include_path = include_root / INCLUDE_MODULES[category]
+        content = updates.get(include_path)
+        if content is None:
+            if not include_path.is_file():
+                raise FileNotFoundError(
+                    f"Shared command {command!r} requires include {include_path}"
+                )
+            content = include_path.read_text(encoding="utf-8")
+
+        assignment = re.search(
+            rf"(?m)^[ \t]*{re.escape(command)}[ \t]*=",
+            content,
+        )
+        if assignment is None:
+            raise ValueError(
+                f"Shared include {include_path} does not define "
+                f"referenced command {command!r}"
+            )
+        scheme_definition = SHARED_COMMAND_SCHEME_DEFINITIONS.get(command)
+        if scheme_definition and scheme_definition not in content:
+            raise ValueError(
+                f"Shared include {include_path} lacks the implementation "
+                f"required by {command!r}"
+            )
+
+
+def _canonicalize_lilypond(value: str) -> str:
+    output = []
+    in_string = False
+    escaped = False
+    pending_space = False
+    for character in value.strip():
+        if in_string:
+            output.append(character)
+            if escaped:
+                escaped = False
+            elif character == "\\":
+                escaped = True
+            elif character == '"':
+                in_string = False
+            continue
+        if character == '"':
+            if pending_space and output and output[-1] not in "{}":
+                output.append(" ")
+            pending_space = False
+            in_string = True
+            output.append(character)
+        elif character.isspace():
+            pending_space = True
+        else:
+            if (
+                pending_space
+                and output
+                and output[-1] not in "{}"
+                and character not in "{}"
+            ):
+                output.append(" ")
+            pending_space = False
+            output.append(character)
+    return "".join(output)
 
 
 def _metadata_from_row(row: tuple[object, ...]) -> dict[str, object]:
@@ -693,11 +1015,27 @@ def clean_lilypond_sources(
             if cleanup is not None:
                 raise ValueError(f"No recognized voice .ly files found in {folder}")
             continue
-        source_contents = _embedded_score_sources(folder, voice_files)
-        if cleanup is None and source_contents is None:
+        embedded = _embedded_score_sources(folder, voice_files)
+        if cleanup is None and embedded is None:
             continue
         if cleanup is None:
             cleanup = _prepare_legacy_voice_files
+        source_contents = embedded.source_contents if embedded else None
+        include_root = lilypond_root.parent / "+includes"
+        include_updates = (
+            _prepare_include_updates(
+                include_root,
+                embedded.include_definitions,
+            )
+            if embedded
+            else {}
+        )
+        if embedded:
+            _validate_shared_include_commands(
+                include_root,
+                embedded.required_include_commands,
+                include_updates,
+            )
         metadata, save_metadata, is_new_entry = _piece_metadata(
             connection,
             foldername,
@@ -711,6 +1049,9 @@ def clean_lilypond_sources(
         )
         if save_metadata:
             _save_metadata(connection, foldername, metadata, insert=is_new_entry)
+        for include_path, content in include_updates.items():
+            include_path.write_text(content, encoding="utf-8")
+            changed_files.append(include_path)
         for source, destination, content in changes:
             if content != source.read_text(encoding="utf-8"):
                 source.write_text(content, encoding="utf-8")

@@ -1,0 +1,2 @@
+mBreak = { \break }
+pBreak = { \pageBreak }

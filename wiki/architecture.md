@@ -49,14 +49,16 @@ räumt das Skript einen Teil der Zwischendateien in `+voices/` auf.
 
 ### Weitere Bereiche
 
-- `+includes/`: gemeinsam genutzte LilyPond-Makros. Die Dateien sind nach
-  Funktion getrennt: `rhythmark.ly` enthält `\ternaer` sowie gemeinsame
-  Break-, Dynamik- und Tempo-Markierungen, `scoop.ly` die Standard-Scoop-
+- `+includes/`: gemeinsam genutzte LilyPond-Makros, thematisch in
+  `breaks.ly`, `rhythmark.ly`, `dynamics.ly`, `tempo-markups.ly` und
+  `expressive-markups.ly` gegliedert. `scoop.ly` enthält die Standard-Scoop-
   Notation und `scoop-monti.ly` die abweichende Monti-Variante `\scoopMonti`.
   `voicegen.py` fügt alle direkten `*.ly`-Dateien aus diesem Ordner sortiert
-  vor dem `\book` in jedes generierte Stimmenbuch ein. Die Sammeldateien für
-  manuelle Stückkompilierungen binden die jeweils benötigten Makrodateien
-  direkt ein.
+  vor dem `\book` in jedes generierte Stimmenbuch ein. Der Cleaner ordnet
+  erkannte lokale Befehle nach festen Regeln diesen Modulen zu; Regeln,
+  Konfliktverhalten und Erweiterungshinweise stehen in
+  [Arbeitsabläufe und Werkzeuge](workflows.md). Manuelle Stückkompilierungen
+  binden die jeweils benötigten Makrodateien direkt ein.
 - `Scan/`: lokale Scan-/OMR-Arbeitsdateien. `Scan/*` ist in `.gitignore`
   ausgeschlossen.
 - `makesql.py`: kleine SQLite-Schemamigration; keine vollständige

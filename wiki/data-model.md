@@ -65,9 +65,13 @@ Vollständige Fremdscore-Dateien mit `\paper`, `\layout` und `\bookpart` werden
 automatisch erkannt. Der Cleaner übernimmt daraus die in den Bookparts
 referenzierten Musikzuweisungen, leitet Partnamen aus den Variablennamen ab
 und entfernt den eingebetteten Seiten-/Book-Aufbau samt lokalen
-Formatdirektiven. Die ursprüngliche LilyPond-`language`-Angabe wird an den
-Musikblöcken erhalten, damit etwa deutsche Notennamen wie `h` gültig bleiben.
-Die globalen Dynamik- und Tempo-Markierungen liegen in `+includes/rhythmark.ly`.
+Formatdirektiven. Wiederverwendbare lokale Befehle sortiert er in thematische
+Dateien unter `+includes/` ein. Die Ablageregeln für Breaks, Rhythmus,
+Dynamik, Tempo und Ausdruck sowie das Verhalten bei unbekannten oder
+abweichenden Definitionen sind in
+[Arbeitsabläufe und Werkzeuge](workflows.md) beschrieben. Die ursprüngliche
+LilyPond-`language`-Angabe wird an den Musikblöcken erhalten, damit etwa
+deutsche Notennamen wie `h` gültig bleiben.
 
 Vollständige Datenbankzeilen werden ohne Rückfrage verwendet. Fehlt die Zeile
 oder ein Pflichtwert, fragt der Bereiniger bei interaktiver Ausführung nur

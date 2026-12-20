@@ -34,8 +34,7 @@
     \include "/home/georg/Dokumente/LilyArchive/+includes/scoop.ly"
 
     \book{
-        \include "/home/georg/Dokumente/LilyArchive/+lilypond/Abreu_TicoTico/Abreu_TicoTico_Eins_TicoTico.lytex"
-        \include "/home/georg/Dokumente/LilyArchive/+lilypond/Patscheck_GlennMillerStory/Patscheck_GlennMillerStory_Eins_GlennMillerStory.lytex"
+        \include "/home/georg/Dokumente/LilyArchive/+lilypond/Mussorgsky_Pictures/Mussorgsky_Pictures_Eins_ClarinetI.lytex"
 
     }
 

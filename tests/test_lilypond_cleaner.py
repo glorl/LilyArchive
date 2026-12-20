@@ -1,4 +1,5 @@
 import json
+import re
 import sqlite3
 import sys
 import tempfile
@@ -10,7 +11,13 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY_ROOT / "+source"))
 
 from lilyfunctions import parse_lilypond_assignments
-from lilypond_cleaner import clean_lilypond_sources
+from lilypond_cleaner import (
+    INCLUDE_MODULES,
+    _classify_command_definition,
+    _embedded_score_sources,
+    _is_reusable_command_definition,
+    clean_lilypond_sources,
+)
 
 
 class LilyPondCleanerTest(unittest.TestCase):
@@ -297,11 +304,76 @@ class LilyPondCleanerTest(unittest.TestCase):
             self.assertTrue(source.exists())
             self.assertEqual(source.read_text(encoding="utf-8"), "PieceEins = c'4\n")
 
+    def test_legacy_markup_commands_match_their_include_categories(self):
+        include_categories = {}
+        include_root = REPOSITORY_ROOT / "+includes"
+        for category, filename in INCLUDE_MODULES.items():
+            contents = (include_root / filename).read_text(encoding="utf-8")
+            for name in re.findall(r"(?m)^([A-Za-z_][A-Za-z0-9_]*)[ \t]*=", contents):
+                include_categories[name] = category
+
+        legacy_source = (
+            REPOSITORY_ROOT
+            / "+lilypond/Bach_Weihnachtsoratorium/old_Weihnachtsoratorium_Eins.ly"
+        ).read_text(encoding="utf-8")
+        legacy_definitions = re.findall(
+            r"(?m)^([A-Za-z_][A-Za-z0-9_]*)[ \t]*=[ \t]*(.+)$",
+            legacy_source,
+        )
+        classified = {
+            name: _classify_command_definition(name, value)
+            for name, value in legacy_definitions
+            if _is_reusable_command_definition(value)
+        }
+
+        self.assertGreater(len(classified), 30)
+        self.assertEqual(
+            classified,
+            {name: include_categories[name] for name in classified},
+        )
+        self.assertEqual(include_categories["sec"], "expressive")
+
+    def test_empty_legacy_commands_are_removed_without_changing_music(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            folder = Path(temporary_directory)
+            source = folder / "Piece_Eins.ly"
+            source.write_text(
+                "\\version \"2.24.1\"\n"
+                "\\paper { }\n"
+                "\\layout { }\n"
+                "mBreak = { }\n"
+                "PieceEinsViolin = { \\relative c' { c4 \\mBreak } }\n"
+                "\\bookpart { \\score { \\new Staff { \\PieceEinsViolin } } }\n",
+                encoding="utf-8",
+            )
+
+            cleanup = _embedded_score_sources(
+                folder,
+                [(source, "Piece", "Eins")],
+            )
+
+            if cleanup is None:
+                self.fail("Embedded score format was not detected")
+            self.assertEqual(cleanup.no_op_commands, {"mBreak"})
+            self.assertEqual(cleanup.include_definitions, {})
+            self.assertNotIn("\\mBreak", cleanup.source_contents[source])
+            self.assertIn("c4", cleanup.source_contents[source])
+
     def test_removes_embedded_score_format_and_standardizes_music_assignments(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
-            folder = root / "Mussorgsky_Pictures"
-            folder.mkdir()
+            lilypond_root = root / "+lilypond"
+            folder = lilypond_root / "Mussorgsky_Pictures"
+            folder.mkdir(parents=True)
+            include_root = root / "+includes"
+            include_root.mkdir()
+            for filename in ("rhythmark.ly", "scoop.ly", "scoop-monti.ly"):
+                (include_root / filename).write_text(
+                    (REPOSITORY_ROOT / "+includes" / filename).read_text(
+                        encoding="utf-8"
+                    ),
+                    encoding="utf-8",
+                )
             prefix = (
                 '\\version "2.24.1"\n'
                 '\\language "deutsch"\n'
@@ -309,7 +381,20 @@ class LilyPondCleanerTest(unittest.TestCase):
                 '\\header { title = "Old title" }\n'
                 '\\layout { \\context { \\Staff \\RemoveAllEmptyStaves } }\n'
                 'mBreak = { \\break }\n'
+                'pBreak = { \\pageBreak }\n'
                 'pCresc = _\\markup { \\dynamic p \\italic "cresc." }\n'
+                'pocoRit = ^\\markup { \\italic "poco rit." }\n'
+                'sec = ^\\markup { \\italic {"sec."} }\n'
+                'solo = ^\\markup { "Solo" }\n'
+                'expressiveMark = ^\\markup { \\italic "con dolore" }\n'
+                'tripletMark = { \\tuplet 3/2 { c8 c8 c8 } }\n'
+            )
+            prefix += "".join(
+                (REPOSITORY_ROOT / "+includes" / filename).read_text(
+                    encoding="utf-8"
+                )
+                + "\n"
+                for filename in ("rhythmark.ly", "scoop.ly", "scoop-monti.ly")
             )
             (folder / "Pictures_Eins.ly").write_text(
                 prefix
@@ -322,7 +407,9 @@ class LilyPondCleanerTest(unittest.TestCase):
                 + "  \\stemUp\n"
                 + "  \\voiceTwo\n"
                 + "  \\hideNotes \\mark #21 \\grace c16 \\unHideNotes\n"
-                + "  \\relative c' { h4\\pCresc \\mBreak } }\n",
+                + "  \\relative c' { h4\\pCresc \\mBreak \\pocoRit \\solo "
+                + "\\expressiveMark \\tripletMark \\scoop c'4 "
+                + "\\scoopMonti d'4 \\ternaer } }\n",
                 encoding="utf-8",
             )
             (folder / "Pictures_Zwei.ly").write_text(
@@ -354,14 +441,18 @@ class LilyPondCleanerTest(unittest.TestCase):
 
             changed_files = clean_lilypond_sources(
                 ["Mussorgsky_Pictures"],
-                root,
+                lilypond_root,
                 self.connection,
                 input_fn=lambda _prompt: next(answers),
                 interactive=True,
             )
 
             self.assertEqual(
-                {path.name for path in changed_files},
+                {
+                    path.name
+                    for path in changed_files
+                    if path.parent == folder
+                },
                 {"Pictures_Eins.ly", "Pictures_Zwei.ly"},
             )
             assignments = parse_lilypond_assignments(folder)
@@ -374,6 +465,30 @@ class LilyPondCleanerTest(unittest.TestCase):
                     "PicturesZweiSaxophoneAlto",
                 },
             )
+            updated_includes = {
+                path.name: path.read_text(encoding="utf-8")
+                for path in changed_files
+                if path.parent == include_root
+            }
+            self.assertEqual(
+                set(updated_includes),
+                {
+                    "breaks.ly",
+                    "dynamics.ly",
+                    "expressive-markups.ly",
+                    "rhythmark.ly",
+                    "tempo-markups.ly",
+                },
+            )
+            self.assertIn("mBreak =", updated_includes["breaks.ly"])
+            self.assertIn("pBreak =", updated_includes["breaks.ly"])
+            self.assertIn("pCresc =", updated_includes["dynamics.ly"])
+            self.assertIn("solo =", updated_includes["expressive-markups.ly"])
+            self.assertIn("sec =", updated_includes["expressive-markups.ly"])
+            self.assertIn("expressiveMark =", updated_includes["expressive-markups.ly"])
+            self.assertIn("tripletMark =", updated_includes["rhythmark.ly"])
+            self.assertIn("pocoRit =", updated_includes["tempo-markups.ly"])
+            self.assertNotIn("sec =", updated_includes["tempo-markups.ly"])
             cleaned_sources = "\n".join(
                 source.read_text(encoding="utf-8") for source in folder.glob("*.ly")
             )
@@ -394,16 +509,28 @@ class LilyPondCleanerTest(unittest.TestCase):
                 "\\hideNotes",
                 "\\unHideNotes",
                 "\\grace c16",
+                "pocoRit =",
+                "sec =",
+                "solo =",
+                "expressiveMark =",
+                "tripletMark =",
+                "scoop-stencil",
+                "scoopMonti =",
+                "scoop-monti-stencil",
+                "ternaer =",
             ):
                 self.assertNotIn(format_command, cleaned_sources)
             self.assertIn('\\language "deutsch"', cleaned_sources)
             self.assertIn("\\mark #21", cleaned_sources)
             self.assertIn("\\pCresc", cleaned_sources)
             self.assertIn("\\mBreak", cleaned_sources)
+            self.assertIn("\\scoop", cleaned_sources)
+            self.assertIn("\\scoopMonti", cleaned_sources)
+            self.assertIn("\\ternaer", cleaned_sources)
             self.assertEqual(
                 clean_lilypond_sources(
                     ["Mussorgsky_Pictures"],
-                    root,
+                    lilypond_root,
                     self.connection,
                     interactive=False,
                 ),

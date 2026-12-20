@@ -124,6 +124,41 @@ class VoiceGeneratorIncludesTest(unittest.TestCase):
                 cwd=voices_dir,
             )
 
+            legacy_includes = [
+                test_root / "+includes" / filename
+                for filename in (
+                    "breaks.ly",
+                    "dynamics.ly",
+                    "expressive-markups.ly",
+                    "tempo-markups.ly",
+                )
+            ]
+            legacy_source = (
+                '\\version "2.24.1"\n'
+                + "".join(
+                    f'\\include "{include.resolve()}"\n'
+                    for include in legacy_includes
+                )
+                + r"""
+\score {
+  \new Staff \relative c' {
+    c4\pCresc\mBreak
+    d4^\pocoRit
+    e4\solo
+    f4\sec
+    g4\pBreak
+  }
+}
+"""
+            )
+            (voices_dir / "legacy_commands.ly").write_text(
+                legacy_source,
+                encoding="utf-8",
+            )
+            self.run_command(
+                ["lilypond", "-o", "legacy_commands", "legacy_commands.ly"],
+                cwd=voices_dir,
+            )
 
 if __name__ == "__main__":
     unittest.main()

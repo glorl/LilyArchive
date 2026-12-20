@@ -1,7 +1,7 @@
 {
     "Stuecke":
     {
-        "voices": ["Eins", "Zwei"],
+        "voices": ["Eins"],
         "folders": ["Mussorgsky_Pictures"]
     }
 }

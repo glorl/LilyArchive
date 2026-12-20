@@ -28,12 +28,14 @@ vor jedem generierten `\book` eingebunden. Für einen neuen Include genügt
 eine weitere `.ly`-Datei in `+includes/`; die Dateinamen-Reihenfolge ist
 alphabetisch.
 
-Die Makros liegen nach Funktion getrennt: `rhythmark.ly` enthält `\ternaer`,
-`mBreak`, `pBreak` sowie wiederverwendbare Dynamik- und Tempo-Markierungen,
-`scoop.ly` die Standard-Scoop-Notation und `scoop-monti.ly` die spezielle
-Kurvenform `\scoopMonti`. Manuelle Stück-Sammeldateien unter `+lilypond/`
-binden die jeweils benötigten Includes relativ zu ihrem Stückordner ein;
-beim Monti-Stück wird daher ausdrücklich `\scoopMonti` verwendet.
+Die Makros liegen nach Funktion getrennt: `breaks.ly` enthält Breaks,
+`rhythmark.ly` rhythmische Funktionen wie `\ternaer`, `dynamics.ly`
+Dynamikmarkierungen, `tempo-markups.ly` Tempo- und Bewegungsmarkierungen und
+`expressive-markups.ly` sonstige Ausdrucksmarkierungen. `scoop.ly` enthält die
+Standard-Scoop-Notation und `scoop-monti.ly` die spezielle Kurvenform
+`\scoopMonti`. Manuelle Stück-Sammeldateien unter `+lilypond/` binden die
+jeweils benötigten Includes relativ zu ihrem Stückordner ein; beim Monti-Stück
+wird daher ausdrücklich `\scoopMonti` verwendet.
 
 Das Skript:
 
@@ -53,9 +55,57 @@ registrierten Einzelprofilen erkennt der Cleaner automatisch vollständige
 Fremdformate mit eingebettetem `\paper`, `\layout` und `\bookpart`: Er behält
 die in den Bookparts verwendeten Musikzuweisungen, benennt sie nach
 `<Stück><Stimme><part>` und entfernt den fremden Seiten-/Book-Aufbau sowie
-lokale Formatdirektiven. Die ursprüngliche `\language`-Angabe bleibt für die
-Noten erhalten. Die Partnamen werden aus den Variablennamen abgeleitet und bei
-fehlenden Datenbankeinträgen zur Bestätigung angeboten.
+lokale Formatdirektiven. Wiederverwendbare lokale Befehlsdefinitionen werden
+aus den Stimmen herausgenommen und nach ihrer Funktion in die passenden
+Dateien unter `+includes/` übernommen. Die ursprüngliche `\language`-Angabe
+bleibt für die Noten erhalten. Die Partnamen werden aus den Variablennamen
+abgeleitet und bei fehlenden Datenbankeinträgen zur Bestätigung angeboten.
+
+Die Ablageregeln für neu erkannte Definitionen sind fest im Cleaner
+hinterlegt:
+
+| Kategorie | Erkennung | Zieldatei |
+|---|---|---|
+| Breaks | `\break`, `\pageBreak` | `breaks.ly` |
+| Rhythmus | `define-music-function`, `\tuplet`, `\acciaccatura`, `\ternaer` | `rhythmark.ly` |
+| Dynamik | `\dynamic` oder Begriffe wie `cresc`, `dim`, `ffz`, `smorz` | `dynamics.ly` |
+| Tempo | Begriffe wie `rit`, `rall`, `accel`, `string`, `tempo`, `mosso` | `tempo-markups.ly` |
+| Ausdruck | übrige `\markup`-Definitionen, etwa `solo` und `sec.` | `expressive-markups.ly` |
+| Scoop-Notation | `\scoop` und die zugehörige Scheme-Funktion | `scoop.ly` |
+| Monti-Scoop | `\scoopMonti` und die zugehörige Scheme-Funktion | `scoop-monti.ly` |
+
+Die Regeln werden in dieser Reihenfolge angewendet. Wird eine verwendete
+lokale Definition nicht erkannt, bricht die Bereinigung mit dem Befehlsnamen
+und dem Hinweis auf die Klassifizierungsregeln ab, statt sie still zu
+entfernen. Eine gleichnamige, abweichende Definition im Zieldatei-Modul führt
+ebenfalls zu einem Fehler. Identische Definitionen werden nicht dupliziert;
+neue Definitionen werden deterministisch nach Namen angehängt. Neue
+Befehlstypen sollen durch eine passende Klassifizierungsregel und einen Test
+ergänzt werden. Es gibt absichtlich keine Sammel-Include-Datei, weil
+`voicegen.py` alle direkten Include-Dateien ohnehin automatisch einbindet.
+Die drei registrierten Befehle `\ternaer`, `\scoop` und `\scoopMonti` werden
+bei Aufrufen ausdrücklich erkannt. Der Cleaner prüft, dass der zugehörige
+Include den Befehl und – bei den Scoops – auch dessen Scheme-Implementierung
+enthält. Bei Fremdformaten sind diese gemeinsamen Includes maßgeblich; lokale
+Scoop-Definitionen werden nicht als unvollständige Kopie in andere Module
+verschoben.
+
+Die älteren Makros aus dem Weihnachtsoratorium wurden nach denselben Regeln
+eingeordnet: Breaks nach `breaks.ly`, Dynamikmarkierungen nach
+`dynamics.ly`, Tempobegriffe wie `stringendo`, `rit` und `accel` nach
+`tempo-markups.ly`; `solo` und `sec.` sind Ausdrucksmarkierungen und liegen
+in `expressive-markups.ly`. `sec.` wird nicht als Tempowechsel behandelt.
+`mBreak` wird in den Bach-, Elgar- und Mussorgsky-Quellen aufgerufen;
+`\solo` kommt im Mussorgsky-Material vor. Der Include-Integrationstest
+kompiliert diese Aufrufe zusammen mit repräsentativen Break-, Dynamik-,
+Tempo- und Ausdrucksmarkierungen. Die übrigen älteren Befehle sind derzeit
+Definitionen zur Wiederverwendung; ihr Einlesen und ihre Zuordnung wird
+zusätzlich direkt getestet.
+
+Im alten Bach-File ist `mBreak` allerdings leer definiert, obwohl es dort
+häufig aufgerufen wird. Der Cleaner entfernt in diesem Fall sowohl die leere
+Definition als auch ihre Aufrufe, statt sie in den aktiven `\break`-Befehl
+umzuwandeln. So bleibt das bisherige Layout unverändert.
 
 Die Bezeichnung einer Zuweisung folgt `<Stück><Stimme><part>`. Der Stückname
 kommt aus dem Dateinamen vor dem letzten Unterstrich, die Stimme aus dem
