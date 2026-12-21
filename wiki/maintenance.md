@@ -28,16 +28,16 @@ vollständig getestet sind.
 
 ## OMR und Weboberfläche
 
-- In `omr_to_lilypond.py` ist der Audiveris-Aufruf auskommentiert; die aktive
-  Konvertierung ruft `musicxml2ly` auf einer vorhandenen `.mxl` auf.
-- `omr.sh` enthält einen fest codierten Beispiel-Dateinamen und muss für einen
-  anderen Scan angepasst werden.
-- `gradio_app.py` ist nicht deckungsgleich mit dem Konvertierungsskript:
-  Die Oberfläche wird als PNG-Upload beschriftet, während das Skript eine
-  vorhandene `.mxl` benötigt. Außerdem verschiebt das Konvertierungsskript
-  die `.ly`-Datei nach `+lilypond/`, während die Oberfläche sie anschließend
-  in ihrem Arbeitsordner sucht. Änderungen an diesem Ablauf sollten beide
-  Seiten gemeinsam berücksichtigen.
+- Der aktive OMR-Workflow startet mit einer vorhandenen `.mxl`-, `.musicxml`-
+  oder `.xml`-Datei und ruft `musicxml2ly` auf. Bilddateien, PDF-Seiten oder
+  TIFF-Scans werden nicht in diesem Skript erkannt.
+- `omr.sh` und `gradio_app.py` verwenden denselben Konverter, aber die
+  Weboberfläche bleibt mit `--no-move` im Arbeitsordner `omr_output`.
+- Audiveris-Code ist nicht mehr Teil des aktiven Skriptpfads.
+- Die Konvertierung führt keine garantierte Erkennung oder Korrektur von
+  Dynamikzeichen, Notensystemen, Transpositionen, Text oder Akkoladen durch.
+  Das Ergebnis muss vor der Übernahme in Stückordner, Metadaten und Stimmen
+  geprüft werden.
 
 ## Portabilität und Abhängigkeiten
 

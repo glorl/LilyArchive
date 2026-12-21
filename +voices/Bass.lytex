@@ -29,13 +29,16 @@
     
 
 \begin{lilypond}
+    \include "/home/georg/Dokumente/LilyArchive/+includes/breaks.ly"
+    \include "/home/georg/Dokumente/LilyArchive/+includes/dynamics.ly"
+    \include "/home/georg/Dokumente/LilyArchive/+includes/expressive-markups.ly"
     \include "/home/georg/Dokumente/LilyArchive/+includes/rhythmark.ly"
     \include "/home/georg/Dokumente/LilyArchive/+includes/scoop-monti.ly"
     \include "/home/georg/Dokumente/LilyArchive/+includes/scoop.ly"
+    \include "/home/georg/Dokumente/LilyArchive/+includes/tempo-markups.ly"
 
     \book{
         \include "/home/georg/Dokumente/LilyArchive/+lilypond/Bach_CelloSuite/Bach_CelloSuite_Bass_CelloSuite.lytex"
-        \include "/home/georg/Dokumente/LilyArchive/+lilypond/Haydn_Introduktion/Haydn_Introduktion_Bass_Introduktion.lytex"
 
     }
 

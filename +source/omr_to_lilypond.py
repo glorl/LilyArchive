@@ -1,116 +1,129 @@
-import subprocess
-import os
-import sys
-from pathlib import Path
+import argparse
 import shutil
+import subprocess
+import sys
+import re
+from pathlib import Path
 
-def find_audiveris_path():
-    candidates = [
-        "/opt/audiveris/lib/app",
-        "/usr/share/audiveris/lib",
-        "/usr/local/share/audiveris/lib/app"
-    ]
-    for path in candidates:
-        if os.path.isdir(path):
-            return path
 
-    # "else"
-    print("Fehler: Audiveris-Bibliothek nicht gefunden!")
-    return None
+def resolve_mxl_path(scan_dir: Path, filename: str) -> Path:
+    source = Path(filename)
+    if not source.is_absolute():
+        source = scan_dir / source
+    if source.suffix.lower() not in {".mxl", ".musicxml", ".xml"}:
+        raise ValueError(
+            f"Unsupported music input {source.name!r}; use an .mxl or .musicxml file."
+        )
+    if not source.is_file():
+        raise FileNotFoundError(f"MusicXML file not found: {source}")
+    return source
 
-def run_audiveris(path_file, audiveris_lib_path, dir_scan):
-    if not os.path.exists(dir_scan):
-        os.makedirs(dir_scan)
 
-    cmd = [
-        "java", "-cp", f"{audiveris_lib_path}/*",
-        "org.audiveris.omr.Main",
-        "-batch",
-        "-export",
-        "-output", dir_scan,
-        path_file
-    ]
-
-    print("Starte Audiveris mit:")
-    print(" ".join(cmd))
-
-    result = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, text=True)
+def convert_musicxml(mxl_path: Path, output_path: Path) -> None:
+    converter = shutil.which("musicxml2ly")
+    if converter is None:
+        raise RuntimeError(
+            "musicxml2ly wurde nicht gefunden. LilyPond muss installiert sein."
+        )
+    result = subprocess.run(
+        [converter, str(mxl_path), "-o", str(output_path)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
     if result.returncode != 0:
-        print("Fehler bei Audiveris:\n", result.stderr)
-        return None
+        raise RuntimeError(
+            "musicxml2ly failed:\n"
+            f"{result.stderr.strip() or result.stdout.strip()}"
+        )
 
-    print("Audiveris abgeschlossen.")
-    return dir_scan
 
-def find_lilypond_file(dir_scan):
-    for root, _, files in os.walk(dir_scan):
-        for file in files:
-            if file.endswith(".ly"):
-                return os.path.join(root, file)
-    return None
+def cleanup_generated_lilypond(output_path: Path) -> None:
+    if not output_path.is_file():
+        raise FileNotFoundError(f"Generated LilyPond file not found: {output_path}")
+    text = output_path.read_text(encoding="utf-8")
+    text = re.sub(
+        r"(?m)^[ \t]*\\(?:stemUp|stemDown)[ \t]*\n?",
+        "",
+        text,
+    )
+    output_path.write_text(text, encoding="utf-8")
 
-def make_ly_folder(ly_file):
-    composer = input("Nachname vom Komponist: ")
-    title = input("Kurztitel vom Stück: ")
-    voice = input("Stimme: ")
 
-    folder = Path(os.path.join('+lilypond',composer+'_'+title))
+def move_to_archive(
+    ly_file: Path,
+    lilypond_root: Path,
+    composer: str,
+    title: str,
+    rename_to: str | None = None,
+) -> Path:
+    composer = composer.strip()
+    title = title.strip()
+    if not composer or not title:
+        raise ValueError("Composer and title must not be empty.")
+    folder = lilypond_root / f"{composer}_{title}"
     folder.mkdir(parents=True, exist_ok=True)
-    print(f"Ordnername: {folder}")
-    print(f"lyfile: {ly_file}")
-    shutil.move(ly_file, folder)
-    return True
+    destination = folder / (rename_to or ly_file.name)
+    if destination.exists():
+        raise FileExistsError(f"Destination already exists: {destination}")
+    shutil.move(str(ly_file), destination)
+    return destination
 
 
-def main():
-    if len(sys.argv) != 3:
-        print("Verwendung: python omr_to_lilypond_fixed.py <bilddatei> <ausgabeordner>")
-        sys.exit(1)
+def make_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Convert an existing MusicXML/MXL file to LilyPond.",
+    )
+    parser.add_argument("scan_dir", help="Input directory")
+    parser.add_argument("filename", help="MXL/MusicXML filename")
+    parser.add_argument("--composer", help="Archive composer folder name")
+    parser.add_argument("--title", help="Archive piece folder name")
+    parser.add_argument("--voice", help="Optional voice suffix for the output name")
+    parser.add_argument(
+        "--no-move",
+        action="store_true",
+        help="Keep the generated LilyPond file in the scan directory",
+    )
+    return parser
 
-    dir_scan = sys.argv[1]
-    filename = sys.argv[2]
-    path_file = os.path.join(dir_scan,filename)
 
-    # Bilddaten laden
-    filename= os.path.splitext(filename)[0]
-    filename_ending = os.path.splitext(filename)[1]
+def main(argv: list[str] | None = None) -> int:
+    args = make_parser().parse_args(argv)
+    repository_root = Path.cwd()
+    scan_dir = Path(args.scan_dir)
+    if not scan_dir.is_absolute():
+        scan_dir = repository_root / scan_dir
 
-    # Audiveris-Installation auf PC finden
-    audiveris_lib = find_audiveris_path()
+    try:
+        mxl_path = resolve_mxl_path(scan_dir, args.filename)
+        ly_path = mxl_path.with_suffix(".ly")
+        convert_musicxml(mxl_path, ly_path)
+        cleanup_generated_lilypond(ly_path)
 
-    # Audiveris
-    # result_folder = run_audiveris(path_file, audiveris_lib, dir_scan)
-    # Result paths
-    path_mxl = os.path.join(dir_scan,filename+'.mxl')
-    path_ly  = os.path.join(dir_scan,filename+'.ly')
+        if args.no_move:
+            print(f"LilyPond-Datei erzeugt: {ly_path}")
+            return 0
 
-    # Lilypond aus omr generieren (subprocess)
-    with open(os.devnull, "w") as devnull:
-        subprocess.run(["musicxml2ly", str(path_mxl), "-o", str(path_ly)],stdout=devnull,stderr=devnull,text=True)
+        composer = args.composer or input("Nachname vom Komponist: ").strip()
+        title = args.title or input("Kurztitel vom Stück: ").strip()
+        rename_to = None
+        if args.voice:
+            voice = args.voice.strip()
+            if voice:
+                rename_to = f"{title}_{voice}.ly"
 
-    ly_file = find_lilypond_file(dir_scan)
-    if ly_file:
-        print(f"LilyPond-Datei gefunden: {ly_file}\n")
-
-    # Ablage aufräumen
-    for file in Path(dir_scan).glob("*.log"):
-        file.unlink()
-
-    # Lilypond (inhaltlich) aufräumen
-    to_remove = [
-        r"\stemUp",
-        r"\stemDown"
-    ]
-    path_ly_Path = Path(path_ly)
-    text = path_ly_Path.read_text(encoding="utf-8")
-    for s in to_remove:
-        text = text.replace(s, "")
-    path_ly_Path.write_text(text, encoding="utf-8")
-
-    # Lilypond an der richtigen Stelle einsortieren
-    stderr = make_ly_folder(ly_file)
-
-    # SQLite Datenbank pflegen
+        destination = move_to_archive(
+            ly_path,
+            repository_root / "+lilypond",
+            composer,
+            title,
+            rename_to,
+        )
+        print(f"LilyPond-Datei abgelegt: {destination}")
+        return 0
+    except (FileNotFoundError, FileExistsError, RuntimeError, ValueError) as error:
+        print(f"Fehler: {error}", file=sys.stderr)
+        return 1
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

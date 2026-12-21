@@ -19,3 +19,5 @@ sempreFf = _\markup { \italic "sempre" \dynamic ff }
 sempreFff = _\markup { \italic "sempre" \dynamic fff }
 smorz = _\markup { \italic "smorz." }
 tuttaForza = _\markup { \italic "tutta forza" }
+
+pocoDim = _\markup { \italic "poco dim." }

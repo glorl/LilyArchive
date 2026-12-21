@@ -1,5 +1,6 @@
 CelloSuiteBass= {\new Voice \absolute {
-\clef bass
+\clef treble
+\transpose g a'{
 \time 4/4
 \key g \major
 \tempo "Allegro"
@@ -22,7 +23,6 @@ g( fis e) g fis g a fis g fis e d c b a g |\break
 fis( c' d) c d c d c fis,( c' d) c d c d c |
 g( b f') e f b, f' b, g( b f') e f b, f' b, |\break
 g( c e) d e c e c g( c e) d e c e c |
-g( fis' c') b c fis, c' fis, g,( fis' c') b c fis, c' fis, |\break
 g,( d' b') a b g fis e d c b a g fis e d |
 cis( a' e') fis g e fis g cis,,( a' e') fis g e fis g |\break
 c,,!( a' d) e fis d e fis c,( a' d) e fis d e fis |
@@ -49,4 +49,5 @@ fis'( c d,) c' fis c fis c fis( c d,) c' fis c fis c |
 <g, b' g'>1\fermata
 }
 \bar "|."
-}}
+}}}
+g( fis' c') b c fis, c' fis, g,( fis' c') b c fis, c' fis, |\break

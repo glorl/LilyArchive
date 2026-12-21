@@ -1,6 +1,20 @@
 import re
 from pathlib import Path
 
+
+def normalize_lilypond_identifier(value):
+    words = re.findall(r"[A-Za-z0-9]+", str(value), flags=re.UNICODE)
+    if not words:
+        raise ValueError(f"Cannot normalize LilyPond identifier from {value!r}")
+    identifier = "".join(
+        word if word.isdigit() or word[0].isdigit()
+        else word[0].upper() + word[1:]
+        for word in words
+    )
+    if identifier[0].isdigit():
+        identifier = "_" + identifier
+    return identifier
+
 def parse_lilypond_assignments(file_path):
 # return all lilypond commands from a given folder
 # open point list

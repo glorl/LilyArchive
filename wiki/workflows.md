@@ -205,20 +205,36 @@ Arbeitsordners und `git status` prüfen.
 
 ## OMR-Prototyp
 
-`omr.sh` ruft `+source/omr_to_lilypond.py` mit einem fest eingetragenen
-Scan-Namen auf. Das Python-Skript erwartet zwei Argumente: Scan-Verzeichnis
-und Dateiname. Es sucht eine `.mxl`-Datei mit demselben Basisnamen, ruft
-`musicxml2ly` auf und verschiebt anschließend die erzeugte `.ly`-Datei nach
-`+lilypond/<Komponist>_<Titel>/`; dafür fragt es interaktiv nach Metadaten.
+Hinweis zur Erkennung: Die Strukturierung einer bestehenden Bach- oder
+Mussorgsky-Quelldatei wurde nicht durch ein Bildmodell oder einen allgemeinen
+KI-OMR-Agenten vorgenommen. Die vorhandenen Dateien werden durch
+`lilypond_cleaner.py` anhand LilyPond-Zuweisungen, Dateinamen und SQLite-
+Metadaten strukturiert. Aktuell bietet das Repository keinen automatischen
+Bild-zu-LilyPond-OMR über seine Python-Skripte; dafür ist ein bereits
+erzeugtes oder separat erkanntes `.mxl`-/`.musicxml`-Ergebnis erforderlich.
 
-Der Audiveris-Aufruf ist im Skript derzeit auskommentiert. Ein `.png` oder
-`.pdf` wird somit nicht automatisch in MusicXML umgewandelt; für den
-beschriebenen Pfad muss die passende `.mxl` bereits vorliegen. Zusätzlich
-benötigt der aktive Konvertierungsschritt `musicxml2ly`.
+`omr.sh` ist ein Wrapper für das Python-Skript:
 
-Die Gradio-Oberfläche lässt sich über `python3 +source/gradio_app.py` starten,
-ist aber experimentell. Ihr Upload-/Dateipfad passt derzeit nicht zuverlässig
-zum oben beschriebenen `.mxl`-Ablauf; siehe [bekannte Grenzen](maintenance.md).
+```bash
+bash omr.sh Scan score.mxl --no-move
+```
+
+Das Python-Skript erwartet `Scan-Verzeichnis` und MXL-/MusicXML-Dateiname.
+Optional können `--composer`, `--title` und `--voice` übergeben werden.
+Ohne `--no-move` fragt es interaktive Metadaten ab, erzeugt
+`+lilypond/<Komponist>_<Titel>/` und verschiebt die `.ly`-Datei dorthin.
+Mit `--no-move` bleibt die Datei im Scan-Verzeichnis.
+
+Der Audiveris-Aufruf ist nicht Teil des aktiven Workflow. Ein `.png` oder
+`.pdf` wird nicht automatisch in MusicXML umgewandelt. Der aktive Schritt
+benötigt eine vorhandene `.mxl`-, `.musicxml`- oder `.xml`-Datei sowie
+`musicxml2ly`.
+
+Die Gradio-Oberfläche lässt sich über `python3 +source/gradio_app.py`
+starten und akzeptiert ausschließlich MXL-/MusicXML-Dateien. Sie läuft
+standardmäßig im `--no-move`-Modus und gibt die erzeugte LilyPond-Datei
+zurück. Der vollständige lokale Workflow und die Dateibenennung sind in
+[bekannte Grenzen](maintenance.md) beschrieben.
 
 ## Git und generierte Dateien
 

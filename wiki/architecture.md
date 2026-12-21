@@ -63,8 +63,7 @@ räumt das Skript einen Teil der Zwischendateien in `+voices/` auf.
   ausgeschlossen.
 - `makesql.py`: kleine SQLite-Schemamigration; keine vollständige
   Datenbank-Erstellung oder -Befüllung.
-- `omr.sh`: Wrapper für das OMR-Skript mit aktuell fest eingetragenem
-  Dateinamen.
+- `omr.sh`: Kommandozeilen-Wrapper für das MXL-/MusicXML-Konvertierungsskript.
 
 ## Generierungsfluss
 

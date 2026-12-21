@@ -29,12 +29,22 @@
     
 
 \begin{lilypond}
+    \include "/home/georg/Dokumente/LilyArchive/+includes/breaks.ly"
+    \include "/home/georg/Dokumente/LilyArchive/+includes/dynamics.ly"
+    \include "/home/georg/Dokumente/LilyArchive/+includes/expressive-markups.ly"
     \include "/home/georg/Dokumente/LilyArchive/+includes/rhythmark.ly"
     \include "/home/georg/Dokumente/LilyArchive/+includes/scoop-monti.ly"
     \include "/home/georg/Dokumente/LilyArchive/+includes/scoop.ly"
+    \include "/home/georg/Dokumente/LilyArchive/+includes/tempo-markups.ly"
 
     \book{
-        \include "/home/georg/Dokumente/LilyArchive/+lilypond/Mussorgsky_Pictures/Mussorgsky_Pictures_Eins_ClarinetI.lytex"
+        \include "/home/georg/Dokumente/LilyArchive/+lilypond/Mussorgsky_Pictures/Mussorgsky_Pictures_Eins_Castello.lytex"
+        \include "/home/georg/Dokumente/LilyArchive/+lilypond/Mussorgsky_Pictures/Mussorgsky_Pictures_Eins_Promenade.lytex"
+        \include "/home/georg/Dokumente/LilyArchive/+lilypond/Mussorgsky_Pictures/Mussorgsky_Pictures_Eins_IIITuileries.lytex"
+        \include "/home/georg/Dokumente/LilyArchive/+lilypond/Mussorgsky_Pictures/Mussorgsky_Pictures_Eins_IVBydlo.lytex"
+        \include "/home/georg/Dokumente/LilyArchive/+lilypond/Mussorgsky_Pictures/Mussorgsky_Pictures_Eins_VISamuelGoldenbergUndSchmuyle.lytex"
+        \include "/home/georg/Dokumente/LilyArchive/+lilypond/Mussorgsky_Pictures/Mussorgsky_Pictures_Eins_VIIICatacombe.lytex"
+        \include "/home/georg/Dokumente/LilyArchive/+lilypond/Mussorgsky_Pictures/Mussorgsky_Pictures_Eins_ConMortuisInLinguaMortua.lytex"
 
     }
 

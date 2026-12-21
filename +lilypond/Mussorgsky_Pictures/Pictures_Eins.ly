@@ -1,6 +1,6 @@
-PicturesEinsClarinetI = {
+PicturesEinsCastello = {
 \language "deutsch"
-
+  \compressEmptyMeasures
   \time 6/8
   \tempo "Andante"
   \key d \major

@@ -79,6 +79,9 @@ class EmbeddedScoreCleanup:
     include_definitions: dict[str, dict[str, str]]
     no_op_commands: set[str]
     required_include_commands: set[str]
+    extra_source_changes: dict[Path, str]
+    inferred_parts: list[str]
+    inferred_voices: list[str]
 
 
 def _parse_list(value: object) -> list[str]:
@@ -539,6 +542,58 @@ def _collect_include_definitions(
     )
 
 
+def _normalize_lilypond_identifier(value: str) -> str:
+    words = re.findall(r"[A-Za-z0-9]+", value, flags=re.UNICODE)
+    if not words:
+        raise ValueError(f"Cannot normalize LilyPond identifier from {value!r}")
+    identifier = "".join(
+        word if word.isdigit() or word[0].isdigit()
+        else word[0].upper() + word[1:]
+        for word in words
+    )
+    return "_" + identifier if identifier[0].isdigit() else identifier
+
+
+def _infer_extra_score_part(source: Path, content: str) -> str:
+    header = re.search(r"\\header\s*\{(?P<body>.*?)\n?\}", content, re.DOTALL)
+    if header:
+        title = re.search(
+            r'(?m)^\s*title\s*=\s*"([^"]+)"', header.group("body")
+        )
+        if title:
+            return title.group(1).strip()
+    stem = re.sub(r"^\d+[_\-. ]*", "", source.stem)
+    return stem.replace("_", " ").strip() or source.stem
+
+
+def _infer_extra_score_voice(name: str, available_voices: list[str]) -> str | None:
+    lowered = name.casefold()
+    for roman, voice_name in (
+        ("iii", "Drei"),
+        ("iv", "Vier"),
+        ("ii", "Zwei"),
+        ("i", "Eins"),
+    ):
+        if lowered.endswith("_" + roman) or lowered.endswith(roman):
+            if voice_name in available_voices:
+                return voice_name
+    if lowered.endswith("_bass") or lowered.endswith("bass"):
+        if "Bass" in available_voices:
+            return "Bass"
+    aliases = {
+        "eins": ("eins", "clarinet i", "clarinet_i", "clarinet 1", "clarinet1"),
+        "zwei": ("zwei", "clarinet ii", "clarinet_ii", "clarinet 2", "clarinet2"),
+        "drei": ("drei", "clarinet iii", "clarinet_iii", "clarinet 3", "clarinet3"),
+        "vier": ("vier", "clarinet iv", "clarinet_iv", "clarinet 4", "clarinet4"),
+        "bass": ("bass", "basso"),
+    }
+    for voice in available_voices:
+        for alias in aliases.get(voice.casefold(), (voice.casefold(),)):
+            if alias in lowered:
+                return voice
+    return None
+
+
 def _embedded_score_sources(
     folder: Path, voice_files: list[tuple[Path, str, str]]
 ) -> EmbeddedScoreCleanup | None:
@@ -550,8 +605,7 @@ def _embedded_score_sources(
     has_bookparts = bool(re.search(r"\\bookpart\b", all_content))
     has_paper = bool(re.search(r"\\paper\s*\{", all_content))
     has_layout = bool(re.search(r"\\layout\s*\{", all_content))
-    if not has_bookparts or not has_paper or not has_layout:
-        return None
+    conventional_embedded = has_bookparts and has_paper and has_layout
 
     languages = set(
         re.findall(r'(?m)^[ \t]*\\language[ \t]+"([^"]+)"', all_content)
@@ -578,6 +632,12 @@ def _embedded_score_sources(
     music_names = set()
     generated_names = set()
     for source, prefix, voice in voice_files:
+        for name, _ in _top_level_assignments(source_contents[source]):
+            if name.casefold().startswith(f"{prefix}{voice}".casefold()):
+                music_names.add(name)
+    for source, prefix, voice in voice_files:
+        if not conventional_embedded:
+            continue
         assignments = _top_level_assignments(source_contents[source])
         retained = [
             (name, value)
@@ -593,7 +653,9 @@ def _embedded_score_sources(
         normalized = []
         for name, value in retained:
             part = _part_identifier(name, prefix, voice)
-            normalized_name = f"{prefix}{voice}{part}"
+            normalized_name = (
+                f"{prefix}{voice}{_normalize_lilypond_identifier(part)}"
+            )
             if normalized_name.casefold() in generated_names:
                 raise ValueError(
                     f"Duplicate normalized LilyPond assignment {normalized_name!r} "
@@ -628,11 +690,133 @@ def _embedded_score_sources(
     for definitions in include_definitions.values():
         for name, value in definitions.items():
             definitions[name] = _strip_no_op_commands(value, no_op_commands)
+
+    extra_source_changes = {}
+    inferred_parts = []
+    inferred_voices = []
+    known_sources = {source for source, _, _ in voice_files}
+    conventional_prefixes = list(dict.fromkeys(prefix for _, prefix, _ in voice_files))
+    conventional_voices = list(dict.fromkeys(voice for _, _, voice in voice_files))
+    available_voices = list(dict.fromkeys((*conventional_voices, "Bass")))
+
+    for source in sorted(folder.glob("*.ly")):
+        if source in known_sources or not source.is_file():
+            continue
+        content = source.read_text(encoding="utf-8")
+        is_full_score = bool(re.search(r"\\paper\s*\{", content)) and (
+            re.search(r"\\header\s*\{", content)
+            or re.search(r"\\layout\s*\{", content)
+            or re.search(r"\\bookpart\b", content)
+        )
+        if not is_full_score:
+            is_full_score = bool(re.match(r"^\d+[_\-. ]", source.stem))
+        if not is_full_score:
+            continue
+
+        part = _infer_extra_score_part(source, content)
+        part_key = _canonicalize_lilypond(part).casefold()
+        if conventional_prefixes:
+            prefix = conventional_prefixes[0]
+        else:
+            prefix = re.sub(r"^\d+[_\-. ]*", "", source.stem).replace("_", "")
+        part_identifier = _normalize_lilypond_identifier(part)
+
+        def normalize_assignment_name(match: re.Match[str]) -> str:
+            indentation = match.group(1)
+            old_name = match.group(2).strip()
+            separator = match.group(3)
+            rhs = match.group(4)
+            if not rhs.lstrip().startswith("{"):
+                return match.group(0)
+            voice = _infer_extra_score_voice(old_name, available_voices)
+            if voice is None:
+                return match.group(0)
+            return (
+                f"{indentation}{prefix}{voice}{part_identifier}"
+                f"{separator}{rhs}"
+            )
+
+        content = re.sub(
+            r"(?m)^([ \t]*)([^=\n]+?)([ \t]*=[ \t]*)(\{.*)$",
+            normalize_assignment_name,
+            content,
+        )
+        normalized = []
+        extra_names = set()
+        for name, value in _top_level_assignments(content):
+            if r"\relative" not in value:
+                continue
+            voice = _infer_extra_score_voice(name, available_voices)
+            if voice is None:
+                continue
+            normalized_name = (
+                f"{prefix}{voice}{_normalize_lilypond_identifier(part)}"
+            )
+            if normalized_name.casefold() in generated_names:
+                raise ValueError(
+                    f"Duplicate normalized LilyPond assignment {normalized_name!r} "
+                    f"in {folder}"
+                )
+            generated_names.add(normalized_name.casefold())
+            extra_names.add(name)
+            music_names.add(name)
+            value = value.strip()
+            if language:
+                opening = value.find("{")
+                if opening >= 0:
+                    if f'\\language "{language}"' not in value:
+                        value = (
+                            value[:opening + 1]
+                            + f'\n\\language "{language}"\n'
+                            + value[opening + 1:]
+                        )
+            music_assignments[normalized_name] = value
+            normalized.append(f"{normalized_name} = {value}")
+            if voice not in inferred_voices:
+                inferred_voices.append(voice)
+        if normalized:
+            extra_source_changes[source] = _strip_local_formatting(
+                "\n\n".join(normalized) + "\n"
+            )
+            if part and part_key not in {
+                existing.casefold() for existing in inferred_parts
+            }:
+                inferred_parts.append(part)
+
+            source_contents[source] = content
+
+    if extra_source_changes:
+        include_definitions, no_op_commands, required_include_commands = (
+            _collect_include_definitions(
+                source_contents, music_assignments, music_names
+            )
+        )
+        for source, content in extra_source_changes.items():
+            extra_source_changes[source] = _strip_no_op_commands(
+                content, no_op_commands
+            )
+            extra_source_changes[source] = re.sub(
+                r'(?m)(^[ \t]*\\language[ \t]+"[^"]+"[ \t]*\n)'
+                r'(?:[ \t]*\n)*'
+                r'[ \t]*\\language[ \t]+"[^"]+"[ \t]*(?:\n|$)',
+                r'\1',
+                extra_source_changes[source],
+            )
+        for definitions in include_definitions.values():
+            for name, value in definitions.items():
+                definitions[name] = _strip_no_op_commands(value, no_op_commands)
+
+    if not conventional_embedded and not extra_source_changes:
+        return None
+
     return EmbeddedScoreCleanup(
         changes,
         include_definitions,
         no_op_commands,
         required_include_commands,
+        extra_source_changes,
+        inferred_parts,
+        inferred_voices,
     )
 
 
@@ -786,10 +970,16 @@ def _piece_metadata(
     interactive: bool,
     input_fn: Callable[[str], str],
     source_contents: dict[Path, str] | None = None,
+    embedded: EmbeddedScoreCleanup | None = None,
 ) -> tuple[dict[str, object], bool, bool]:
     prefixes = list(dict.fromkeys(prefix for _, prefix, _ in voice_files))
     inferred_piece = prefixes[0] if prefixes else folder_name.split("_", 1)[-1]
     voices = list(dict.fromkeys(voice for _, _, voice in voice_files))
+    metadata_changed = False
+    if embedded:
+        for voice in embedded.inferred_voices:
+            if voice not in voices:
+                voices.append(voice)
     row = connection.execute(
         f"SELECT {', '.join(METADATA_COLUMNS)} FROM pieces WHERE foldername = ?",
         (folder_name,),
@@ -800,7 +990,7 @@ def _piece_metadata(
     if row:
         metadata = _metadata_from_row(row[0])
         is_new_entry = False
-        inferred_parts = []
+        inferred_parts = embedded.inferred_parts if embedded else []
     else:
         if not interactive:
             raise RuntimeError(
@@ -808,6 +998,10 @@ def _piece_metadata(
                 "zum Anlegen interaktiv ausführen."
             )
         inferred_parts = _infer_parts(voice_files, source_contents)
+        if embedded:
+            for part in embedded.inferred_parts:
+                if part not in inferred_parts:
+                    inferred_parts.append(part)
         metadata = {
             "title": None,
             "subtitle": None,
@@ -832,7 +1026,77 @@ def _piece_metadata(
         for part in _parse_list(metadata.get("parts"))
         if part.casefold() not in piece_prefixes
     ]
+    if embedded:
+        for part in embedded.inferred_parts:
+            canonical_part = _normalize_lilypond_identifier(part)
+            existing_parts = {
+                _normalize_lilypond_identifier(existing)
+                for existing in parts
+            }
+            if canonical_part.casefold() not in {
+                existing.casefold() for existing in existing_parts
+            }:
+                parts.append(part)
+                metadata_changed = True
+    deduplicated_parts = []
+    seen_parts = set()
+    for part in parts:
+        canonical_part = _normalize_lilypond_identifier(part)
+        casefolded = canonical_part.casefold()
+        redundant_suffix = any(
+            casefolded.endswith(existing) or existing.endswith(casefolded)
+            for existing in seen_parts
+        )
+        if casefolded not in seen_parts and not redundant_suffix:
+            deduplicated_parts.append(part)
+            seen_parts.add(casefolded)
+    if deduplicated_parts != parts:
+        metadata_changed = True
+    parts = deduplicated_parts
     metadata["parts"] = parts or None
+    if parts and embedded:
+        parts_long = _parse_list(metadata.get("parts_long"))
+        if len(parts_long) == 0:
+            parts_long = parts.copy()
+            metadata_changed = True
+        elif len(parts_long) < len(parts):
+            for part in parts[len(parts_long):]:
+                parts_long.append(part)
+            metadata_changed = True
+        deduplicated_parts_long = []
+        seen_parts_long = set()
+        for part_long in parts_long:
+            canonical_part = _normalize_lilypond_identifier(part_long)
+            casefolded = canonical_part.casefold()
+            redundant_suffix = any(
+                casefolded.endswith(existing) or existing.endswith(casefolded)
+                for existing in seen_parts_long
+            )
+            if casefolded not in seen_parts_long and not redundant_suffix:
+                deduplicated_parts_long.append(part_long)
+                seen_parts_long.add(casefolded)
+        if deduplicated_parts_long != parts_long:
+            parts_long = deduplicated_parts_long
+            metadata_changed = True
+        metadata["parts_long"] = parts_long
+
+    if embedded:
+        for column, default in (
+            ("instrumentname", "Bassklarinette"),
+            ("padding", "3"),
+            ("basicdistance", "2"),
+        ):
+            mapping = _safe_mapping(metadata.get(column))
+            changed_mapping = False
+            for voice in embedded.inferred_voices:
+                if not mapping.get(voice, "").strip():
+                    mapping[voice] = (
+                        default if voice.casefold() == "bass" else voice
+                    )
+                    changed_mapping = True
+            if changed_mapping:
+                metadata[column] = mapping
+                metadata_changed = True
     if not parts and len(prefixes) > 1:
         raise ValueError(
             f"parts ist leer für {folder_name}, aber mehrere Stücke wurden erkannt: "
@@ -850,7 +1114,7 @@ def _piece_metadata(
         input_fn,
         is_new_entry,
     )
-    return metadata, is_new_entry or changed, is_new_entry
+    return metadata, is_new_entry or metadata_changed or changed, is_new_entry
 
 
 def _part_for_assignment(
@@ -1011,11 +1275,11 @@ def clean_lilypond_sources(
                 raise FileNotFoundError(f"LilyPond folder not found: {folder}")
             continue
         voice_files = _voice_files(folder)
-        if not voice_files:
+        embedded = _embedded_score_sources(folder, voice_files)
+        if not voice_files and embedded is None:
             if cleanup is not None:
                 raise ValueError(f"No recognized voice .ly files found in {folder}")
             continue
-        embedded = _embedded_score_sources(folder, voice_files)
         if cleanup is None and embedded is None:
             continue
         if cleanup is None:
@@ -1043,10 +1307,18 @@ def clean_lilypond_sources(
             interactive,
             prompt,
             source_contents,
+            embedded,
         )
-        changes = cleanup(
-            folder, metadata, interactive, prompt, source_contents
-        )
+        if embedded:
+            changes = [
+                (source, source, content)
+                for source, content in embedded.source_contents.items()
+                if source not in embedded.extra_source_changes
+            ]
+        else:
+            changes = cleanup(
+                folder, metadata, interactive, prompt, source_contents
+            )
         if save_metadata:
             _save_metadata(connection, foldername, metadata, insert=is_new_entry)
         for include_path, content in include_updates.items():
@@ -1058,4 +1330,9 @@ def clean_lilypond_sources(
             if destination != source:
                 source.rename(destination)
             changed_files.append(destination)
+        if embedded:
+            for source, content in embedded.extra_source_changes.items():
+                if content != source.read_text(encoding="utf-8"):
+                    source.write_text(content, encoding="utf-8")
+                    changed_files.append(source)
     return changed_files

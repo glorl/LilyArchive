@@ -4,36 +4,50 @@ from pathlib import Path
 import shutil
 import os
 
-def process_omr(image_file):
-    image_path = Path(image_file.name)
+def process_omr(musicxml_file):
+    if musicxml_file is None:
+        return "Keine MusicXML-Datei ausgewählt.", None
+
+    uploaded_path = Path(musicxml_file)
+    if uploaded_path.suffix.lower() not in {".mxl", ".musicxml", ".xml"}:
+        return "Bitte eine .mxl-, .musicxml- oder .xml-Datei auswählen.", None
+
     working_dir = Path("omr_output")
     working_dir.mkdir(exist_ok=True)
 
-    # 1. Datei speichern
-    saved = working_dir / image_path.name
-    shutil.copy(image_path, saved)
+    saved = working_dir / uploaded_path.name
+    shutil.copy(uploaded_path, saved)
 
-    # 2. Dein Script starten
-    cmd = ["python3", os.path.join("+source","omr_to_lilypond.py"), str(working_dir), saved.name]
-    result = subprocess.run(cmd, capture_output=True, text=True)
+    cmd = [
+        "python3",
+        os.path.join("+source", "omr_to_lilypond.py"),
+        str(working_dir),
+        saved.name,
+        "--no-move",
+    ]
+    result = subprocess.run(
+        cmd,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
 
-    # 3. Finde das Ergebnis (.ly)
     ly_files = list(working_dir.glob("*.ly"))
-    if not ly_files:
-        return "Keine LilyPond-Datei erzeugt.", None
+    if result.returncode != 0 or not ly_files:
+        return result.stderr.strip() or "Keine LilyPond-Datei erzeugt.", None
 
     ly_file = ly_files[0]
 
-    return result.stdout, ly_file
+    return result.stdout or "Konvertierung abgeschlossen.", str(ly_file)
 
 iface = gr.Interface(
     fn=process_omr,
-    inputs=gr.File(type="filepath", label="PNG-Datei hochladen"),
+    inputs=gr.File(type="filepath", label="MXL-/MusicXML-Datei hochladen"),
     outputs=[
         gr.Textbox(label="Protokoll (Terminal)"),
         gr.File(label="LilyPond-Datei")
     ],
-    title="🎵 OMR → LilyPond Web-Konverter"
+    title="MusicXML → LilyPond Konverter"
 )
 
 iface.launch()

@@ -8,6 +8,7 @@ from lilyfunctions import (
     parse_lilypond_assignments,
     replace_pattern,
     voice_count,
+    normalize_lilypond_identifier,
 )
 from lilypond_cleaner import clean_lilypond_sources
 from itertools import chain
@@ -140,12 +141,54 @@ def prepare_piece_list(conn, voicelist, foldernames, path_lilypond):
                 for partnumber, part in enumerate(parts_to_process):
                     if part is None:
                         part = name.removesuffix(voice)
+                        part = normalize_lilypond_identifier(part)
                     if parts_long:
                         part_long = parts_long[partnumber]
                     else:
                         part_long = []
-                    if (part in name) and (voice in name):
-                        my_piece = piece(folder, composer, title, subtitle, voice, part, partnumber, part_long, padding, basicdistance, block)
+                    canonical_part = (
+                        normalize_lilypond_identifier(part)
+                        if part is not None
+                        else ""
+                    )
+                    canonical_name = normalize_lilypond_identifier(name)
+                    voice_position = canonical_name.casefold().find(
+                        voice.casefold()
+                    )
+                    assignment_tail = (
+                        canonical_name[
+                            voice_position + len(voice):
+                        ]
+                        if voice_position >= 0
+                        else canonical_name
+                    )
+                    if (
+                        canonical_part
+                        and (
+                            canonical_part.casefold()
+                            in canonical_name.casefold()
+                            or canonical_part.casefold().endswith(
+                                assignment_tail.casefold()
+                            )
+                            or assignment_tail.casefold().endswith(
+                                canonical_part.casefold()
+                            )
+                        )
+                        and voice.casefold() in canonical_name.casefold()
+                    ):
+                        my_piece = piece(
+                            folder,
+                            composer,
+                            title,
+                            subtitle,
+                            voice,
+                            canonical_part,
+                            partnumber,
+                            part_long,
+                            padding,
+                            basicdistance,
+                            block,
+                        )
                         my_piece_list.append(my_piece)
     return my_piece_list
 
@@ -173,6 +216,11 @@ def write_output(conn, my_piece_list, voicelist_full, foldernames, replacements_
                         ipiece.part for ipiece in my_piece_list
                         if ipiece.folder == folder
                     ))
+                else:
+                    partlist = [
+                        normalize_lilypond_identifier(part)
+                        for part in partlist
+                    ]
                 if length_voice > 1:
                     instrumentname_adapted = 'Partitur'
                 else:

@@ -359,6 +359,92 @@ class LilyPondCleanerTest(unittest.TestCase):
             self.assertNotIn("\\mBreak", cleanup.source_contents[source])
             self.assertIn("c4", cleanup.source_contents[source])
 
+    def test_adds_numbered_promenade_source_to_existing_mussorgsky_metadata(self):
+        self.connection.execute(
+            """
+            INSERT INTO pieces VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                "Mussorgsky_Pictures",
+                "Pictures at an Exhibition",
+                None,
+                "Modest Mussorgsky",
+                json.dumps(["Castello"]),
+                json.dumps(["Il vechio castello"]),
+                json.dumps({"Eins": "Klarinette 1", "Zwei": "Klarinette 2"}),
+                json.dumps({"Eins": "3", "Zwei": "3"}),
+                json.dumps({"Eins": "2", "Zwei": "2"}),
+                "bookpart",
+            ),
+        )
+        self.connection.commit()
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            root = Path(temporary_directory)
+            folder = root / "+lilypond" / "Mussorgsky_Pictures"
+            folder.mkdir(parents=True)
+            (folder / "Pictures_Eins.ly").write_text(
+                "PicturesEinsCastello = { \\relative c' { c4 } }\n",
+                encoding="utf-8",
+            )
+            (folder / "Pictures_Zwei.ly").write_text(
+                "PicturesZweiCastello = { \\relative c' { d4 } }\n",
+                encoding="utf-8",
+            )
+            (folder / "05_Promenade.ly").write_text(
+                '\\version "2.24.1"\n'
+                '\\language "deutsch"\n'
+                '\\paper { }\n'
+                '\\header { title = "Promenade" }\n'
+                "clarinet_I = { \\relative c'' { c4 } }\n"
+                "clarinet_II = { \\relative c'' { d4 } }\n"
+                'clarinet_bass = { \\relative c { e4 } }\n',
+                encoding="utf-8",
+            )
+            (folder / "06_Tuileries.ly").write_text(
+                '\\language "deutsch"\n'
+                '\\paper { }\n'
+                '\\header { title = "III Tuileries" }\n'
+                "PicturesEinsIII Tuileries = { \\relative c'' { c4 } }\n"
+                "PicturesZweiIII Tuileries = { \\relative c'' { d4 } }\n",
+                encoding="utf-8",
+            )
+
+            changed_files = clean_lilypond_sources(
+                ["Mussorgsky_Pictures"],
+                root / "+lilypond",
+                self.connection,
+                interactive=False,
+            )
+
+            self.assertIn(folder / "05_Promenade.ly", changed_files)
+            assignments = parse_lilypond_assignments(folder)
+            self.assertEqual(
+                set(assignments),
+                {
+                    "PicturesEinsCastello",
+                    "PicturesZweiCastello",
+                    "PicturesEinsPromenade",
+                    "PicturesZweiPromenade",
+                    "PicturesBassPromenade",
+                    "PicturesEinsIIITuileries",
+                    "PicturesZweiIIITuileries",
+                },
+            )
+            row = self.connection.execute(
+                "SELECT parts, parts_long, instrumentname FROM pieces "
+                "WHERE foldername = ?",
+                ("Mussorgsky_Pictures",),
+            ).fetchone()
+            self.assertEqual(
+                json.loads(row[0]),
+                ["Castello", "Promenade", "III Tuileries"],
+            )
+            self.assertEqual(
+                json.loads(row[1]),
+                ["Il vechio castello", "Promenade", "III Tuileries"],
+            )
+            self.assertIn("Bass", json.loads(row[2]))
+
     def test_removes_embedded_score_format_and_standardizes_music_assignments(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = Path(temporary_directory)
