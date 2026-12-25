@@ -28,12 +28,14 @@ vollständig getestet sind.
 
 ## OMR und Weboberfläche
 
-- Der aktive OMR-Workflow startet mit einer vorhandenen `.mxl`-, `.musicxml`-
-  oder `.xml`-Datei und ruft `musicxml2ly` auf. Bilddateien, PDF-Seiten oder
-  TIFF-Scans werden nicht in diesem Skript erkannt.
+- Der OMR-Workflow akzeptiert MusicXML direkt oder schickt Bild-/PDF-Eingaben
+  an Audiveris (`-batch -export -output`) und danach den Export an
+  `musicxml2ly`. Audiveris und LilyPond sind externe Voraussetzungen.
 - `omr.sh` und `gradio_app.py` verwenden denselben Konverter, aber die
   Weboberfläche bleibt mit `--no-move` im Arbeitsordner `omr_output`.
-- Audiveris-Code ist nicht mehr Teil des aktiven Skriptpfads.
+- Audiveris ist nicht im Repository enthalten und lokal aktuell nicht
+  installiert; der Bildimport lässt sich daher hier noch nicht mit echten
+  Scans Ende-zu-Ende ausführen.
 - Die Konvertierung führt keine garantierte Erkennung oder Korrektur von
   Dynamikzeichen, Notensystemen, Transpositionen, Text oder Akkoladen durch.
   Das Ergebnis muss vor der Übernahme in Stückordner, Metadaten und Stimmen

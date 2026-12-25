@@ -3,6 +3,8 @@
 # +voices/
 Scan/*
 venv/*
+**/.gradio/
+omr_output/
 *.pdf
 *.midi
 *.mxl

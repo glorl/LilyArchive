@@ -1,53 +1,69 @@
-import gradio as gr
-import subprocess
-from pathlib import Path
 import shutil
-import os
+import subprocess
+import sys
+import tempfile
+import uuid
+from pathlib import Path
 
-def process_omr(musicxml_file):
-    if musicxml_file is None:
-        return "Keine MusicXML-Datei ausgewählt.", None
+import gradio as gr
 
-    uploaded_path = Path(musicxml_file)
-    if uploaded_path.suffix.lower() not in {".mxl", ".musicxml", ".xml"}:
-        return "Bitte eine .mxl-, .musicxml- oder .xml-Datei auswählen.", None
+from omr_to_lilypond import SUPPORTED_INPUT_EXTENSIONS
 
-    working_dir = Path("omr_output")
-    working_dir.mkdir(exist_ok=True)
 
-    saved = working_dir / uploaded_path.name
-    shutil.copy(uploaded_path, saved)
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+CONVERTER_SCRIPT = Path(__file__).resolve().with_name("omr_to_lilypond.py")
 
-    cmd = [
-        "python3",
-        os.path.join("+source", "omr_to_lilypond.py"),
-        str(working_dir),
-        saved.name,
-        "--no-move",
-    ]
-    result = subprocess.run(
-        cmd,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
 
-    ly_files = list(working_dir.glob("*.ly"))
-    if result.returncode != 0 or not ly_files:
-        return result.stderr.strip() or "Keine LilyPond-Datei erzeugt.", None
+def process_omr(score_file):
+    if score_file is None:
+        return "Keine Noten- oder Bilddatei ausgewählt.", None
 
-    ly_file = ly_files[0]
+    uploaded_path = Path(score_file)
+    output_dir = REPOSITORY_ROOT / "omr_output"
+    output_dir.mkdir(exist_ok=True)
 
-    return result.stdout or "Konvertierung abgeschlossen.", str(ly_file)
+    with tempfile.TemporaryDirectory(prefix="lilyarchive-omr-") as temporary_directory:
+        working_dir = Path(temporary_directory)
+        saved = working_dir / uploaded_path.name
+        shutil.copy2(uploaded_path, saved)
+
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(CONVERTER_SCRIPT),
+                str(working_dir),
+                saved.name,
+                "--no-move",
+            ],
+            cwd=REPOSITORY_ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+        ly_file = saved.with_suffix(".ly")
+        if result.returncode != 0 or not ly_file.is_file():
+            message = result.stderr.strip() or result.stdout.strip()
+            return message or "Keine LilyPond-Datei erzeugt.", None
+
+        output_file = output_dir / f"{uploaded_path.stem}-{uuid.uuid4().hex[:8]}.ly"
+        shutil.move(str(ly_file), output_file)
+
+    return result.stdout or "Konvertierung abgeschlossen.", str(output_file)
+
 
 iface = gr.Interface(
     fn=process_omr,
-    inputs=gr.File(type="filepath", label="MXL-/MusicXML-Datei hochladen"),
+    inputs=gr.File(
+        type="filepath",
+        file_types=sorted(SUPPORTED_INPUT_EXTENSIONS),
+        label="Notenbild, PDF oder MusicXML-Datei hochladen",
+    ),
     outputs=[
         gr.Textbox(label="Protokoll (Terminal)"),
-        gr.File(label="LilyPond-Datei")
+        gr.File(label="LilyPond-Datei"),
     ],
-    title="MusicXML → LilyPond Konverter"
+    title="Notenbild/MusicXML → LilyPond Konverter",
 )
 
 iface.launch()

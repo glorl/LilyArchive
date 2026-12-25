@@ -1,22 +1,72 @@
 import argparse
+import re
 import shutil
 import subprocess
 import sys
-import re
+import tempfile
 from pathlib import Path
 
 
-def resolve_mxl_path(scan_dir: Path, filename: str) -> Path:
+MUSICXML_EXTENSIONS = {".mxl", ".musicxml", ".xml"}
+IMAGE_EXTENSIONS = {".bmp", ".jpeg", ".jpg", ".pdf", ".png", ".tif", ".tiff"}
+SUPPORTED_INPUT_EXTENSIONS = MUSICXML_EXTENSIONS | IMAGE_EXTENSIONS
+
+
+def resolve_input_path(scan_dir: Path, filename: str) -> Path:
     source = Path(filename)
     if not source.is_absolute():
         source = scan_dir / source
-    if source.suffix.lower() not in {".mxl", ".musicxml", ".xml"}:
+    if source.suffix.lower() not in SUPPORTED_INPUT_EXTENSIONS:
         raise ValueError(
-            f"Unsupported music input {source.name!r}; use an .mxl or .musicxml file."
+            f"Unsupported input {source.name!r}; use MusicXML or a supported "
+            "image/PDF file."
         )
     if not source.is_file():
-        raise FileNotFoundError(f"MusicXML file not found: {source}")
+        raise FileNotFoundError(f"Input file not found: {source}")
     return source
+
+
+def convert_image_to_musicxml(image_path: Path, output_dir: Path) -> Path:
+    audiveris = shutil.which("audiveris")
+    if audiveris is None:
+        raise RuntimeError(
+            "Audiveris wurde nicht gefunden. Installiere Audiveris und stelle "
+            "sicher, dass der Befehl 'audiveris' im PATH liegt."
+        )
+
+    result = subprocess.run(
+        [
+            audiveris,
+            "-batch",
+            "-export",
+            "-output",
+            str(output_dir),
+            str(image_path),
+        ],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(
+            "Audiveris failed:\n"
+            f"{result.stderr.strip() or result.stdout.strip() or 'No details provided.'}"
+        )
+
+    musicxml_files = sorted(
+        path
+        for path in output_dir.rglob("*")
+        if path.is_file() and path.suffix.lower() in MUSICXML_EXTENSIONS
+    )
+    if not musicxml_files:
+        raise RuntimeError("Audiveris completed without exporting a MusicXML file.")
+    if len(musicxml_files) > 1:
+        choices = "\n".join(str(path) for path in musicxml_files)
+        raise RuntimeError(
+            "Audiveris exported multiple scores; select one score in Audiveris "
+            f"and try again:\n{choices}"
+        )
+    return musicxml_files[0]
 
 
 def convert_musicxml(mxl_path: Path, output_path: Path) -> None:
@@ -72,17 +122,20 @@ def move_to_archive(
 
 def make_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Convert an existing MusicXML/MXL file to LilyPond.",
+        description="Convert a score image/PDF or MusicXML file to LilyPond.",
     )
-    parser.add_argument("scan_dir", help="Input directory")
-    parser.add_argument("filename", help="MXL/MusicXML filename")
+    parser.add_argument("scan_dir", help="Directory containing the input file")
+    parser.add_argument(
+        "filename",
+        help="MusicXML, image (.bmp/.jpg/.jpeg/.png/.tif/.tiff), or PDF",
+    )
     parser.add_argument("--composer", help="Archive composer folder name")
     parser.add_argument("--title", help="Archive piece folder name")
     parser.add_argument("--voice", help="Optional voice suffix for the output name")
     parser.add_argument(
         "--no-move",
         action="store_true",
-        help="Keep the generated LilyPond file in the scan directory",
+        help="Keep the generated LilyPond file next to the input",
     )
     return parser
 
@@ -95,9 +148,14 @@ def main(argv: list[str] | None = None) -> int:
         scan_dir = repository_root / scan_dir
 
     try:
-        mxl_path = resolve_mxl_path(scan_dir, args.filename)
-        ly_path = mxl_path.with_suffix(".ly")
-        convert_musicxml(mxl_path, ly_path)
+        input_path = resolve_input_path(scan_dir, args.filename)
+        ly_path = input_path.with_suffix(".ly")
+        if input_path.suffix.lower() in MUSICXML_EXTENSIONS:
+            convert_musicxml(input_path, ly_path)
+        else:
+            with tempfile.TemporaryDirectory(prefix="lilyarchive-audiveris-") as temp_dir:
+                musicxml_path = convert_image_to_musicxml(input_path, Path(temp_dir))
+                convert_musicxml(musicxml_path, ly_path)
         cleanup_generated_lilypond(ly_path)
 
         if args.no_move:

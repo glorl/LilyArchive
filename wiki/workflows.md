@@ -205,36 +205,38 @@ Arbeitsordners und `git status` prüfen.
 
 ## OMR-Prototyp
 
-Hinweis zur Erkennung: Die Strukturierung einer bestehenden Bach- oder
-Mussorgsky-Quelldatei wurde nicht durch ein Bildmodell oder einen allgemeinen
-KI-OMR-Agenten vorgenommen. Die vorhandenen Dateien werden durch
-`lilypond_cleaner.py` anhand LilyPond-Zuweisungen, Dateinamen und SQLite-
-Metadaten strukturiert. Aktuell bietet das Repository keinen automatischen
-Bild-zu-LilyPond-OMR über seine Python-Skripte; dafür ist ein bereits
-erzeugtes oder separat erkanntes `.mxl`-/`.musicxml`-Ergebnis erforderlich.
+Die Strukturierung bestehender Bach- oder Mussorgsky-Quelldateien durch
+`lilypond_cleaner.py` ist unabhängig von OMR. Für neue Scans ruft der
+Konverter Audiveris im Batchmodus auf und übergibt den MusicXML-Export danach
+an `musicxml2ly`. Vorhandene MusicXML-Dateien durchlaufen Audiveris nicht.
+
+Unterstützte Eingaben sind `.mxl`, `.musicxml`, `.xml`, `.bmp`, `.jpg`,
+`.jpeg`, `.png`, `.tif`, `.tiff` und `.pdf`. Audiveris und LilyPond müssen
+separat installiert sein; Audiveris muss als `audiveris` im `PATH` verfügbar
+sein. Audiveris-Zwischendateien werden temporär verarbeitet und danach
+entfernt. Eine Mehrfachausgabe wird als Fehler gemeldet, statt willkürlich
+eine Partitur auszuwählen.
 
 `omr.sh` ist ein Wrapper für das Python-Skript:
 
 ```bash
-bash omr.sh Scan score.mxl --no-move
+bash omr.sh Scan score.tif --no-move
 ```
 
-Das Python-Skript erwartet `Scan-Verzeichnis` und MXL-/MusicXML-Dateiname.
+Das Python-Skript erwartet Eingabeverzeichnis und Dateiname.
 Optional können `--composer`, `--title` und `--voice` übergeben werden.
 Ohne `--no-move` fragt es interaktive Metadaten ab, erzeugt
 `+lilypond/<Komponist>_<Titel>/` und verschiebt die `.ly`-Datei dorthin.
-Mit `--no-move` bleibt die Datei im Scan-Verzeichnis.
-
-Der Audiveris-Aufruf ist nicht Teil des aktiven Workflow. Ein `.png` oder
-`.pdf` wird nicht automatisch in MusicXML umgewandelt. Der aktive Schritt
-benötigt eine vorhandene `.mxl`-, `.musicxml`- oder `.xml`-Datei sowie
-`musicxml2ly`.
+Mit `--no-move` bleibt die Datei neben der Eingabe.
 
 Die Gradio-Oberfläche lässt sich über `python3 +source/gradio_app.py`
-starten und akzeptiert ausschließlich MXL-/MusicXML-Dateien. Sie läuft
-standardmäßig im `--no-move`-Modus und gibt die erzeugte LilyPond-Datei
-zurück. Der vollständige lokale Workflow und die Dateibenennung sind in
-[bekannte Grenzen](maintenance.md) beschrieben.
+starten und akzeptiert dieselben Bild-, PDF- und MusicXML-Dateien. Sie läuft
+standardmäßig im `--no-move`-Modus, entfernt die Upload-Zwischendatei nach
+dem Lauf und gibt die erzeugte LilyPond-Datei unter `omr_output/` zurück.
+Audiveris wird separat aufgerufen und nicht in LilyArchive gebündelt. Laut
+offizieller [Release-Seite](https://github.com/Audiveris/audiveris/releases)
+ist 5.11.0 derzeit die neueste veröffentlichte Version. Audiveris steht unter
+AGPL-3.0; vor einer Weitergabe eines Gesamtpakets die Lizenzfolgen prüfen.
 
 ## Git und generierte Dateien
 

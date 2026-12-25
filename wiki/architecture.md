@@ -29,8 +29,9 @@ stückspezifisch und nicht durch einen zentralen Build vereinheitlicht.
   LilyPond-Zuweisungen und erzeugt Bookpart-/Buchdateien.
 - `lilyfunctions.py`: Hilfsfunktionen zum Extrahieren von Zuweisungen,
   Ersetzen von Vorlagen-Platzhaltern, Filtern und Stimmen-Zählen.
-- `omr_to_lilypond.py`: experimenteller Importpfad von MusicXML zu LilyPond.
-- `gradio_app.py`: kleine Gradio-Oberfläche für den OMR-Prototyp.
+- `omr_to_lilypond.py`: experimenteller Importpfad von Bild/PDF über
+  Audiveris-MusicXML oder direkt von MusicXML zu LilyPond.
+- `gradio_app.py`: Gradio-Oberfläche für denselben OMR-Prototyp.
 
 ### `+voices/` und `+templates/` – Metadaten, Konfiguration und Ausgabe
 
@@ -63,7 +64,7 @@ räumt das Skript einen Teil der Zwischendateien in `+voices/` auf.
   ausgeschlossen.
 - `makesql.py`: kleine SQLite-Schemamigration; keine vollständige
   Datenbank-Erstellung oder -Befüllung.
-- `omr.sh`: Kommandozeilen-Wrapper für das MXL-/MusicXML-Konvertierungsskript.
+- `omr.sh`: Kommandozeilen-Wrapper für Bild-/MusicXML-Konvertierungen.
 
 ## Generierungsfluss
 
